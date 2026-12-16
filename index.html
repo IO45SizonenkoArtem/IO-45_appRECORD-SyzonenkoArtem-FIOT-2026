@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Звіти з лабораторних робіт | Syzonenko Artem, ІО-45</title>
+</head>
+<body>
+
+  <header>
+    <table width="100%" cellpadding="6">
+      <tr>
+        <td align="center">
+          <h1>ЗВІТИ З ЛАБОРАТОРНИХ РОБІТ</h1>
+          <h2>з дисципліни «WEB-орієнтовані технології. Frontend розробки»</h2>
+          <p><b>Виконавець:</b> студент групи ІО-45 Сизоненко Артем Олександрович</p>
+        </td>
+        <td width="130" align="center">
+          <img src="images/photo.svg" alt="Фото студента" width="110" height="130">
+        </td>
+      </tr>
+    </table>
+
+    <nav>
+      <table border="1" cellpadding="6" cellspacing="4" width="100%">
+        <tr>
+          <td align="center" bgcolor="#ffe680"><a href="index.html"><b>Лабораторна робота №1</b></a></td>
+          <td align="center">Лабораторна робота №2</td>
+          <td align="center">Лабораторна робота №3</td>
+          <td align="center">Лабораторна робота №4</td>
+          <td align="center">Лабораторна робота №5</td>
+          <td align="center">Лабораторна робота №6</td>
+          <td align="center">Лабораторна робота №7</td>
+          <td align="center">Лабораторна робота №8</td>
+          <td align="center">Лабораторна робота №9</td>
+        </tr>
+      </table>
+    </nav>
+  </header>
+
+  <table width="100%" cellpadding="10">
+    <tr>
+      <!-- Ліве меню розділів -->
+      <td width="260" valign="top">
+        <nav>
+          <ul>
+            <li><a href="#theme">Тема, мета, місце розташування сайту і звіту</a></li>
+            <li><a href="#domain">Опис предметного середовища. Опис бізнес-логіки</a></li>
+            <li><a href="#structure">Структура документа</a>
+              <ul>
+                <li><a href="#code-table">HTML-код таблиці</a></li>
+                <li><a href="#code-image">HTML-код зображення</a></li>
+                <li><a href="#code-form">HTML-код форми</a></li>
+                <li><a href="#code-lists">HTML-код списків</a></li>
+              </ul>
+            </li>
+            <li><a href="#main-page">Головна сторінка WEB-застосунку</a></li>
+            <li><a href="#main-code">Код головної сторінки WEB-застосунку</a></li>
+            <li><a href="#conclusions">Висновки</a></li>
+            <li><a href="#questions">Контрольні питання</a></li>
+            <li><a href="#literature">Список літератури</a></li>
+          </ul>
+        </nav>
+      </td>
+
+      <!-- Місце виведення інформації -->
+      <td valign="top">
+        <main>
+
+          <section id="theme">
+            <h2>Лабораторна робота №1.1</h2>
+            <h3>Тема</h3>
+            <p>Теги та атрибути HTML-документа. Структурна розмітка. Git. GitHub. Робота з репозиторіями. Опис логіки власного WEB-застосунку.</p>
+            <h3>Мета</h3>
+            <p>Придбати практичні навички роботи з GitHub, репозиторіями, HTML-документом, таблицями, зображеннями, посиланнями, списками, формами. Створити шаблон звітного HTML-документа для відображення результатів роботи всіх лабораторних робіт.</p>
+            <h3>Місце розташування</h3>
+            <ul>
+              <li>Посилання на <a href="https://github.com/IO45SizonenkoArtem/IO-45_appWEB-SyzonenkoArtem-FIOT-2026" target="_blank"><b>репозиторій власного WEB-застосунку</b></a></li>
+              <li>Посилання на <a href="https://IO45SizonenkoArtem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/" target="_blank"><b>живу сторінку власного WEB-застосунку</b></a></li>
+              <li>Посилання на <a href="https://github.com/IO45SizonenkoArtem/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026" target="_blank"><b>репозиторій звітного HTML-документа</b></a></li>
+              <li>Посилання на <a href="https://IO45SizonenkoArtem.github.io/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026/" target="_blank"><b>живу сторінку звітного HTML-документа</b></a></li>
+              <li>Посилання на <a href="https://github.com/IO45SizonenkoArtem/IO-45_INDEPENDENT-SyzonenkoArtem-FIOT-2026" target="_blank"><b>репозиторій з самостійними роботами</b></a></li>
+              <li>Посилання на <a href="https://IO45SizonenkoArtem.github.io/IO-45_INDEPENDENT-SyzonenkoArtem-FIOT-2026/" target="_blank"><b>живу сторінку з самостійними роботами</b></a></li>
+            </ul>
+          </section>
+
+          <hr>
+
+          <section id="domain">
+            <h2>Опис предметного середовища</h2>
+            <p>Предметна область — <b>внутрішній туризм в Україні</b>. Веб-застосунок «Мандри Україною» є онлайн-путівником по містах України: каталог міст і пам'яток, готові пішохідні маршрути, конструктор власного маршруту, відгуки мандрівників і заявка на індивідуальний маршрут.</p>
+            <p>Користувачі: гість (перегляд), зареєстрований мандрівник («Обране», власні маршрути, відгуки, заявки), адміністратор (керування контентом, модерація, обробка заявок).</p>
+            <p>Основні сутності: місто, пам'ятка, маршрут, користувач, відгук, заявка.</p>
+
+            <h3>Опис бізнес-логіки</h3>
+            <ol>
+              <li>Користувач відкриває головну сторінку і бачить популярні міста.</li>
+              <li>Обирає місто або шукає його через пошук.</li>
+              <li>Система показує сторінку міста: опис, пам'ятки, маршрути, відгуки.</li>
+              <li>Користувач фільтрує пам'ятки і додає цікаві до «Обраного» (потрібен вхід у профіль).</li>
+              <li>Обирає готовий маршрут або складає власний; система рахує орієнтовну тривалість.</li>
+              <li>За потреби надсилає заявку на індивідуальний маршрут; система перевіряє поля і зберігає заявку зі статусом «Нова».</li>
+              <li>Адміністратор надсилає маршрут на e-mail, статус змінюється на «Виконана».</li>
+              <li>Після поїздки користувач залишає відгук, який публікується після модерації.</li>
+            </ol>
+
+            <h3>Функціональні вимоги</h3>
+            <ol>
+              <li>Каталог міст з фото та описом; сторінка міста з пам'ятками й маршрутами.</li>
+              <li>Пошук і фільтрація пам'яток за містом, категорією, ціною.</li>
+              <li>Реєстрація, вхід, вихід.</li>
+              <li>«Обране» та конструктор власного маршруту.</li>
+              <li>Форма заявки з перевіркою обов'язкових полів і e-mail.</li>
+              <li>Відгуки з оцінкою 1–5.</li>
+              <li>Панель адміністратора: керування містами, пам'ятками, маршрутами, відгуками й заявками.</li>
+            </ol>
+
+            <h3>Нефункціональні вимоги</h3>
+            <ul>
+              <li>Адаптивність (від 320 px), підтримка Chrome, Firefox, Safari, Edge.</li>
+              <li>Завантаження головної сторінки до 3 секунд.</li>
+              <li>Доступність: <code>alt</code> у зображень, <code>&lt;label&gt;</code> у полів форм.</li>
+              <li>Безпека: HTTPS, хешовані паролі.</li>
+              <li>Українська мова інтерфейсу, хостинг на GitHub Pages.</li>
+            </ul>
+            <p>Повний опис: <a href="https://IO45SizonenkoArtem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/about.html" target="_blank">сторінка опису предметної області у WEB-застосунку</a>.</p>
+          </section>
+
+          <hr>
+
+          <section id="structure">
+            <h2>Структура документа</h2>
+            <p>Головна сторінка WEB-застосунку складається з шапки (логотип, заголовок, навігація), основної частини з п'ятьма розділами та підвалу:</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="uk"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Мандри Україною | Путівник по містах України&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;img src="images/logo.svg" alt="Логотип"&gt;  &lt;!-- логотип --&gt;
+    &lt;h1&gt;Мандри Україною&lt;/h1&gt;
+    &lt;nav&gt; ... посилання на розділи та about.html ... &lt;/nav&gt;
+  &lt;/header&gt;
+  &lt;main&gt;
+    &lt;section id="cities"&gt;   &lt;h2&gt;Популярні міста&lt;/h2&gt;  ... 5 x &lt;figure&gt; з &lt;img&gt; ... &lt;/section&gt;
+    &lt;section id="table"&gt;    &lt;h2&gt;Порівняння міст&lt;/h2&gt;  ... &lt;table&gt; ...          &lt;/section&gt;
+    &lt;section id="plan"&gt;     &lt;h2&gt;Як спланувати подорож&lt;/h2&gt; ... &lt;ol&gt;, &lt;ul&gt; ...  &lt;/section&gt;
+    &lt;section id="request"&gt;  &lt;h2&gt;Заявка на маршрут&lt;/h2&gt; ... &lt;form&gt; ...        &lt;/section&gt;
+    &lt;section&gt;               &lt;h2&gt;Про проєкт&lt;/h2&gt; &lt;a href="about.html"&gt;...&lt;/a&gt;  &lt;/section&gt;
+  &lt;/main&gt;
+  &lt;footer&gt; ... &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+          </section>
+
+          <section id="code-table">
+            <h3>HTML-код таблиці</h3>
+<pre><code>&lt;table border="1" cellpadding="6" cellspacing="0"&gt;
+  &lt;caption&gt;Таблиця 1. Основні відомості про міста&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th rowspan="2"&gt;Місто&lt;/th&gt;
+      &lt;th rowspan="2"&gt;Область&lt;/th&gt;
+      &lt;th rowspan="2"&gt;Заснування / перша згадка&lt;/th&gt;
+      &lt;th colspan="2"&gt;Рекомендації&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Головна пам'ятка&lt;/th&gt;
+      &lt;th&gt;Скільки днів&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Київ&lt;/td&gt;
+      &lt;td&gt;Київська&lt;/td&gt;
+      &lt;td&gt;482 р.&lt;/td&gt;
+      &lt;td&gt;Софійський собор&lt;/td&gt;
+      &lt;td&gt;3–4&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Львів&lt;/td&gt;
+      &lt;td&gt;Львівська&lt;/td&gt;
+      &lt;td&gt;1256 р.&lt;/td&gt;
+      &lt;td&gt;Площа Ринок&lt;/td&gt;
+      &lt;td&gt;2–3&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Одеса&lt;/td&gt;
+      &lt;td&gt;Одеська&lt;/td&gt;
+      &lt;td&gt;1794 р.&lt;/td&gt;
+      &lt;td&gt;Оперний театр&lt;/td&gt;
+      &lt;td&gt;2–3&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Харків&lt;/td&gt;
+      &lt;td&gt;Харківська&lt;/td&gt;
+      &lt;td&gt;1654 р.&lt;/td&gt;
+      &lt;td&gt;Держпром&lt;/td&gt;
+      &lt;td&gt;2&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Чернівці&lt;/td&gt;
+      &lt;td&gt;Чернівецька&lt;/td&gt;
+      &lt;td&gt;1408 р.&lt;/td&gt;
+      &lt;td&gt;Резиденція митрополитів&lt;/td&gt;
+      &lt;td&gt;1–2&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;
+      &lt;td colspan="4"&gt;&lt;b&gt;Разом на всі міста&lt;/b&gt;&lt;/td&gt;
+      &lt;td&gt;&lt;b&gt;10–14&lt;/b&gt;&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+            <p><b>Скріншот таблиці:</b></p>
+            <p><img src="images/table.png" alt="Скріншот таблиці порівняння міст" width="700"></p>
+            <h4>Теорія: теги та атрибути таблиць</h4>
+            <table border="1" cellpadding="5" cellspacing="0">
+              <thead><tr><th>Тег / атрибут</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><code>&lt;table&gt;</code></td><td>контейнер таблиці</td></tr>
+                <tr><td><code>&lt;caption&gt;</code></td><td>заголовок (підпис) таблиці</td></tr>
+                <tr><td><code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code></td><td>групи рядків: шапка, тіло, підсумок</td></tr>
+                <tr><td><code>&lt;tr&gt;</code></td><td>рядок таблиці</td></tr>
+                <tr><td><code>&lt;th&gt;</code></td><td>комірка-заголовок (жирний текст, по центру)</td></tr>
+                <tr><td><code>&lt;td&gt;</code></td><td>звичайна комірка з даними</td></tr>
+                <tr><td><code>colspan</code></td><td>об'єднання комірок по горизонталі (кількість стовпців)</td></tr>
+                <tr><td><code>rowspan</code></td><td>об'єднання комірок по вертикалі (кількість рядків)</td></tr>
+                <tr><td><code>border</code></td><td>товщина рамки таблиці (застарілий, краще CSS)</td></tr>
+                <tr><td><code>cellpadding</code></td><td>відступ між вмістом комірки та її рамкою</td></tr>
+                <tr><td><code>cellspacing</code></td><td>відстань між комірками</td></tr>
+                <tr><td><code>&lt;colgroup&gt;</code>, <code>&lt;col&gt;</code></td><td>задають властивості для групи стовпців</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="code-image">
+            <h3>HTML-код зображення</h3>
+<pre><code>&lt;figure&gt;
+  &lt;img src="images/kyiv.svg" alt="Київ: Софійський собор" title="Київ" width="400" height="260"&gt;
+  &lt;figcaption&gt;&lt;b&gt;Київ&lt;/b&gt; — столиця з тисячолітньою історією, Софія Київська та Лавра.&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+            <p><b>Скріншот зображення:</b></p>
+            <p><img src="images/image.png" alt="Скріншот зображення Києва з підписом" width="420"></p>
+            <h4>Теорія: атрибути тегу &lt;img&gt;</h4>
+            <dl>
+              <dt><code>src</code></dt><dd>шлях до файлу зображення (обов'язковий);</dd>
+              <dt><code>alt</code></dt><dd>альтернативний текст, який показується, якщо зображення не завантажилось, і читається програмами для незрячих (обов'язковий);</dd>
+              <dt><code>width</code>, <code>height</code></dt><dd>ширина й висота у пікселях; браузер резервує місце ще до завантаження;</dd>
+              <dt><code>title</code></dt><dd>підказка, що з'являється при наведенні курсору;</dd>
+              <dt><code>loading</code></dt><dd><code>lazy</code> відкладає завантаження, доки зображення не з'явиться на екрані;</dd>
+              <dt><code>srcset</code>, <code>sizes</code></dt><dd>набір файлів різного розміру для різних екранів.</dd>
+            </dl>
+            <p>Теги <code>&lt;figure&gt;</code> і <code>&lt;figcaption&gt;</code> групують зображення з його підписом.</p>
+          </section>
+
+          <section id="code-form">
+            <h3>HTML-код форми</h3>
+<pre><code>&lt;form action="#" method="post"&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Контактні дані&lt;/legend&gt;
+    &lt;p&gt;
+      &lt;label for="name"&gt;Ім'я:&lt;/label&gt;&lt;br&gt;
+      &lt;input type="text" id="name" name="name" placeholder="Ваше ім'я" required&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+      &lt;label for="email"&gt;Електронна пошта:&lt;/label&gt;&lt;br&gt;
+      &lt;input type="email" id="email" name="email" placeholder="name@example.com" required&gt;
+    &lt;/p&gt;
+  &lt;/fieldset&gt;
+
+  &lt;fieldset&gt;
+    &lt;legend&gt;Подорож&lt;/legend&gt;
+    &lt;p&gt;
+      &lt;label for="city"&gt;Місто:&lt;/label&gt;&lt;br&gt;
+      &lt;select id="city" name="city"&gt;
+        &lt;option value="kyiv"&gt;Київ&lt;/option&gt;
+        &lt;option value="lviv"&gt;Львів&lt;/option&gt;
+        &lt;option value="odesa"&gt;Одеса&lt;/option&gt;
+        &lt;option value="kharkiv"&gt;Харків&lt;/option&gt;
+        &lt;option value="chernivtsi"&gt;Чернівці&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+      &lt;label for="date"&gt;Дата початку:&lt;/label&gt;&lt;br&gt;
+      &lt;input type="date" id="date" name="date"&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+      &lt;label for="people"&gt;Кількість людей:&lt;/label&gt;&lt;br&gt;
+      &lt;input type="number" id="people" name="people" min="1" max="20" value="1"&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+      Транспорт:&lt;br&gt;
+      &lt;input type="radio" id="train" name="transport" value="train" checked&gt;
+      &lt;label for="train"&gt;Потяг&lt;/label&gt;
+      &lt;input type="radio" id="bus" name="transport" value="bus"&gt;
+      &lt;label for="bus"&gt;Автобус&lt;/label&gt;
+      &lt;input type="radio" id="car" name="transport" value="car"&gt;
+      &lt;label for="car"&gt;Автомобіль&lt;/label&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+      Інтереси:&lt;br&gt;
+      &lt;input type="checkbox" id="history" name="interests" value="history"&gt;
+      &lt;label for="history"&gt;Історія&lt;/label&gt;
+      &lt;input type="checkbox" id="food" name="interests" value="food"&gt;
+      &lt;label for="food"&gt;Гастрономія&lt;/label&gt;
+      &lt;input type="checkbox" id="nature" name="interests" value="nature"&gt;
+      &lt;label for="nature"&gt;Природа&lt;/label&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+      &lt;label for="comment"&gt;Побажання:&lt;/label&gt;&lt;br&gt;
+      &lt;textarea id="comment" name="comment" rows="4" cols="40" placeholder="Напишіть, що для вас важливо"&gt;&lt;/textarea&gt;
+    &lt;/p&gt;
+  &lt;/fieldset&gt;
+
+  &lt;p&gt;
+    &lt;button type="submit"&gt;Надіслати заявку&lt;/button&gt;
+    &lt;button type="reset"&gt;Очистити&lt;/button&gt;
+  &lt;/p&gt;
+&lt;/form&gt;</code></pre>
+            <p><b>Скріншот форми:</b></p>
+            <p><img src="images/form.png" alt="Скріншот форми заявки на маршрут" width="480"></p>
+            <h4>Теорія: теги форм</h4>
+            <ul>
+              <li><code>&lt;form action method&gt;</code> — форма; <code>action</code> — адреса обробника, <code>method</code> — GET або POST.</li>
+              <li><code>&lt;fieldset&gt;</code> і <code>&lt;legend&gt;</code> — група полів та її назва.</li>
+              <li><code>&lt;label for&gt;</code> — підпис, прив'язаний до поля за його <code>id</code>.</li>
+              <li><code>&lt;input type&gt;</code> — поле введення: <code>text</code>, <code>email</code>, <code>date</code>, <code>number</code>, <code>radio</code>, <code>checkbox</code>; атрибути <code>name</code>, <code>placeholder</code>, <code>required</code>, <code>min</code>, <code>max</code>, <code>checked</code>.</li>
+              <li><code>&lt;select&gt;</code> і <code>&lt;option&gt;</code> — випадаючий список.</li>
+              <li><code>&lt;textarea rows cols&gt;</code> — багаторядкове поле.</li>
+              <li><code>&lt;button type="submit|reset"&gt;</code> — надсилання та очищення форми.</li>
+            </ul>
+          </section>
+
+          <section id="code-lists">
+            <h3>HTML-код списків</h3>
+<pre><code>&lt;h3&gt;Покроковий план&lt;/h3&gt;
+&lt;ol&gt;
+  &lt;li&gt;Оберіть місто або кілька міст у каталозі.&lt;/li&gt;
+  &lt;li&gt;Перегляньте пам'ятки та додайте цікаві до «Обраного».&lt;/li&gt;
+  &lt;li&gt;Виберіть готовий маршрут або складіть власний.&lt;/li&gt;
+  &lt;li&gt;Вкажіть дати поїздки та кількість людей.&lt;/li&gt;
+  &lt;li&gt;Надішліть заявку і отримайте маршрут на пошту.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h3&gt;Що є в путівнику&lt;/h3&gt;
+&lt;ul&gt;
+  &lt;li&gt;Каталог міст і пам'яток з фото та описами&lt;/li&gt;
+  &lt;li&gt;Готові пішохідні маршрути
+    &lt;ul&gt;
+      &lt;li&gt;оглядові (2–3 години)&lt;/li&gt;
+      &lt;li&gt;тематичні: архітектура, гастрономія, історія&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Поради щодо транспорту та проживання&lt;/li&gt;
+  &lt;li&gt;Відгуки інших мандрівників&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;Типи маршрутів&lt;/h3&gt;
+&lt;ol type="A"&gt;
+  &lt;li&gt;Вихідні в одному місті&lt;/li&gt;
+  &lt;li&gt;Тиждень: кілька міст одного регіону&lt;/li&gt;
+  &lt;li&gt;Велика подорож Україною&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+            <p><b>Скріншот списків:</b></p>
+            <p><img src="images/lists.png" alt="Скріншот нумерованих і маркованих списків" width="520"></p>
+            <h4>Теорія: теги та атрибути списків</h4>
+            <ul>
+              <li><code>&lt;ol&gt;</code> — нумерований (впорядкований) список. Атрибути: <code>type</code> (<code>1</code>, <code>A</code>, <code>a</code>, <code>I</code>, <code>i</code>), <code>start</code> (з якого номера почати), <code>reversed</code> (зворотна нумерація).</li>
+              <li><code>&lt;ul&gt;</code> — маркований (невпорядкований) список; вигляд маркера задається через CSS <code>list-style-type</code> (атрибут <code>type</code> застарів).</li>
+              <li><code>&lt;li&gt;</code> — елемент списку; в <code>&lt;ol&gt;</code> має атрибут <code>value</code>.</li>
+              <li>Списки можна вкладати один в одного: новий <code>&lt;ul&gt;</code> або <code>&lt;ol&gt;</code> розміщується всередині <code>&lt;li&gt;</code>.</li>
+              <li><code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code>, <code>&lt;dd&gt;</code> — список визначень (термін і його опис).</li>
+            </ul>
+          </section>
+
+          <hr>
+
+          <section id="main-page">
+            <h2>Головна сторінка WEB-застосунку</h2>
+            <p>Жива сторінка: <a href="https://IO45SizonenkoArtem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/" target="_blank">Мандри Україною</a></p>
+            <p><img src="images/main-page.png" alt="Скріншот головної сторінки WEB-застосунку" width="700"></p>
+          </section>
+
+          <hr>
+
+          <section id="main-code">
+            <h2>Код головної сторінки WEB-застосунку</h2>
+            <details>
+              <summary>Показати повний код index.html</summary>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="uk"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;meta name="description" content="Мандри Україною: путівник по містах України з маршрутами, пам'ятками та плануванням подорожей"&gt;
+  &lt;meta name="author" content="Syzonenko Artem, ІО-45"&gt;
+  &lt;title&gt;Мандри Україною | Путівник по містах України&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;header&gt;
+    &lt;img src="images/logo.svg" alt="Логотип путівника «Мандри Україною»" width="80" height="80"&gt;
+    &lt;h1&gt;Мандри Україною&lt;/h1&gt;
+    &lt;p&gt;&lt;i&gt;Путівник по містах України: що подивитися, куди піти, як спланувати подорож&lt;/i&gt;&lt;/p&gt;
+
+    &lt;nav&gt;
+      &lt;a href="#cities"&gt;Міста&lt;/a&gt; |
+      &lt;a href="#table"&gt;Порівняння міст&lt;/a&gt; |
+      &lt;a href="#plan"&gt;Як спланувати подорож&lt;/a&gt; |
+      &lt;a href="#request"&gt;Заявка на маршрут&lt;/a&gt; |
+      &lt;a href="about.html"&gt;Про проєкт і бізнес-логіку&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;hr&gt;
+
+  &lt;main&gt;
+
+    &lt;section id="cities"&gt;
+      &lt;h2&gt;Популярні міста&lt;/h2&gt;
+      &lt;p&gt;Оберіть місто, щоб побачити його головні пам'ятки, готові маршрути та поради мандрівникам.&lt;/p&gt;
+
+      &lt;figure&gt;
+        &lt;img src="images/kyiv.svg" alt="Київ: Софійський собор" title="Київ" width="400" height="260"&gt;
+        &lt;figcaption&gt;&lt;b&gt;Київ&lt;/b&gt; — столиця з тисячолітньою історією, Софія Київська та Лавра.&lt;/figcaption&gt;
+      &lt;/figure&gt;
+
+      &lt;figure&gt;
+        &lt;img src="images/lviv.svg" alt="Львів: площа Ринок і ратуша" title="Львів" width="400" height="260"&gt;
+        &lt;figcaption&gt;&lt;b&gt;Львів&lt;/b&gt; — історичний центр під охороною ЮНЕСКО, кав'ярні та бруківка.&lt;/figcaption&gt;
+      &lt;/figure&gt;
+
+      &lt;figure&gt;
+        &lt;img src="images/odesa.svg" alt="Одеса: оперний театр біля моря" title="Одеса" width="400" height="260"&gt;
+        &lt;figcaption&gt;&lt;b&gt;Одеса&lt;/b&gt; — море, Потьомкінські сходи та Оперний театр.&lt;/figcaption&gt;
+      &lt;/figure&gt;
+
+      &lt;figure&gt;
+        &lt;img src="images/kharkiv.svg" alt="Харків: будівля Держпрому" title="Харків" width="400" height="260"&gt;
+        &lt;figcaption&gt;&lt;b&gt;Харків&lt;/b&gt; — Держпром, площа Свободи та студентське місто.&lt;/figcaption&gt;
+      &lt;/figure&gt;
+
+      &lt;figure&gt;
+        &lt;img src="images/chernivtsi.svg" alt="Чернівці: резиденція митрополитів" title="Чернівці" width="400" height="260"&gt;
+        &lt;figcaption&gt;&lt;b&gt;Чернівці&lt;/b&gt; — резиденція буковинських митрополитів, теж об'єкт ЮНЕСКО.&lt;/figcaption&gt;
+      &lt;/figure&gt;
+    &lt;/section&gt;
+
+    &lt;section id="table"&gt;
+      &lt;h2&gt;Порівняння міст&lt;/h2&gt;
+      &lt;h3&gt;Коротка довідка для планування поїздки&lt;/h3&gt;
+
+      &lt;table border="1" cellpadding="6" cellspacing="0"&gt;
+        &lt;caption&gt;Таблиця 1. Основні відомості про міста&lt;/caption&gt;
+        &lt;thead&gt;
+          &lt;tr&gt;
+            &lt;th rowspan="2"&gt;Місто&lt;/th&gt;
+            &lt;th rowspan="2"&gt;Область&lt;/th&gt;
+            &lt;th rowspan="2"&gt;Заснування / перша згадка&lt;/th&gt;
+            &lt;th colspan="2"&gt;Рекомендації&lt;/th&gt;
+          &lt;/tr&gt;
+          &lt;tr&gt;
+            &lt;th&gt;Головна пам'ятка&lt;/th&gt;
+            &lt;th&gt;Скільки днів&lt;/th&gt;
+          &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+          &lt;tr&gt;
+            &lt;td&gt;Київ&lt;/td&gt;
+            &lt;td&gt;Київська&lt;/td&gt;
+            &lt;td&gt;482 р.&lt;/td&gt;
+            &lt;td&gt;Софійський собор&lt;/td&gt;
+            &lt;td&gt;3–4&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr&gt;
+            &lt;td&gt;Львів&lt;/td&gt;
+            &lt;td&gt;Львівська&lt;/td&gt;
+            &lt;td&gt;1256 р.&lt;/td&gt;
+            &lt;td&gt;Площа Ринок&lt;/td&gt;
+            &lt;td&gt;2–3&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr&gt;
+            &lt;td&gt;Одеса&lt;/td&gt;
+            &lt;td&gt;Одеська&lt;/td&gt;
+            &lt;td&gt;1794 р.&lt;/td&gt;
+            &lt;td&gt;Оперний театр&lt;/td&gt;
+            &lt;td&gt;2–3&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr&gt;
+            &lt;td&gt;Харків&lt;/td&gt;
+            &lt;td&gt;Харківська&lt;/td&gt;
+            &lt;td&gt;1654 р.&lt;/td&gt;
+            &lt;td&gt;Держпром&lt;/td&gt;
+            &lt;td&gt;2&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr&gt;
+            &lt;td&gt;Чернівці&lt;/td&gt;
+            &lt;td&gt;Чернівецька&lt;/td&gt;
+            &lt;td&gt;1408 р.&lt;/td&gt;
+            &lt;td&gt;Резиденція митрополитів&lt;/td&gt;
+            &lt;td&gt;1–2&lt;/td&gt;
+          &lt;/tr&gt;
+        &lt;/tbody&gt;
+        &lt;tfoot&gt;
+          &lt;tr&gt;
+            &lt;td colspan="4"&gt;&lt;b&gt;Разом на всі міста&lt;/b&gt;&lt;/td&gt;
+            &lt;td&gt;&lt;b&gt;10–14&lt;/b&gt;&lt;/td&gt;
+          &lt;/tr&gt;
+        &lt;/tfoot&gt;
+      &lt;/table&gt;
+    &lt;/section&gt;
+
+    &lt;section id="plan"&gt;
+      &lt;h2&gt;Як спланувати подорож&lt;/h2&gt;
+
+      &lt;h3&gt;Покроковий план&lt;/h3&gt;
+      &lt;ol&gt;
+        &lt;li&gt;Оберіть місто або кілька міст у каталозі.&lt;/li&gt;
+        &lt;li&gt;Перегляньте пам'ятки та додайте цікаві до «Обраного».&lt;/li&gt;
+        &lt;li&gt;Виберіть готовий маршрут або складіть власний.&lt;/li&gt;
+        &lt;li&gt;Вкажіть дати поїздки та кількість людей.&lt;/li&gt;
+        &lt;li&gt;Надішліть заявку і отримайте маршрут на пошту.&lt;/li&gt;
+      &lt;/ol&gt;
+
+      &lt;h3&gt;Що є в путівнику&lt;/h3&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Каталог міст і пам'яток з фото та описами&lt;/li&gt;
+        &lt;li&gt;Готові пішохідні маршрути
+          &lt;ul&gt;
+            &lt;li&gt;оглядові (2–3 години)&lt;/li&gt;
+            &lt;li&gt;тематичні: архітектура, гастрономія, історія&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/li&gt;
+        &lt;li&gt;Поради щодо транспорту та проживання&lt;/li&gt;
+        &lt;li&gt;Відгуки інших мандрівників&lt;/li&gt;
+      &lt;/ul&gt;
+
+      &lt;h3&gt;Типи маршрутів&lt;/h3&gt;
+      &lt;ol type="A"&gt;
+        &lt;li&gt;Вихідні в одному місті&lt;/li&gt;
+        &lt;li&gt;Тиждень: кілька міст одного регіону&lt;/li&gt;
+        &lt;li&gt;Велика подорож Україною&lt;/li&gt;
+      &lt;/ol&gt;
+    &lt;/section&gt;
+
+    &lt;section id="request"&gt;
+      &lt;h2&gt;Заявка на індивідуальний маршрут&lt;/h2&gt;
+      &lt;p&gt;Заповніть форму, і ми підготуємо маршрут під ваші інтереси.&lt;/p&gt;
+
+      &lt;form action="#" method="post"&gt;
+        &lt;fieldset&gt;
+          &lt;legend&gt;Контактні дані&lt;/legend&gt;
+          &lt;p&gt;
+            &lt;label for="name"&gt;Ім'я:&lt;/label&gt;&lt;br&gt;
+            &lt;input type="text" id="name" name="name" placeholder="Ваше ім'я" required&gt;
+          &lt;/p&gt;
+          &lt;p&gt;
+            &lt;label for="email"&gt;Електронна пошта:&lt;/label&gt;&lt;br&gt;
+            &lt;input type="email" id="email" name="email" placeholder="name@example.com" required&gt;
+          &lt;/p&gt;
+        &lt;/fieldset&gt;
+
+        &lt;fieldset&gt;
+          &lt;legend&gt;Подорож&lt;/legend&gt;
+          &lt;p&gt;
+            &lt;label for="city"&gt;Місто:&lt;/label&gt;&lt;br&gt;
+            &lt;select id="city" name="city"&gt;
+              &lt;option value="kyiv"&gt;Київ&lt;/option&gt;
+              &lt;option value="lviv"&gt;Львів&lt;/option&gt;
+              &lt;option value="odesa"&gt;Одеса&lt;/option&gt;
+              &lt;option value="kharkiv"&gt;Харків&lt;/option&gt;
+              &lt;option value="chernivtsi"&gt;Чернівці&lt;/option&gt;
+            &lt;/select&gt;
+          &lt;/p&gt;
+          &lt;p&gt;
+            &lt;label for="date"&gt;Дата початку:&lt;/label&gt;&lt;br&gt;
+            &lt;input type="date" id="date" name="date"&gt;
+          &lt;/p&gt;
+          &lt;p&gt;
+            &lt;label for="people"&gt;Кількість людей:&lt;/label&gt;&lt;br&gt;
+            &lt;input type="number" id="people" name="people" min="1" max="20" value="1"&gt;
+          &lt;/p&gt;
+          &lt;p&gt;
+            Транспорт:&lt;br&gt;
+            &lt;input type="radio" id="train" name="transport" value="train" checked&gt;
+            &lt;label for="train"&gt;Потяг&lt;/label&gt;
+            &lt;input type="radio" id="bus" name="transport" value="bus"&gt;
+            &lt;label for="bus"&gt;Автобус&lt;/label&gt;
+            &lt;input type="radio" id="car" name="transport" value="car"&gt;
+            &lt;label for="car"&gt;Автомобіль&lt;/label&gt;
+          &lt;/p&gt;
+          &lt;p&gt;
+            Інтереси:&lt;br&gt;
+            &lt;input type="checkbox" id="history" name="interests" value="history"&gt;
+            &lt;label for="history"&gt;Історія&lt;/label&gt;
+            &lt;input type="checkbox" id="food" name="interests" value="food"&gt;
+            &lt;label for="food"&gt;Гастрономія&lt;/label&gt;
+            &lt;input type="checkbox" id="nature" name="interests" value="nature"&gt;
+            &lt;label for="nature"&gt;Природа&lt;/label&gt;
+          &lt;/p&gt;
+          &lt;p&gt;
+            &lt;label for="comment"&gt;Побажання:&lt;/label&gt;&lt;br&gt;
+            &lt;textarea id="comment" name="comment" rows="4" cols="40" placeholder="Напишіть, що для вас важливо"&gt;&lt;/textarea&gt;
+          &lt;/p&gt;
+        &lt;/fieldset&gt;
+
+        &lt;p&gt;
+          &lt;button type="submit"&gt;Надіслати заявку&lt;/button&gt;
+          &lt;button type="reset"&gt;Очистити&lt;/button&gt;
+        &lt;/p&gt;
+      &lt;/form&gt;
+    &lt;/section&gt;
+
+    &lt;section&gt;
+      &lt;h2&gt;Про проєкт&lt;/h2&gt;
+      &lt;p&gt;
+        Детальний опис предметної області, бізнес-логіки та вимог до застосунку:
+        &lt;a href="about.html" title="Опис предметної області"&gt;перейти на сторінку опису&lt;/a&gt;.
+      &lt;/p&gt;
+    &lt;/section&gt;
+
+  &lt;/main&gt;
+
+  &lt;hr&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;&amp;copy; 2026 Мандри Україною. Syzonenko Artem, група ІО-45, КПІ ім. Ігоря Сікорського, ФІОТ.&lt;/p&gt;
+  &lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </details>
+          </section>
+
+          <hr>
+
+          <section id="conclusions">
+            <h2>Висновки</h2>
+            <p>У ході лабораторної роботи я обрав предметну область «внутрішній туризм в Україні» і описав майбутній WEB-застосунок «Мандри Україною»: його користувачів, сутності, бізнес-логіку у вигляді сценарію, функціональні та нефункціональні вимоги.</p>
+            <p>Я створив репозиторії на GitHub для WEB-застосунку, самостійних робіт і звітного документа та налаштував для них GitHub Pages. На головній сторінці застосунку використав заголовки різних рівнів, зображення з підписами, таблицю з об'єднаними комірками (<code>colspan</code>, <code>rowspan</code>), нумеровані, марковані та вкладені списки, форму з різними типами полів і посилання на сторінку опису предметної області.</p>
+            <p>Також створив шаблон звітного HTML-документа, який буде доповнюватися результатами наступних лабораторних робіт.</p>
+          </section>
+
+          <hr>
+
+          <section id="questions">
+            <h2>Контрольні питання</h2>
+            <ol>
+              <li><b>Яка структура HTML-документа?</b> <code>&lt;!DOCTYPE html&gt;</code>, кореневий <code>&lt;html&gt;</code>, у ньому <code>&lt;head&gt;</code> (службова інформація: <code>&lt;meta&gt;</code>, <code>&lt;title&gt;</code>, підключення стилів) та <code>&lt;body&gt;</code> (вміст сторінки, що бачить користувач).</li>
+              <li><b>Дати визначення тега.</b> Тег — це елемент розмітки в кутових дужках, який вказує браузеру, як інтерпретувати вміст. Більшість тегів парні (<code>&lt;p&gt;...&lt;/p&gt;</code>), деякі одиночні (<code>&lt;img&gt;</code>, <code>&lt;br&gt;</code>). Тег може мати атрибути, що уточнюють його властивості.</li>
+              <li><b>Які теги використовуються при роботі з таблицями?</b> <code>table</code>, <code>caption</code>, <code>thead</code>, <code>tbody</code>, <code>tfoot</code>, <code>tr</code>, <code>th</code>, <code>td</code>, <code>colgroup</code>, <code>col</code>.</li>
+              <li><b>Які теги використовуються при роботі з зображеннями?</b> <code>img</code>, <code>figure</code>, <code>figcaption</code>, <code>picture</code> і <code>source</code>, а також <code>map</code>/<code>area</code> для карт-зображень.</li>
+              <li><b>Які теги використовуються при роботі зі списками?</b> <code>ol</code>, <code>ul</code>, <code>li</code>, а для списків визначень <code>dl</code>, <code>dt</code>, <code>dd</code>.</li>
+              <li><b>Перерахувати засоби опису таблиць в HTML.</b> Структурні теги (<code>table</code>, <code>tr</code>, <code>th</code>, <code>td</code>), групування рядків (<code>thead</code>, <code>tbody</code>, <code>tfoot</code>) і стовпців (<code>colgroup</code>, <code>col</code>), підпис <code>caption</code>, об'єднання комірок <code>colspan</code>/<code>rowspan</code>, атрибути оформлення <code>border</code>, <code>cellpadding</code>, <code>cellspacing</code>, <code>width</code>, <code>align</code> (оформлення сьогодні роблять через CSS).</li>
+            </ol>
+          </section>
+
+          <hr>
+
+          <section id="literature">
+            <h2>Список літератури</h2>
+            <ol>
+              <li>HTML Підручник. w3schools.com українською. <a href="https://w3schoolsua.github.io/html/index.html" target="_blank">https://w3schoolsua.github.io/html/index.html</a></li>
+              <li>HTML Довідник тегів. <a href="https://w3schoolsua.github.io/tags/index.html" target="_blank">https://w3schoolsua.github.io/tags/index.html</a></li>
+              <li>Український веб-довідник. <a href="https://css.in.ua/" target="_blank">https://css.in.ua/</a></li>
+              <li>Довідник по HTML тегам. <a href="https://css.in.ua/html/tags" target="_blank">https://css.in.ua/html/tags</a></li>
+              <li>Learn to Code. W3Schools. <a href="https://www.w3schools.com/" target="_blank">https://www.w3schools.com/</a></li>
+            </ol>
+          </section>
+
+        </main>
+      </td>
+    </tr>
+  </table>
+
+  <hr>
+  <footer>
+    <p>&copy; 2026 Сизоненко Артем, група ІО-45, ФІОТ, КПІ ім. Ігоря Сікорського. <a href="#theme">Нагору</a></p>
+  </footer>
+
+</body>
+</html>
