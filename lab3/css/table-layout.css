@@ -1,0 +1,85 @@
+/* ЛР3, завдання 2. Табличний макет, варіант 5.
+   Сітку сторінки утворює таблиця: 7 стовпців (4 колонки + 3 вузькі проміжки),
+   шапка і підвал об'єднують усі стовпці через colspan="7". */
+
+body {
+  margin: 0;
+  padding: 24px 0;
+  font-family: "Courier New", monospace;
+  background: #ffffff;
+}
+
+.layout {
+  margin: 0 auto;
+  border: 2px solid #000000;
+  border-collapse: collapse;
+  box-shadow: 10px 10px 0 #9a9a9a;
+}
+
+.layout td {
+  padding: 0;
+  border: 2px solid #000000;
+  font-size: 32px;
+  font-weight: bold;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.layout .header,
+.layout .footer {
+  height: 70px;
+  background: #ffcc00;
+}
+
+.layout .header {
+  text-align: left;
+}
+
+.layout .header input {
+  width: 40%;
+  height: 32px;
+  margin-left: 12px;
+  border: 2px solid #000000;
+  font: inherit;
+  font-size: 16px;
+}
+
+.layout .header span {
+  float: right;
+  margin: 12px 25% 0 0;
+}
+
+.layout .footer {
+  padding-left: 40px;
+  text-align: left;
+}
+
+.layout .col {
+  height: 340px;
+}
+
+.layout .blue  { background: #3366ff; }
+.layout .red   { background: #ff5050; }
+.layout .white { background: #ffffff; }
+
+.layout .gap {
+  border-top: 0;
+  border-bottom: 0;
+  background: #ffffff;
+}
+
+/* Фіксований макет: ширина таблиці й стовпців у пікселях */
+.fixed .layout {
+  width: 760px;
+}
+
+.fixed .layout .col { width: 160px; }
+.fixed .layout .gap { width: 20px; }
+
+/* Гумовий макет: ширина у відсотках від вікна браузера */
+.fluid .layout {
+  width: 90%;
+}
+
+.fluid .layout .col { width: 22%; }
+.fluid .layout .gap { width: 4%; }

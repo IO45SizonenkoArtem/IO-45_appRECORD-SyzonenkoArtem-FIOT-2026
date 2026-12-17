@@ -1,0 +1,104 @@
+/* ЛР3, завдання 2. Блочний макет на float, варіант 6.
+   Чотири колонки — плаваючі блоки div з float: left, підвал скасовує обтікання (clear). */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px 0;
+  font-family: "Courier New", monospace;
+  background: #ffffff;
+}
+
+.page {
+  margin: 0 auto;
+  border: 2px solid #000000;
+  box-shadow: 10px 10px 0 #9a9a9a;
+}
+
+.header,
+.footer {
+  height: 70px;
+  border-bottom: 2px solid #000000;
+  background: #ffcc00;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.header input {
+  float: left;
+  width: 40%;
+  height: 32px;
+  margin: 18px 0 0 12px;
+  border: 2px solid #000000;
+  font: inherit;
+  font-size: 16px;
+}
+
+.header span {
+  float: right;
+  margin: 14px 25% 0 0;
+}
+
+.columns::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+.column {
+  float: left;
+  height: 340px;
+  padding-top: 130px;
+  border-right: 2px solid #000000;
+  border-left: 2px solid #000000;
+  font-size: 32px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.column:first-child {
+  border-left: 0;
+}
+
+.column:last-child {
+  border-right: 0;
+}
+
+.blue  { background: #3366ff; }
+.red   { background: #ff5050; }
+.white { background: #ffffff; }
+
+.footer {
+  clear: both;
+  padding: 14px 0 0 40px;
+  border-top: 2px solid #000000;
+  border-bottom: 0;
+}
+
+/* Фіксований макет: розміри в пікселях */
+.fixed .page {
+  width: 760px;
+}
+
+.fixed .column {
+  width: 174px; /* (760 - 2*2 рамка - 3*20 проміжки) / 4 */
+  margin-left: 20px;
+}
+
+/* Гумовий макет: розміри у відсотках */
+.fluid .page {
+  width: 90%;
+}
+
+.fluid .column {
+  width: 22.75%;
+  margin-left: 3%;
+}
+
+/* Перша колонка притиснута до лівого краю в обох варіантах */
+.column:first-child {
+  margin-left: 0;
+}

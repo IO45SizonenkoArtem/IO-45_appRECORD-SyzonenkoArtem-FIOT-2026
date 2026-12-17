@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="1180" viewBox="0 0 820 1180">
+<title>Звіт — tablet</title>
+<rect width="820" height="1180" fill="#fffdf7"/>
+<g id="Шапка">
+<text x="360" y="56" font-family="Unbounded, Arial, sans-serif" font-size="26" font-weight="700" fill="#0a2f66" text-anchor="middle">ЗВІТИ З ЛАБОРАТОРНИХ РОБІТ</text>
+<text x="360" y="84" font-family="Unbounded, Arial, sans-serif" font-size="14" font-weight="600" fill="#1d2433" text-anchor="middle">З ДИСЦИПЛІНИ «WEB-ОРІЄНТОВАНІ ТЕХНОЛОГІЇ. FRONTEND РОЗРОБКИ»</text>
+<text x="360" y="112" font-family="Golos Text, Arial, sans-serif" font-size="14" font-weight="400" fill="#5d6677" text-anchor="middle">Виконавець: студент групи ІО-45 Сизоненко Артем Олександрович</text>
+<g id="Фото студента">
+<rect x="688" y="20" width="100" height="120" rx="8" fill="#ffffff" stroke="#0a2f66" stroke-width="2"/>
+<text x="738" y="86" font-family="Golos Text, Arial, sans-serif" font-size="12" font-weight="400" fill="#5d6677" text-anchor="middle">ФОТО</text>
+<text x="738" y="102" font-family="Golos Text, Arial, sans-serif" font-size="12" font-weight="400" fill="#5d6677" text-anchor="middle">студента</text>
+</g>
+</g>
+<g id="Вкладки лабораторних робіт">
+<rect x="32" y="160" width="144.8" height="46" rx="12" fill="#ffffff" stroke="#0a2f66" stroke-width="2"/>
+<text x="104.4" y="180" font-family="Golos Text, Arial, sans-serif" font-size="12" font-weight="600" fill="#0a2f66" text-anchor="middle">Лабораторна</text>
+<text x="104.4" y="196" font-family="Golos Text, Arial, sans-serif" font-size="12" font-weight="600" fill="#0a2f66" text-anchor="middle">робота №1</text>
+<rect x="184.8" y="160" width="144.8" height="46" rx="12" fill="#ffd500" stroke="#0a2f66" stroke-width="2"/>
+<text x="257.20000000000005" y="180" font-family="Golos Text, Arial, sans-serif" font-size="12" font-weight="600" fill="#0a2f66" text-anchor="middle">Лабораторна</text>
+<text x="257.20000000000005" y="196" font-family="Golos Text, Arial, sans-serif" font-size="12" font-weight="600" fill="#0a2f66" text-anchor="middle">робота №2</text>
+<rect x="337.6" y="160" width="144.8" height="46" rx="12" fill="#ffffff" stroke="#0a2f66" stroke-width="2"/>
+<text x="410" y="180" font-family="Golos Text, Arial, sans-serif" font-size="12" font-weight="600" fill="#0a2f66" text-anchor="middle">Лабораторна</text>
+<text x="410" y="196" font-family="Golos Text, Arial, sans-serif" font-size="12" font-weight="600" fill="#0a2f66" text-anchor="middle">робота №3</text>
+<rect x="490.40000000000003" y="160" width="144.8" height="46" rx="12" fill="#ffffff" stroke="#0a2f66" stroke-width="2"/>
+<text x="562.8000000000001" y="180" font-family="Golos Text, Arial, sans-serif" font-size="12" font-weight="600" fill="#0a2f66" text-anchor="middle">Лабораторна</text>
+<text x="562.8000000000001" y="196" font-family="Golos Text, Arial, sans-serif" font-size="12" font-weight="600" fill="#0a2f66" text-anchor="middle">робота №4</text>
+<rect x="643.2" y="160" width="144.8" height="46" rx="12" fill="#ffffff" stroke="#0a2f66" stroke-width="2"/>
+<text x="715.6" y="180" font-family="Golos Text, Arial, sans-serif" font-size="12" font-weight="600" fill="#0a2f66" text-anchor="middle">Лабораторна</text>
+<text x="715.6" y="196" font-family="Golos Text, Arial, sans-serif" font-size="12" font-weight="600" fill="#0a2f66" text-anchor="middle">робота №5</text>
+<rect x="32" y="216" width="144.8" height="46" rx="12" fill="#ffffff" stroke="#0a2f66" stroke-width="2"/>
+<text x="104.4" y="236" font-family="Golos Text, Arial, sans-serif" font-size="12" font-weight="600" fill="#0a2f66" text-anchor="middle">Лабораторна</text>
+<text x="104.4" y="252" font-family="Golos Text, Arial, sans-serif" font-size="12" font-weight="600" fill="#0a2f66" text-anchor="middle">робота №6</text>
+<rect x="184.8" y="216" width="144.8" height="46" rx="12" fill="#ffffff" stroke="#0a2f66" stroke-width="2"/>
+<text x="257.20000000000005" y="236" font-family="Golos Text, Arial, sans-serif" font-size="12" font-weight="600" fill="#0a2f66" text-anchor="middle">Лабораторна</text>
+<text x="257.20000000000005" y="252" font-family="Golos Text, Arial, sans-serif" font-size="12" font-weight="600" fill="#0a2f66" text-anchor="middle">робота №7</text>
+<rect x="337.6" y="216" width="144.8" height="46" rx="12" fill="#ffffff" stroke="#0a2f66" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="410" y="236" font-family="Golos Text, Arial, sans-serif" font-size="12" font-weight="600" fill="#9aa3b5" text-anchor="middle">Лабораторна</text>
+<text x="410" y="252" font-family="Golos Text, Arial, sans-serif" font-size="12" font-weight="600" fill="#9aa3b5" text-anchor="middle">робота №8</text>
+<rect x="490.40000000000003" y="216" width="144.8" height="46" rx="12" fill="#ffffff" stroke="#0a2f66" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="562.8000000000001" y="236" font-family="Golos Text, Arial, sans-serif" font-size="12" font-weight="600" fill="#9aa3b5" text-anchor="middle">Лабораторна</text>
+<text x="562.8000000000001" y="252" font-family="Golos Text, Arial, sans-serif" font-size="12" font-weight="600" fill="#9aa3b5" text-anchor="middle">робота №9</text>
+</g>
+<g id="Меню розділів (стрічка)">
+<rect x="32" y="290" width="204" height="38" rx="19" fill="#ffd500" stroke="#0a2f66" stroke-width="2"/>
+<text x="134" y="314" font-family="Golos Text, Arial, sans-serif" font-size="11" font-weight="700" fill="#0a2f66" text-anchor="middle">ТЕМА, МЕТА, ПОСИЛАННЯ</text>
+<rect x="244" y="290" width="148" height="38" rx="19" fill="#ffffff" stroke="#0a2f66" stroke-width="2"/>
+<text x="318" y="314" font-family="Golos Text, Arial, sans-serif" font-size="11" font-weight="700" fill="#0a2f66" text-anchor="middle">СЕЛЕКТОРИ ТЕГУ</text>
+<rect x="400" y="290" width="164" height="38" rx="19" fill="#ffffff" stroke="#0a2f66" stroke-width="2"/>
+<text x="482" y="314" font-family="Golos Text, Arial, sans-serif" font-size="11" font-weight="700" fill="#0a2f66" text-anchor="middle">СЕЛЕКТОРИ КЛАСІВ</text>
+<rect x="32" y="338" width="236" height="38" rx="19" fill="#ffffff" stroke="#0a2f66" stroke-width="2"/>
+<text x="150" y="362" font-family="Golos Text, Arial, sans-serif" font-size="11" font-weight="700" fill="#0a2f66" text-anchor="middle">СЕЛЕКТОРИ ІДЕНТИФІКАТОРІВ</text>
+<rect x="276" y="338" width="148" height="38" rx="19" fill="#ffffff" stroke="#0a2f66" stroke-width="2"/>
+<text x="350" y="362" font-family="Golos Text, Arial, sans-serif" font-size="11" font-weight="700" fill="#0a2f66" text-anchor="middle">ІНШІ СЕЛЕКТОРИ</text>
+<rect x="432" y="338" width="188" height="38" rx="19" fill="#ffffff" stroke="#0a2f66" stroke-width="2"/>
+<text x="526" y="362" font-family="Golos Text, Arial, sans-serif" font-size="11" font-weight="700" fill="#0a2f66" text-anchor="middle">CSS: ШРИФТИ, ТЕКСТ…</text>
+<rect x="628" y="338" width="84" height="38" rx="19" fill="#ffffff" stroke="#0a2f66" stroke-width="2"/>
+<text x="670" y="362" font-family="Golos Text, Arial, sans-serif" font-size="11" font-weight="700" fill="#0a2f66" text-anchor="middle">РЕЗЮМЕ</text>
+<rect x="32" y="386" width="124" height="38" rx="19" fill="#ffffff" stroke="#0a2f66" stroke-width="2"/>
+<text x="94" y="410" font-family="Golos Text, Arial, sans-serif" font-size="11" font-weight="700" fill="#0a2f66" text-anchor="middle">МАКЕТ ЗВІТУ</text>
+<rect x="164" y="386" width="100" height="38" rx="19" fill="#ffffff" stroke="#0a2f66" stroke-width="2"/>
+<text x="214" y="410" font-family="Golos Text, Arial, sans-serif" font-size="11" font-weight="700" fill="#0a2f66" text-anchor="middle">ВИСНОВКИ</text>
+<rect x="272" y="386" width="180" height="38" rx="19" fill="#ffffff" stroke="#0a2f66" stroke-width="2"/>
+<text x="362" y="410" font-family="Golos Text, Arial, sans-serif" font-size="11" font-weight="700" fill="#0a2f66" text-anchor="middle">КОНТРОЛЬНІ ПИТАННЯ</text>
+</g>
+<g id="Місце виведення інформації">
+<rect x="32" y="400" width="756" height="740" rx="14" fill="#ffffff" stroke="#0a2f66" stroke-width="2"/>
+<text x="56" y="436" font-family="Golos Text, Arial, sans-serif" font-size="11" font-weight="600" fill="#5d6677" text-anchor="start">ЛАБОРАТОРНА РОБОТА №2. КАСКАДНІ ТАБЛИЦІ СТИЛІВ</text>
+<rect x="56" y="448" width="708" height="1" rx="0" fill="#d9dee8" stroke="none" stroke-width="2"/>
+<text x="56" y="484" font-family="Unbounded, Arial, sans-serif" font-size="22" font-weight="700" fill="#0a2f66" text-anchor="start">Місце виведення інформації</text>
+<rect x="56" y="508" width="708" height="6" rx="3" fill="#d9dee8" stroke="none" stroke-width="2"/>
+<rect x="56" y="522" width="708" height="6" rx="3" fill="#d9dee8" stroke="none" stroke-width="2"/>
+<rect x="56" y="536" width="424.8" height="6" rx="3" fill="#d9dee8" stroke="none" stroke-width="2"/>
+<g id="Блок коду">
+<rect x="56" y="560" width="708" height="120" rx="10" fill="#f6f8fb" stroke="#d9dee8" stroke-width="1"/>
+<rect x="56" y="560" width="708" height="28" rx="10" fill="#e9eef6" stroke="none" stroke-width="2"/>
+<text x="68" y="579" font-family="JetBrains Mono, Arial, sans-serif" font-size="11" font-weight="600" fill="#0a2f66" text-anchor="start">css/style.css</text>
+<rect x="72" y="604" width="473.2" height="6" rx="3" fill="#c7d0de" stroke="none" stroke-width="2"/>
+<rect x="72" y="620" width="473.2" height="6" rx="3" fill="#c7d0de" stroke="none" stroke-width="2"/>
+<rect x="72" y="636" width="473.2" height="6" rx="3" fill="#c7d0de" stroke="none" stroke-width="2"/>
+<rect x="72" y="652" width="283.91999999999996" height="6" rx="3" fill="#c7d0de" stroke="none" stroke-width="2"/>
+</g>
+<g id="Скріншот">
+<rect x="56" y="700" width="520" height="260" rx="6" fill="#c9d6e8" stroke="none" stroke-width="2"/>
+<path d="M56 960L238 817L368 895L446 856L576 960Z" fill="#aebfd8"/>
+<circle cx="446" cy="778" r="20.8" fill="#e9eef6"/>
+</g>
+</g>
+</svg>

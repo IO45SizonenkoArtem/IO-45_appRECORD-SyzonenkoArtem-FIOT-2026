@@ -1,0 +1,373 @@
+/* ЛР3, завдання 3. Сторінка товару, варіант 9.
+   Усе розташування елементів виконано лише за допомогою Flexbox. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #4a4a4a;
+  background: #ffffff;
+  font-family: "Open Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- 1. Картка товару: flex-рядок із двох колонок ---------- */
+.product {
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+  padding: 24px 0 32px;
+  border-top: 1px solid #ececec;
+}
+
+.product-media {
+  position: relative;
+  flex: 0 1 48%;
+}
+
+.product-info {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+}
+
+.product-info h1 {
+  margin: 0;
+  color: #333333;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+/* Ціна: стара і нова в одному рядку, вирівнювання по базовій лінії */
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 8px 0 16px;
+}
+
+del {
+  color: #3e64ff;
+}
+
+.price del {
+  font-size: 20px;
+}
+
+ins {
+  color: #ef4b22;
+  text-decoration: none;
+}
+
+.price ins {
+  font-size: 28px;
+}
+
+.saving,
+.countdown {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0 0 14px;
+  font-size: 15px;
+}
+
+.saving {
+  color: #24a08b;
+}
+
+.countdown {
+  color: #f79b5b;
+}
+
+.saving svg,
+.countdown svg {
+  flex: 0 0 22px;
+  height: 22px;
+}
+
+.description {
+  margin: 0 0 12px;
+  line-height: 1.85;
+}
+
+/* Кнопка: flex всередині, щоб текст і стрілка були по центру */
+.buy {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  color: #ffffff;
+  background: #ee1d23;
+  font-size: 20px;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.buy:hover,
+.buy:focus-visible {
+  background: #c4141a;
+}
+
+/* Переваги: кожен рядок — flex (іконка + текст) */
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 20px;
+  padding-left: 32px;
+}
+
+.features li {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 15px;
+}
+
+.features svg {
+  flex: 0 0 40px;
+  height: 40px;
+}
+
+/* ---------- Значок «Акція!» ---------- */
+.badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 108px;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.badge-label {
+  padding: 1px 0;
+  color: #ffffff;
+  background: #ef4b22;
+  font-size: 14px;
+}
+
+.badge-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  color: #333333;
+}
+
+.badge-number {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.badge-unit {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: right;
+}
+
+.badge-save {
+  font-size: 9px;
+  color: #666666;
+}
+
+.badge-small {
+  width: 86px;
+}
+
+.badge-small .badge-number {
+  font-size: 20px;
+}
+
+.badge-small .badge-label {
+  font-size: 12px;
+}
+
+/* ---------- 2. Схожі товари: flex-рядок з переносом ---------- */
+.related h2 {
+  margin: 0 0 16px;
+  color: #333333;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid #ececec;
+}
+
+.card {
+  display: flex;
+  flex: 1 1 calc(25% - 22px);
+  flex-direction: column;
+  min-width: 200px;
+}
+
+.card-media {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  margin: 0;
+  color: #8a8a8a;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.card h3 a:hover {
+  color: #ef4b22;
+}
+
+.card-price {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+
+.card-price del {
+  color: #8a8a8a;
+}
+
+.card-price ins {
+  color: #3e64ff;
+}
+
+.card-buy {
+  border-bottom: 1px solid #333333;
+  color: #333333;
+}
+
+/* ---------- 3. Підвал: чотири flex-колонки ---------- */
+.footer {
+  padding: 24px 0 40px;
+  font-size: 14px;
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.footer-col {
+  display: flex;
+  flex: 1 1 200px;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-col h2 {
+  margin: 0 0 12px;
+  padding: 0 12px 12px;
+  border-bottom: 1px solid #ececec;
+  color: #333333;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.footer-col ul {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-col a:hover {
+  color: #ef4b22;
+}
+
+.footer-col p {
+  margin: 0;
+}
+
+.mail {
+  display: flex;
+  align-self: flex-start;
+  width: 22px;
+  margin-top: 20px;
+}
+
+.logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.logo {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.logo-np  { color: #da291c; }
+.logo-pb  { color: #2a8b2a; }
+.logo-wfp { color: #1f2d5a; font-size: 18px; font-weight: 400; letter-spacing: 0.05em; }
+.logo-visa { color: #1a4fa0; font-style: italic; }
+.logo-mc  { color: #eb7a00; }
+.logo-pci { padding: 2px 6px; border-radius: 10px; color: #ffffff; background: #2a8b6a; }
+
+/* ---------- Адаптивність ---------- */
+@media (max-width: 900px) {
+  .product {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .product-media {
+    flex-basis: auto;
+    align-self: center;
+    max-width: 520px;
+  }
+
+  .card {
+    flex-basis: calc(50% - 22px);
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    flex-basis: 100%;
+  }
+
+  .features {
+    padding-left: 0;
+  }
+}

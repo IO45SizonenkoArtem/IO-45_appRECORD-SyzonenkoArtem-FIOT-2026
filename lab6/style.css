@@ -1,0 +1,130 @@
+/* Спільний файл стилів для всіх завдань ЛР №6 */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 1.5rem;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 1.05rem;
+  color: #1d2b1d;
+  background: #ffffff;
+}
+
+.task {
+  max-width: 40rem;
+  padding: 1rem 1.5rem 1.5rem;
+  background: #85c584;
+}
+
+.taskTitle {
+  margin: 0.4rem 0 1rem;
+  font-size: 1.6rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+input,
+button {
+  font: inherit;
+  font-family: Arial, sans-serif;
+  font-size: 0.95rem;
+}
+
+input {
+  min-width: 12rem;
+  padding: 0.25rem 0.4rem;
+  border: 1px solid #767676;
+}
+
+button {
+  padding: 0.25rem 0.7rem;
+  border: 1px solid #767676;
+  border-radius: 3px;
+  background: #efefef;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e2e2e2;
+}
+
+.hint {
+  margin: 0.8rem 0 0;
+  font-size: 0.95rem;
+}
+
+.result {
+  min-height: 1.4em;
+  margin: 0.6rem 0 0;
+  font-weight: bold;
+}
+
+/* Завдання 5 */
+#place {
+  width: 6rem;
+  height: 10rem;
+  background: green;
+}
+
+/* Завдання 7 */
+#categories {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+#categories h2 {
+  margin: 0.6rem 0 0.2rem;
+  font-size: 1.2rem;
+}
+
+/* Завдання 8 */
+.login-form {
+  display: grid;
+  gap: 0.7rem;
+  max-width: 20rem;
+}
+
+.login-form label {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.login-form button {
+  justify-self: start;
+}
+
+/* Завдання 9 */
+.widget p {
+  margin-top: 0;
+}
+
+/* Завдання 10 */
+#controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+#controls input {
+  min-width: 6rem;
+  width: 6rem;
+}
+
+#boxes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+}
+
+.links li {
+  margin-bottom: 0.3rem;
+}

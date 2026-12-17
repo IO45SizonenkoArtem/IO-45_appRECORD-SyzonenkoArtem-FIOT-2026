@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" font-family="Arial, sans-serif">
+  <rect width="400" height="480" fill="#dd3136"/>
+  <path d="M200 50l130 46-20 172-110 60-110-60-20-172z" fill="#ffffff"/>
+  <path d="M200 50l130 46-20 172-110 60z" fill="#ececec"/>
+  <path d="M200 92l-80 180h30l16-40h68l16 40h30zm-22 112l22-54 22 54z" fill="#dd3136"/>
+  <text x="200" y="420" font-size="50" font-weight="bold" text-anchor="middle" fill="#fff">Angular 8.0</text>
+</svg>

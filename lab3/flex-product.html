@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML і CSS Професійний курс частина 1 | Flexbox, варіант 9</title>
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/flex-product.css">
+</head>
+<body>
+
+  <main class="container">
+
+    <!-- Картка товару: два стовпці (фото + інформація) -->
+    <section class="product">
+      <div class="product-media">
+        <img src="images/course-html-css.svg" alt="Обкладинка курсу HTML і CSS, частина 1" width="600" height="720">
+        <div class="badge">
+          <span class="badge-label">Акція!</span>
+          <span class="badge-body">
+            <span class="badge-number">67</span>
+            <span class="badge-unit">%<br>мінус</span>
+          </span>
+          <span class="badge-save">Економія 800 грн</span>
+        </div>
+      </div>
+
+      <div class="product-info">
+        <h1>HTML і CSS Професійний курс частина 1</h1>
+
+        <p class="price">
+          <del>1,190 грн</del>
+          <ins>390 грн</ins>
+        </p>
+
+        <p class="saving">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a7 6 0 0 1 14-1h2v4h-2a7 7 0 0 1-3 3v3h-3v-2h-3v2H6v-4a6 6 0 0 1-2-5z" fill="#f4a3b4"/><circle cx="15" cy="10" r="1" fill="#333"/><circle cx="11" cy="4" r="2.5" fill="#f4b400"/></svg>
+          <span>Ви економите: <b>800 грн</b> (67%)</span>
+        </p>
+
+        <p class="countdown">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="#f4a000" stroke-width="2"/><path d="M12 9v4l3 2M9 2h6" stroke="#f4a000" stroke-width="2" fill="none"/></svg>
+          <span>Поспішайте! Закінчується через <span id="countdown-time">1 день 12 годин 03 хв 38 сек</span></span>
+        </p>
+
+        <p class="description">Відеозапис курсу HTML і CSS. На цьому курсі ви навчитеся робити справжні
+          проєкти, такі ж за рівнем складності, як в індустрії. І будете робити їх правильно, щоб
+          після навчання видавати результат високого рівня, за який компанії готові платити.</p>
+
+        <a class="buy" href="#">Купити <span aria-hidden="true">→</span></a>
+
+        <ul class="features">
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="8" width="22" height="15" rx="2" fill="none" stroke="#333" stroke-width="2"/><path d="M3 13h22" stroke="#333" stroke-width="3"/><rect x="14" y="16" width="15" height="10" rx="2" fill="#fff" stroke="#333" stroke-width="2"/><path d="M17 21h9" stroke="#333" stroke-width="2"/></svg>
+            <span>безпечні платежі</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M15 3l10 4v8c0 7-5 11-10 13C10 26 5 22 5 15V7z" fill="none" stroke="#333" stroke-width="2"/><circle cx="20" cy="21" r="6" fill="#fff" stroke="#333" stroke-width="2"/><path d="M17 21l2 2 4-4" stroke="#333" stroke-width="2" fill="none"/></svg>
+            <span>Захист персональних даних</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="13" r="9" fill="none" stroke="#333" stroke-width="2"/><circle cx="16" cy="13" r="5" fill="none" stroke="#333" stroke-width="2"/><path d="M11 21l-3 9 4-2 3 3 1-7M21 21l3 9-4-2-3 3-1-7" fill="none" stroke="#333" stroke-width="2"/></svg>
+            <span>100% унікальні матеріали</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="10" width="22" height="18" rx="3" fill="none" stroke="#333" stroke-width="2"/><path d="M8 10l3-5h10l3 5" fill="none" stroke="#333" stroke-width="2"/><circle cx="24" cy="19" r="5" fill="#fff" stroke="#333" stroke-width="2"/><path d="M24 17v4" stroke="#333" stroke-width="2"/></svg>
+            <span>Гарантія кращої ціни</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Схожі товари: рядок із чотирьох карток -->
+    <section class="related">
+      <h2>Схожі товари</h2>
+
+      <ul class="cards">
+        <li class="card">
+          <div class="card-media">
+            <img src="images/course-linux.svg" alt="Обкладинка курсу Linux" width="400" height="480">
+            <div class="badge badge-small">
+              <span class="badge-label">Акція!</span>
+              <span class="badge-body"><span class="badge-number">67</span><span class="badge-unit">%<br>мінус</span></span>
+              <span class="badge-save">Економія 800 грн</span>
+            </div>
+          </div>
+          <h3><a href="#">Linux з нуля – відеокурс</a></h3>
+          <p class="card-price"><del>1,190 грн</del> <ins>390 грн</ins></p>
+        </li>
+
+        <li class="card">
+          <div class="card-media">
+            <img src="images/course-windows.svg" alt="Обкладинка курсу з адміністрування Windows Server" width="400" height="480">
+            <div class="badge badge-small">
+              <span class="badge-label">Акція!</span>
+              <span class="badge-body"><span class="badge-number">63</span><span class="badge-unit">%<br>мінус</span></span>
+              <span class="badge-save">Економія 500 грн</span>
+            </div>
+          </div>
+          <h3><a href="#">Віддалене адміністрування серверів Windows</a></h3>
+          <p class="card-price"><del>790 грн</del> <ins>290 грн</ins></p>
+        </li>
+
+        <li class="card">
+          <div class="card-media">
+            <img src="images/course-angular.svg" alt="Обкладинка курсу Angular 8" width="400" height="480">
+            <div class="badge badge-small">
+              <span class="badge-label">Акція!</span>
+              <span class="badge-body"><span class="badge-number">67</span><span class="badge-unit">%<br>мінус</span></span>
+              <span class="badge-save">Економія 800 грн</span>
+            </div>
+          </div>
+          <h3><a href="#">Курс Angular 8</a></h3>
+          <p class="card-price"><del>1,190 грн</del> <ins>390 грн</ins></p>
+        </li>
+
+        <li class="card">
+          <div class="card-media">
+            <img src="images/course-sysadmin.svg" alt="Обкладинка відеокурсу системного адміністратора" width="400" height="480">
+            <div class="badge badge-small">
+              <span class="badge-label">Акція!</span>
+              <span class="badge-body"><span class="badge-number">51</span><span class="badge-unit">%<br>мінус</span></span>
+              <span class="badge-save">Економія 400 грн</span>
+            </div>
+          </div>
+          <h3><a href="#">Відеокурс системного адміністратора</a></h3>
+          <p class="card-price"><a class="card-buy" href="#">Купити</a></p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Підвал: чотири колонки -->
+  <footer class="footer">
+    <div class="container footer-row">
+      <section class="footer-col">
+        <h2>Допомога</h2>
+        <ul>
+          <li><a href="#">Довідка</a></li>
+          <li><a href="#">Конфіденційність</a></li>
+          <li><a href="#">Умови використання</a></li>
+        </ul>
+      </section>
+
+      <section class="footer-col">
+        <h2>Зв'язатися з нами</h2>
+        <a class="mail" href="#" aria-label="Написати листа">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1" fill="none" stroke="#333" stroke-width="1.6"/><path d="M3 7l9 6 9-6" fill="none" stroke="#333" stroke-width="1.6"/></svg>
+        </a>
+      </section>
+
+      <section class="footer-col">
+        <h2>Наші партнери</h2>
+        <div class="logos">
+          <span class="logo logo-np">Нова пошта</span>
+          <span class="logo logo-pb">ПриватБанк</span>
+          <span class="logo logo-wfp">WAYFORPAY</span>
+        </div>
+      </section>
+
+      <section class="footer-col">
+        <h2>Безпечні платежі</h2>
+        <div class="logos">
+          <span class="logo logo-visa">Verified by VISA</span>
+          <span class="logo logo-mc">Mastercard SecureCode</span>
+          <span class="logo logo-pci">PCI DSS</span>
+        </div>
+        <p>Усі операції на нашому сайті безпечні і проходять з використанням шифрованого SSL</p>
+      </section>
+    </div>
+  </footer>
+
+  <script>
+    // Зворотний відлік до кінця акції (1 день 12 год 03 хв 38 с від відкриття сторінки)
+    const output = document.querySelector('#countdown-time');
+    const deadline = Date.now() + ((36 * 60 + 3) * 60 + 38) * 1000;
+
+    function renderCountdown() {
+      const left = Math.max(0, Math.round((deadline - Date.now()) / 1000));
+      const days = Math.floor(left / 86400);
+      const hours = Math.floor(left % 86400 / 3600);
+      const minutes = String(Math.floor(left % 3600 / 60)).padStart(2, '0');
+      const seconds = String(left % 60).padStart(2, '0');
+      output.textContent = `${days} день ${hours} годин ${minutes} хв ${seconds} сек`;
+    }
+
+    renderCountdown();
+    setInterval(renderCountdown, 1000);
+  </script>
+</body>
+</html>

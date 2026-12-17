@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛР №6. DOM. Події. Делегування подій | Звіти Сизоненко А.О., ІО-45</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/report.css">
+  <link rel="stylesheet" href="css/media.css">
+  <script src="js/report.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#output">До змісту</a>
+
+  <header class="report-header">
+    <div class="report-title">
+      <h1>Звіти з лабораторних робіт</h1>
+      <p class="discipline">з дисципліни «WEB-орієнтовані технології. Frontend розробки»</p>
+      <p class="author"><span>Виконавець:</span> студент групи ІО-45 <b>Сизоненко Артем Олександрович</b></p>
+    </div>
+    <figure class="student-photo">
+      <img src="images/photo.svg" alt="Фото студента" width="110" height="130">
+      <figcaption>ФОТО студента</figcaption>
+    </figure>
+  </header>
+
+  <nav class="lab-tabs" aria-label="Лабораторні роботи">
+    <ul>
+          <li><a class="tab" href="index.html">Лабораторна робота №1</a></li>
+          <li><a class="tab" href="lab2.html">Лабораторна робота №2</a></li>
+          <li><a class="tab" href="lab3.html">Лабораторна робота №3</a></li>
+          <li><a class="tab" href="lab4.html">Лабораторна робота №4</a></li>
+          <li><a class="tab" href="lab5.html">Лабораторна робота №5</a></li>
+          <li><a class="tab" href="lab6.html" aria-current="page">Лабораторна робота №6</a></li>
+          <li><a class="tab" href="lab7.html">Лабораторна робота №7</a></li>
+          <li><span class="tab is-disabled" aria-disabled="true">Лабораторна робота №8</span></li>
+          <li><span class="tab is-disabled" aria-disabled="true">Лабораторна робота №9</span></li>
+    </ul>
+  </nav>
+
+  <div class="report-layout">
+    <nav class="section-menu" aria-label="Розділи лабораторної роботи №6">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="section-list">Розділи ЛР №6</button>
+      <ul id="section-list">
+          <li><a class="pill" href="#theme">Тема, постановка задачі</a></li>
+          <li><a class="pill" href="#task1">Завдання №1</a></li>
+          <li><a class="pill" href="#task3">Завдання №3</a></li>
+          <li><a class="pill" href="#task5">Завдання №5</a></li>
+          <li><a class="pill" href="#task7">Завдання №7</a></li>
+          <li><a class="pill" href="#task8">Завдання №8</a></li>
+          <li><a class="pill" href="#task9">Завдання №9</a></li>
+          <li><a class="pill" href="#task10">Завдання №10</a></li>
+          <li><a class="pill" href="#delegation">Делегування у WEB-застосунку</a></li>
+          <li><a class="pill" href="#conclusions">Висновки</a></li>
+      </ul>
+    </nav>
+
+    <main class="output" id="output" tabindex="-1">
+      <p class="lab-label">Лабораторна робота №6. DOM. Події. Делегування подій</p>
+
+        <section class="report-section" id="theme" aria-labelledby="theme-title">
+          <h2 id="theme-title">Лабораторна робота №6. Тема і постановка задачі</h2>
+<h3>Тема</h3>
+<p>Прототипи. Класи. Об'єктна модель документа (DOM). Події. Об'єкт події. Делегування подій.</p>
+<h3>Мета</h3>
+<p>Придбати практичні навички роботи з DOM, подіями, делегуванням подій.</p>
+<h3>Постановка задачі</h3>
+<ol>
+  <li>Розмістити у звітному документі тему і постановку задачі.</li>
+  <li>Виконати завдання з таблиці №1 для непарних номерів у списку групи (номер 15): варіанти <b>1, 3, 5, 7, 8, 9, 10</b>. Кожне завдання — окремий HTML-документ і скрипт, усі підключають спільний <code>style.css</code>.</li>
+  <li>Розмістити у звіті програмний код, скріни коду і результати виконання з назвами файлів.</li>
+  <li>У власному WEB-застосунку реалізувати делегування подій: при виборі елемента колекції відкривається модальне вікно з його описом.</li>
+</ol>
+<h3>Посилання</h3>
+<ul class="links">
+<li><a href="https://github.com/IO45SizonenkoArtem/IO-45_appWEB-SyzonenkoArtem-FIOT-2026" target="_blank" rel="noopener">Репозиторій власного WEB-застосунку</a><span class="url">https://github.com/IO45SizonenkoArtem/IO-45_appWEB-SyzonenkoArtem-FIOT-2026</span></li>
+<li><a href="https://io45sizonenkoartem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">Жива сторінка власного WEB-застосунку</a><span class="url">https://io45sizonenkoartem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/</span></li>
+<li><a href="https://github.com/IO45SizonenkoArtem/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026" target="_blank" rel="noopener">Репозиторій звітного HTML-документа</a><span class="url">https://github.com/IO45SizonenkoArtem/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026</span></li>
+<li><a href="https://io45sizonenkoartem.github.io/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">Жива сторінка звітного HTML-документа</a><span class="url">https://io45sizonenkoartem.github.io/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026/</span></li>
+<li><a href="https://github.com/IO45SizonenkoArtem/LR_IO-45_Syzonenko" target="_blank" rel="noopener">Репозиторій WEB-застосунку з завданнями (LR_IO-45_Syzonenko)</a><span class="url">https://github.com/IO45SizonenkoArtem/LR_IO-45_Syzonenko</span></li>
+<li><a href="https://io45sizonenkoartem.github.io/LR_IO-45_Syzonenko/" target="_blank" rel="noopener">Жива сторінка WEB-застосунку з завданнями</a><span class="url">https://io45sizonenkoartem.github.io/LR_IO-45_Syzonenko/</span></li>
+</ul>
+<p>Сторінки завдань лежать у двох місцях: у репозиторії з завданнями (<code>lesson-6/</code>) і в репозиторії звіту (<code>lab6/</code>), звідки вбудовані в цей звіт.</p>
+<details class="code">
+<summary>lab6/style.css · 131 рядків · спільний файл стилів</summary>
+<pre><code class="hljs language-css"><span class="hljs-comment">/* Спільний файл стилів для всіх завдань ЛР №6 */</span>
+
+* {
+  <span class="hljs-attribute">box-sizing</span>: border-box;
+}
+
+<span class="hljs-selector-tag">body</span> {
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">1.5rem</span>;
+  <span class="hljs-attribute">font-family</span>: <span class="hljs-string">&quot;Times New Roman&quot;</span>, Times, serif;
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">1.05rem</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#1d2b1d</span>;
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#ffffff</span>;
+}
+
+<span class="hljs-selector-class">.task</span> {
+  <span class="hljs-attribute">max-width</span>: <span class="hljs-number">40rem</span>;
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">1rem</span> <span class="hljs-number">1.5rem</span> <span class="hljs-number">1.5rem</span>;
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#85c584</span>;
+}
+
+<span class="hljs-selector-class">.taskTitle</span> {
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0.4rem</span> <span class="hljs-number">0</span> <span class="hljs-number">1rem</span>;
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">1.6rem</span>;
+}
+
+<span class="hljs-selector-class">.row</span> {
+  <span class="hljs-attribute">display</span>: flex;
+  <span class="hljs-attribute">flex-wrap</span>: wrap;
+  <span class="hljs-attribute">gap</span>: <span class="hljs-number">0.4rem</span>;
+}
+
+<span class="hljs-selector-tag">input</span>,
+<span class="hljs-selector-tag">button</span> {
+  <span class="hljs-attribute">font</span>: inherit;
+  <span class="hljs-attribute">font-family</span>: Arial, sans-serif;
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">0.95rem</span>;
+}
+
+<span class="hljs-selector-tag">input</span> {
+  <span class="hljs-attribute">min-width</span>: <span class="hljs-number">12rem</span>;
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">0.25rem</span> <span class="hljs-number">0.4rem</span>;
+  <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid <span class="hljs-number">#767676</span>;
+}
+
+<span class="hljs-selector-tag">button</span> {
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">0.25rem</span> <span class="hljs-number">0.7rem</span>;
+  <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid <span class="hljs-number">#767676</span>;
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">3px</span>;
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#efefef</span>;
+  <span class="hljs-attribute">cursor</span>: pointer;
+}
+
+<span class="hljs-selector-tag">button</span><span class="hljs-selector-pseudo">:hover</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#e2e2e2</span>;
+}
+
+<span class="hljs-selector-class">.hint</span> {
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0.8rem</span> <span class="hljs-number">0</span> <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">0.95rem</span>;
+}
+
+<span class="hljs-selector-class">.result</span> {
+  <span class="hljs-attribute">min-height</span>: <span class="hljs-number">1.4em</span>;
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0.6rem</span> <span class="hljs-number">0</span> <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">font-weight</span>: bold;
+}
+
+<span class="hljs-comment">/* Завдання 5 */</span>
+<span class="hljs-selector-id">#place</span> {
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">6rem</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">10rem</span>;
+  <span class="hljs-attribute">background</span>: green;
+}
+
+<span class="hljs-comment">/* Завдання 7 */</span>
+<span class="hljs-selector-id">#categories</span> {
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">padding-left</span>: <span class="hljs-number">1.2rem</span>;
+}
+
+<span class="hljs-selector-id">#categories</span> <span class="hljs-selector-tag">h2</span> {
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0.6rem</span> <span class="hljs-number">0</span> <span class="hljs-number">0.2rem</span>;
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">1.2rem</span>;
+}
+
+<span class="hljs-comment">/* Завдання 8 */</span>
+<span class="hljs-selector-class">.login-form</span> {
+  <span class="hljs-attribute">display</span>: grid;
+  <span class="hljs-attribute">gap</span>: <span class="hljs-number">0.7rem</span>;
+  <span class="hljs-attribute">max-width</span>: <span class="hljs-number">20rem</span>;
+}
+
+<span class="hljs-selector-class">.login-form</span> <span class="hljs-selector-tag">label</span> {
+  <span class="hljs-attribute">display</span>: grid;
+  <span class="hljs-attribute">gap</span>: <span class="hljs-number">0.2rem</span>;
+}
+
+<span class="hljs-selector-class">.login-form</span> <span class="hljs-selector-tag">button</span> {
+  <span class="hljs-attribute">justify-self</span>: start;
+}
+
+<span class="hljs-comment">/* Завдання 9 */</span>
+<span class="hljs-selector-class">.widget</span> <span class="hljs-selector-tag">p</span> {
+  <span class="hljs-attribute">margin-top</span>: <span class="hljs-number">0</span>;
+}
+
+<span class="hljs-comment">/* Завдання 10 */</span>
+<span class="hljs-selector-id">#controls</span> {
+  <span class="hljs-attribute">display</span>: flex;
+  <span class="hljs-attribute">flex-wrap</span>: wrap;
+  <span class="hljs-attribute">gap</span>: <span class="hljs-number">0.4rem</span>;
+}
+
+<span class="hljs-selector-id">#controls</span> <span class="hljs-selector-tag">input</span> {
+  <span class="hljs-attribute">min-width</span>: <span class="hljs-number">6rem</span>;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">6rem</span>;
+}
+
+<span class="hljs-selector-id">#boxes</span> {
+  <span class="hljs-attribute">display</span>: flex;
+  <span class="hljs-attribute">flex-wrap</span>: wrap;
+  <span class="hljs-attribute">align-items</span>: flex-end;
+  <span class="hljs-attribute">gap</span>: <span class="hljs-number">0.4rem</span>;
+  <span class="hljs-attribute">margin-top</span>: <span class="hljs-number">0.8rem</span>;
+}
+
+<span class="hljs-selector-class">.links</span> <span class="hljs-selector-tag">li</span> {
+  <span class="hljs-attribute">margin-bottom</span>: <span class="hljs-number">0.3rem</span>;
+}</code></pre>
+</details>
+        </section>
+
+        <section class="report-section" id="task1" aria-labelledby="task1-title">
+          <h2 id="task1-title">Завдання №1. Кнопка SHOW ME</h2>
+<div class="task"><p><b>Умова.</b> Натискання на кнопку "SHOW ME" має виводити значення з поля введення у консолі.</p></div>
+<p>Файли: <code>lab6/1-show-me.html</code>, <code>lab6/js/task-1.js</code>, спільний <code>lab6/style.css</code>. <a href="lab6/1-show-me.html" target="_blank" rel="noopener">Відкрити окремо</a></p>
+<h3>HTML-розмітка у звітному документі</h3>
+<iframe class="frame" src="lab6/1-show-me.html" title="Завдання 1" style="height:220px" loading="lazy"></iframe>
+<h3>Скрін програмного коду</h3>
+<div class="grid-2">
+<figure class="shot ">
+<a href="images/lab6/code-task1-html.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab6/code-task1-html.png" alt="1-show-me.html" width="760" height="509" loading="lazy"></a>
+<figcaption>1-show-me.html</figcaption>
+</figure>
+<figure class="shot ">
+<a href="images/lab6/code-task1-js.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab6/code-task1-js.png" alt="js/task-1.js" width="760" height="266" loading="lazy"></a>
+<figcaption>js/task-1.js</figcaption>
+</figure>
+</div>
+<h3>Результат виконання</h3>
+<figure class="shot " style="max-width:700px">
+<a href="images/lab6/task1-page.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab6/task1-page.png" alt="Сторінка завдання після дій користувача" width="688" height="185" loading="lazy"></a>
+<figcaption>Сторінка завдання після дій користувача</figcaption>
+</figure>
+<p>Введено «  Київ  », порожнє поле і «Львів»: значення поля виводиться в консоль як є (з пробілами).</p>
+<figure class="shot ">
+<a href="images/lab6/task1-console.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab6/task1-console.png" alt="Вкладка Console" width="900" height="155" loading="lazy"></a>
+<figcaption>Вкладка Console</figcaption>
+</figure>
+<details class="code">
+<summary>lab6/js/task-1.js · 10 рядків</summary>
+<pre><code class="hljs language-javascript"><span class="hljs-comment">// ЗАВДАННЯ 1. Натискання на кнопку &quot;SHOW ME&quot; має виводити значення</span>
+<span class="hljs-comment">// з поля введення у консолі.</span>
+
+<span class="hljs-keyword">const</span> showButton = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;#show-me&#x27;</span>);
+<span class="hljs-keyword">const</span> showInput = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;#show-input&#x27;</span>);
+
+showButton.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;click&#x27;</span>, <span class="hljs-function">() =&gt;</span> {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Значення поля: &quot;<span class="hljs-subst">${showInput.value}</span>&quot;`</span>);
+});</code></pre>
+</details>
+        </section>
+
+        <section class="report-section" id="task3" aria-labelledby="task3-title">
+          <h2 id="task3-title">Завдання №3. Приховати / показати пароль</h2>
+<div class="task"><p><b>Умова.</b> Кнопка "Приховати" ховає текст, виводячи зірочки замість введеної інформації, і змінює назву на "Розкрити". При повторному натисканні текст знову стає доступним і кнопка набуває початкового вигляду.</p></div>
+<p>Файли: <code>lab6/3-hide-password.html</code>, <code>lab6/js/task-3.js</code>, спільний <code>lab6/style.css</code>. <a href="lab6/3-hide-password.html" target="_blank" rel="noopener">Відкрити окремо</a></p>
+<h3>HTML-розмітка у звітному документі</h3>
+<iframe class="frame" src="lab6/3-hide-password.html" title="Завдання 3" style="height:200px" loading="lazy"></iframe>
+<h3>Скрін програмного коду</h3>
+<div class="grid-2">
+<figure class="shot ">
+<a href="images/lab6/code-task3-html.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab6/code-task3-html.png" alt="3-hide-password.html" width="760" height="489" loading="lazy"></a>
+<figcaption>3-hide-password.html</figcaption>
+</figure>
+<figure class="shot ">
+<a href="images/lab6/code-task3-js.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab6/code-task3-js.png" alt="js/task-3.js" width="760" height="368" loading="lazy"></a>
+<figcaption>js/task-3.js</figcaption>
+</figure>
+</div>
+<h3>Результат виконання</h3>
+<figure class="shot " style="max-width:700px">
+<a href="images/lab6/task3-before.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab6/task3-before.png" alt="До натискання: текст видно" width="688" height="167" loading="lazy"></a>
+<figcaption>До натискання: текст видно</figcaption>
+</figure>
+<figure class="shot " style="max-width:700px">
+<a href="images/lab6/task3-page.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab6/task3-page.png" alt="Після натискання: тип поля password, кнопка «Розкрити»" width="688" height="167" loading="lazy"></a>
+<figcaption>Після натискання: тип поля password, кнопка «Розкрити»</figcaption>
+</figure>
+
+<details class="code">
+<summary>lab6/js/task-3.js · 15 рядків</summary>
+<pre><code class="hljs language-javascript"><span class="hljs-comment">// ЗАВДАННЯ 3. Кнопка &quot;Приховати&quot; ховає текст, виводячи зірочки замість</span>
+<span class="hljs-comment">// введеної інформації, і змінює назву на &quot;Розкрити&quot;. При повторному</span>
+<span class="hljs-comment">// натисканні текст знову стає доступним і кнопка набуває початкового вигляду.</span>
+
+<span class="hljs-keyword">const</span> secretInput = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;#secret-input&#x27;</span>);
+<span class="hljs-keyword">const</span> toggleButton = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;#secret-toggle&#x27;</span>);
+
+toggleButton.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;click&#x27;</span>, <span class="hljs-function">() =&gt;</span> {
+  <span class="hljs-keyword">const</span> isHidden = secretInput.<span class="hljs-property">type</span> === <span class="hljs-string">&#x27;password&#x27;</span>;
+
+  <span class="hljs-comment">// type=&quot;password&quot; показує крапки/зірочки замість символів</span>
+  secretInput.<span class="hljs-property">type</span> = isHidden ? <span class="hljs-string">&#x27;text&#x27;</span> : <span class="hljs-string">&#x27;password&#x27;</span>;
+  toggleButton.<span class="hljs-property">textContent</span> = isHidden ? <span class="hljs-string">&#x27;Приховати&#x27;</span> : <span class="hljs-string">&#x27;Розкрити&#x27;</span>;
+});</code></pre>
+</details>
+        </section>
+
+        <section class="report-section" id="task5" aria-labelledby="task5-title">
+          <h2 id="task5-title">Завдання №5. Клік у прямокутнику</h2>
+<div class="task"><p><b>Умова.</b> Додайте слухач кліку на window і визначте, чи клікнув користувач у div з id="place". Якщо користувач клікнув на зеленому прямокутнику — у консолі виведе true, у протилежному випадку — false.</p></div>
+<p>Файли: <code>lab6/5-click-place.html</code>, <code>lab6/js/task-5.js</code>, спільний <code>lab6/style.css</code>. <a href="lab6/5-click-place.html" target="_blank" rel="noopener">Відкрити окремо</a></p>
+<h3>HTML-розмітка у звітному документі</h3>
+<iframe class="frame" src="lab6/5-click-place.html" title="Завдання 5" style="height:380px" loading="lazy"></iframe>
+<h3>Скрін програмного коду</h3>
+<div class="grid-2">
+<figure class="shot ">
+<a href="images/lab6/code-task5-html.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab6/code-task5-html.png" alt="5-click-place.html" width="760" height="469" loading="lazy"></a>
+<figcaption>5-click-place.html</figcaption>
+</figure>
+<figure class="shot ">
+<a href="images/lab6/code-task5-js.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab6/code-task5-js.png" alt="js/task-5.js" width="760" height="368" loading="lazy"></a>
+<figcaption>js/task-5.js</figcaption>
+</figure>
+</div>
+<h3>Результат виконання</h3>
+<figure class="shot " style="max-width:700px">
+<a href="images/lab6/task5-page.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab6/task5-page.png" alt="Сторінка завдання після дій користувача" width="688" height="364" loading="lazy"></a>
+<figcaption>Сторінка завдання після дій користувача</figcaption>
+</figure>
+<p>Клік у прямокутнику → true, поза ним → false.</p>
+<figure class="shot ">
+<a href="images/lab6/task5-console.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab6/task5-console.png" alt="Вкладка Console" width="900" height="150" loading="lazy"></a>
+<figcaption>Вкладка Console</figcaption>
+</figure>
+<details class="code">
+<summary>lab6/js/task-5.js · 15 рядків</summary>
+<pre><code class="hljs language-javascript"><span class="hljs-comment">// ЗАВДАННЯ 5. Додайте слухач кліку на window і визначте, чи клікнув</span>
+<span class="hljs-comment">// користувач у div з id=&quot;place&quot;. Якщо користувач клікнув на зеленому</span>
+<span class="hljs-comment">// прямокутнику — у консолі виведе true, у протилежному випадку — false.</span>
+
+<span class="hljs-keyword">const</span> place = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;#place&#x27;</span>);
+<span class="hljs-keyword">const</span> placeResult = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;#place-result&#x27;</span>);
+
+<span class="hljs-variable language_">window</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;click&#x27;</span>, <span class="hljs-function">(<span class="hljs-params">event</span>) =&gt;</span> {
+  <span class="hljs-comment">// event.target — елемент, на якому стався клік;</span>
+  <span class="hljs-comment">// contains() повертає true і для самого #place, і для його нащадків</span>
+  <span class="hljs-keyword">const</span> isInside = place.<span class="hljs-title function_">contains</span>(event.<span class="hljs-property">target</span>);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(isInside);
+  placeResult.<span class="hljs-property">textContent</span> = <span class="hljs-string">`Клік у #place: <span class="hljs-subst">${isInside}</span>`</span>;
+});</code></pre>
+</details>
+        </section>
+
+        <section class="report-section" id="task7" aria-labelledby="task7-title">
+          <h2 id="task7-title">Завдання №7. Категорії</h2>
+<div class="task"><p><b>Умова.</b> Скрипт: 1. Порахує і виведе в консоль кількість категорій в ul#categories,    тобто елементів li.item. 2. Для кожного елемента li.item знайде і виведе в консоль текст    заголовку (тегу <h2>) і кількість елементів у категорії (усіх <li>,    вкладених у нього). Використано метод forEach() і властивості навігації по DOM.</p></div>
+<p>Файли: <code>lab6/7-categories.html</code>, <code>lab6/js/task-7.js</code>, спільний <code>lab6/style.css</code>. <a href="lab6/7-categories.html" target="_blank" rel="noopener">Відкрити окремо</a></p>
+<h3>HTML-розмітка у звітному документі</h3>
+<iframe class="frame" src="lab6/7-categories.html" title="Завдання 7" style="height:480px" loading="lazy"></iframe>
+<h3>Скрін програмного коду</h3>
+<div class="grid-2">
+<figure class="shot ">
+<a href="images/lab6/code-task7-html.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab6/code-task7-html.png" alt="7-categories.html" width="760" height="995" loading="lazy"></a>
+<figcaption>7-categories.html</figcaption>
+</figure>
+<figure class="shot ">
+<a href="images/lab6/code-task7-js.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab6/code-task7-js.png" alt="js/task-7.js" width="795" height="469" loading="lazy"></a>
+<figcaption>js/task-7.js</figcaption>
+</figure>
+</div>
+<h3>Результат виконання</h3>
+<figure class="shot " style="max-width:700px">
+<a href="images/lab6/task7-page.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab6/task7-page.png" alt="Сторінка завдання після дій користувача" width="688" height="475" loading="lazy"></a>
+<figcaption>Сторінка завдання після дій користувача</figcaption>
+</figure>
+<p>Кількість категорій, назва кожної і кількість її елементів.</p>
+<figure class="shot ">
+<a href="images/lab6/task7-console.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab6/task7-console.png" alt="Вкладка Console" width="900" height="243" loading="lazy"></a>
+<figcaption>Вкладка Console</figcaption>
+</figure>
+<details class="code">
+<summary>lab6/js/task-7.js · 20 рядків</summary>
+<pre><code class="hljs language-javascript"><span class="hljs-comment">// ЗАВДАННЯ 7. Скрипт:</span>
+<span class="hljs-comment">// 1. Порахує і виведе в консоль кількість категорій в ul#categories,</span>
+<span class="hljs-comment">//    тобто елементів li.item.</span>
+<span class="hljs-comment">// 2. Для кожного елемента li.item знайде і виведе в консоль текст</span>
+<span class="hljs-comment">//    заголовку (тегу &lt;h2&gt;) і кількість елементів у категорії (усіх &lt;li&gt;,</span>
+<span class="hljs-comment">//    вкладених у нього).</span>
+<span class="hljs-comment">// Використано метод forEach() і властивості навігації по DOM.</span>
+
+<span class="hljs-keyword">const</span> categories = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelectorAll</span>(<span class="hljs-string">&#x27;#categories &gt; li.item&#x27;</span>);
+
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Number of categories: <span class="hljs-subst">${categories.length}</span>`</span>);
+
+categories.<span class="hljs-title function_">forEach</span>(<span class="hljs-function">(<span class="hljs-params">category</span>) =&gt;</span> {
+  <span class="hljs-keyword">const</span> title = category.<span class="hljs-property">firstElementChild</span>.<span class="hljs-property">textContent</span>;        <span class="hljs-comment">// &lt;h2&gt;</span>
+  <span class="hljs-keyword">const</span> count = category.<span class="hljs-property">lastElementChild</span>.<span class="hljs-property">children</span>.<span class="hljs-property">length</span>;     <span class="hljs-comment">// &lt;li&gt; всередині вкладеного &lt;ul&gt;</span>
+
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Category: <span class="hljs-subst">${title}</span>`</span>);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Elements: <span class="hljs-subst">${count}</span>`</span>);
+});</code></pre>
+</details>
+        </section>
+
+        <section class="report-section" id="task8" aria-labelledby="task8-title">
+          <h2 id="task8-title">Завдання №8. Форма логіна</h2>
+<div class="task"><p><b>Умова.</b> Скрипт управління формою логіна. 1. Обробка відправлення форми form.login-form відбувається за подією submit. 2. Під час відправлення сторінка не перезавантажується. 3. Якщо є незаповнені поля, виводимо alert 'All form fields must be filled in'.    Атрибут required не використовуємо, перевірка лише через JS. 4. Якщо всі поля заповнені, збираємо значення в об'єкт, де ключ — ім'я    інпута, а значення — його вміст без пробілів по краях.    Доступ до полів через властивість elements. 5. Виводимо об'єкт у консоль і очищаємо форму методом reset.</p></div>
+<p>Файли: <code>lab6/8-login-form.html</code>, <code>lab6/js/task-8.js</code>, спільний <code>lab6/style.css</code>. <a href="lab6/8-login-form.html" target="_blank" rel="noopener">Відкрити окремо</a></p>
+<h3>HTML-розмітка у звітному документі</h3>
+<iframe class="frame" src="lab6/8-login-form.html" title="Завдання 8" style="height:300px" loading="lazy"></iframe>
+<h3>Скрін програмного коду</h3>
+<div class="grid-2">
+<figure class="shot ">
+<a href="images/lab6/code-task8-html.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab6/code-task8-html.png" alt="8-login-form.html" width="760" height="631" loading="lazy"></a>
+<figcaption>8-login-form.html</figcaption>
+</figure>
+<figure class="shot ">
+<a href="images/lab6/code-task8-js.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab6/code-task8-js.png" alt="js/task-8.js" width="760" height="671" loading="lazy"></a>
+<figcaption>js/task-8.js</figcaption>
+</figure>
+</div>
+<h3>Результат виконання</h3>
+<figure class="shot " style="max-width:700px">
+<a href="images/lab6/task8-page.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab6/task8-page.png" alt="Сторінка завдання після дій користувача" width="688" height="290" loading="lazy"></a>
+<figcaption>Сторінка завдання після дій користувача</figcaption>
+</figure>
+<p>Спершу надіслано порожню форму (alert «All form fields must be filled in»), потім заповнену: об'єкт з обрізаними пробілами, форма очищена.</p>
+<figure class="shot ">
+<a href="images/lab6/task8-console.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab6/task8-console.png" alt="Вкладка Console" width="900" height="111" loading="lazy"></a>
+<figcaption>Вкладка Console</figcaption>
+</figure>
+<details class="code">
+<summary>lab6/js/task-8.js · 30 рядків</summary>
+<pre><code class="hljs language-javascript"><span class="hljs-comment">// ЗАВДАННЯ 8. Скрипт управління формою логіна.</span>
+<span class="hljs-comment">// 1. Обробка відправлення форми form.login-form відбувається за подією submit.</span>
+<span class="hljs-comment">// 2. Під час відправлення сторінка не перезавантажується.</span>
+<span class="hljs-comment">// 3. Якщо є незаповнені поля, виводимо alert &#x27;All form fields must be filled in&#x27;.</span>
+<span class="hljs-comment">//    Атрибут required не використовуємо, перевірка лише через JS.</span>
+<span class="hljs-comment">// 4. Якщо всі поля заповнені, збираємо значення в об&#x27;єкт, де ключ — ім&#x27;я</span>
+<span class="hljs-comment">//    інпута, а значення — його вміст без пробілів по краях.</span>
+<span class="hljs-comment">//    Доступ до полів через властивість elements.</span>
+<span class="hljs-comment">// 5. Виводимо об&#x27;єкт у консоль і очищаємо форму методом reset.</span>
+
+<span class="hljs-keyword">const</span> loginForm = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;.login-form&#x27;</span>);
+
+loginForm.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;submit&#x27;</span>, <span class="hljs-function">(<span class="hljs-params">event</span>) =&gt;</span> {
+  event.<span class="hljs-title function_">preventDefault</span>();
+
+  <span class="hljs-keyword">const</span> { email, password } = event.<span class="hljs-property">currentTarget</span>.<span class="hljs-property">elements</span>;
+  <span class="hljs-keyword">const</span> data = {
+    <span class="hljs-attr">email</span>: email.<span class="hljs-property">value</span>.<span class="hljs-title function_">trim</span>(),
+    <span class="hljs-attr">password</span>: password.<span class="hljs-property">value</span>.<span class="hljs-title function_">trim</span>(),
+  };
+
+  <span class="hljs-keyword">if</span> (data.<span class="hljs-property">email</span> === <span class="hljs-string">&#x27;&#x27;</span> || data.<span class="hljs-property">password</span> === <span class="hljs-string">&#x27;&#x27;</span>) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;All form fields must be filled in&#x27;</span>);
+    <span class="hljs-keyword">return</span>;
+  }
+
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(data);
+  event.<span class="hljs-property">currentTarget</span>.<span class="hljs-title function_">reset</span>();
+});</code></pre>
+</details>
+        </section>
+
+        <section class="report-section" id="task9" aria-labelledby="task9-title">
+          <h2 id="task9-title">Завдання №9. Зміна кольору фону</h2>
+<div class="task"><p><b>Умова.</b> Скрипт змінює колір фону елемента <body> через інлайн-стиль по кліку на button.change-color і записує це значення кольору текстовим вмістом у span.color.</p></div>
+<p>Файли: <code>lab6/9-change-color.html</code>, <code>lab6/js/task-9.js</code>, спільний <code>lab6/style.css</code>. <a href="lab6/9-change-color.html" target="_blank" rel="noopener">Відкрити окремо</a></p>
+<h3>HTML-розмітка у звітному документі</h3>
+<iframe class="frame" src="lab6/9-change-color.html" title="Завдання 9" style="height:260px" loading="lazy"></iframe>
+<h3>Скрін програмного коду</h3>
+<div class="grid-2">
+<figure class="shot ">
+<a href="images/lab6/code-task9-html.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab6/code-task9-html.png" alt="9-change-color.html" width="760" height="489" loading="lazy"></a>
+<figcaption>9-change-color.html</figcaption>
+</figure>
+<figure class="shot ">
+<a href="images/lab6/code-task9-js.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab6/code-task9-js.png" alt="js/task-9.js" width="760" height="449" loading="lazy"></a>
+<figcaption>js/task-9.js</figcaption>
+</figure>
+</div>
+<h3>Результат виконання</h3>
+<figure class="shot " style="max-width:700px">
+<a href="images/lab6/task9-page.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab6/task9-page.png" alt="Після натискання: випадковий колір фону body і його значення в span.color" width="900" height="600" loading="lazy"></a>
+<figcaption>Після натискання: випадковий колір фону body і його значення в span.color</figcaption>
+</figure>
+
+<details class="code">
+<summary>lab6/js/task-9.js · 19 рядків</summary>
+<pre><code class="hljs language-javascript"><span class="hljs-comment">// ЗАВДАННЯ 9. Скрипт змінює колір фону елемента &lt;body&gt; через інлайн-стиль</span>
+<span class="hljs-comment">// по кліку на button.change-color і записує це значення кольору</span>
+<span class="hljs-comment">// текстовим вмістом у span.color.</span>
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">getRandomHexColor</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> <span class="hljs-string">`#<span class="hljs-subst">${<span class="hljs-built_in">Math</span>.floor(<span class="hljs-built_in">Math</span>.random() * <span class="hljs-number">16777215</span>)
+    .toString(<span class="hljs-number">16</span>)
+    .padStart(<span class="hljs-number">6</span>, <span class="hljs-number">0</span>)}</span>`</span>;
+}
+
+<span class="hljs-keyword">const</span> changeColorButton = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;.change-color&#x27;</span>);
+<span class="hljs-keyword">const</span> colorText = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;.color&#x27;</span>);
+
+changeColorButton.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;click&#x27;</span>, <span class="hljs-function">() =&gt;</span> {
+  <span class="hljs-keyword">const</span> color = <span class="hljs-title function_">getRandomHexColor</span>();
+  <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">style</span>.<span class="hljs-property">backgroundColor</span> = color;
+  colorText.<span class="hljs-property">textContent</span> = color;
+});</code></pre>
+</details>
+        </section>
+
+        <section class="report-section" id="task10" aria-labelledby="task10-title">
+          <h2 id="task10-title">Завдання №10. Колекція елементів</h2>
+<div class="task"><p><b>Умова.</b> Створення й очищення колекції елементів. Користувач вводить у input кількість елементів (від 1 до 100) і натискає Create: старі елементи видаляються, рендериться нова колекція, інпут очищається. Destroy видаляє всі елементи. Перший <div> має розмір 30×30px, кожен наступний на 10px більший. Кожен елемент має випадковий колір фону.</p></div>
+<p>Файли: <code>lab6/10-boxes.html</code>, <code>lab6/js/task-10.js</code>, спільний <code>lab6/style.css</code>. <a href="lab6/10-boxes.html" target="_blank" rel="noopener">Відкрити окремо</a></p>
+<h3>HTML-розмітка у звітному документі</h3>
+<iframe class="frame" src="lab6/10-boxes.html" title="Завдання 10" style="height:420px" loading="lazy"></iframe>
+<h3>Скрін програмного коду</h3>
+<div class="grid-2">
+<figure class="shot ">
+<a href="images/lab6/code-task10-html.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab6/code-task10-html.png" alt="10-boxes.html" width="760" height="550" loading="lazy"></a>
+<figcaption>10-boxes.html</figcaption>
+</figure>
+<figure class="shot ">
+<a href="images/lab6/code-task10-js.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab6/code-task10-js.png" alt="js/task-10.js" width="760" height="1117" loading="lazy"></a>
+<figcaption>js/task-10.js</figcaption>
+</figure>
+</div>
+<h3>Результат виконання</h3>
+<figure class="shot " style="max-width:700px">
+<a href="images/lab6/task10-created.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab6/task10-created.png" alt="Створено 7 квадратів (30, 40 … 90px) з випадковими кольорами; спроба 150 відхилена" width="688" height="303" loading="lazy"></a>
+<figcaption>Створено 7 квадратів (30, 40 … 90px) з випадковими кольорами; спроба 150 відхилена</figcaption>
+</figure>
+<figure class="shot " style="max-width:700px">
+<a href="images/lab6/task10-page.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab6/task10-page.png" alt="Після Destroy колекцію очищено" width="688" height="213" loading="lazy"></a>
+<figcaption>Після Destroy колекцію очищено</figcaption>
+</figure>
+
+<details class="code">
+<summary>lab6/js/task-10.js · 52 рядків</summary>
+<pre><code class="hljs language-javascript"><span class="hljs-comment">// ЗАВДАННЯ 10. Створення й очищення колекції елементів.</span>
+<span class="hljs-comment">// Користувач вводить у input кількість елементів (від 1 до 100) і натискає</span>
+<span class="hljs-comment">// Create: старі елементи видаляються, рендериться нова колекція, інпут</span>
+<span class="hljs-comment">// очищається. Destroy видаляє всі елементи.</span>
+<span class="hljs-comment">// Перший &lt;div&gt; має розмір 30×30px, кожен наступний на 10px більший.</span>
+<span class="hljs-comment">// Кожен елемент має випадковий колір фону.</span>
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">getRandomHexColor</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> <span class="hljs-string">`#<span class="hljs-subst">${<span class="hljs-built_in">Math</span>.floor(<span class="hljs-built_in">Math</span>.random() * <span class="hljs-number">16777215</span>)
+    .toString(<span class="hljs-number">16</span>)
+    .padStart(<span class="hljs-number">6</span>, <span class="hljs-number">0</span>)}</span>`</span>;
+}
+
+<span class="hljs-keyword">const</span> amountInput = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;#controls input&#x27;</span>);
+<span class="hljs-keyword">const</span> createButton = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;[data-create]&#x27;</span>);
+<span class="hljs-keyword">const</span> destroyButton = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;[data-destroy]&#x27;</span>);
+<span class="hljs-keyword">const</span> boxes = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;#boxes&#x27;</span>);
+<span class="hljs-keyword">const</span> message = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;#boxes-message&#x27;</span>);
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">createBoxes</span>(<span class="hljs-params">amount</span>) {
+  <span class="hljs-keyword">const</span> elements = [];
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; amount; i += <span class="hljs-number">1</span>) {
+    <span class="hljs-keyword">const</span> box = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&#x27;div&#x27;</span>);
+    <span class="hljs-keyword">const</span> size = <span class="hljs-number">30</span> + i * <span class="hljs-number">10</span>;
+    box.<span class="hljs-property">style</span>.<span class="hljs-property">width</span> = <span class="hljs-string">`<span class="hljs-subst">${size}</span>px`</span>;
+    box.<span class="hljs-property">style</span>.<span class="hljs-property">height</span> = <span class="hljs-string">`<span class="hljs-subst">${size}</span>px`</span>;
+    box.<span class="hljs-property">style</span>.<span class="hljs-property">backgroundColor</span> = <span class="hljs-title function_">getRandomHexColor</span>();
+    elements.<span class="hljs-title function_">push</span>(box);
+  }
+  <span class="hljs-comment">// replaceChildren прибирає стару колекцію і додає нову за одну операцію</span>
+  boxes.<span class="hljs-title function_">replaceChildren</span>(...elements);
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">destroyBoxes</span>(<span class="hljs-params"></span>) {
+  boxes.<span class="hljs-property">innerHTML</span> = <span class="hljs-string">&#x27;&#x27;</span>;
+}
+
+createButton.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;click&#x27;</span>, <span class="hljs-function">() =&gt;</span> {
+  <span class="hljs-keyword">const</span> amount = <span class="hljs-title class_">Number</span>(amountInput.<span class="hljs-property">value</span>);
+
+  <span class="hljs-keyword">if</span> (!<span class="hljs-title class_">Number</span>.<span class="hljs-title function_">isInteger</span>(amount) || amount &lt; <span class="hljs-number">1</span> || amount &gt; <span class="hljs-number">100</span>) {
+    message.<span class="hljs-property">textContent</span> = <span class="hljs-string">&#x27;Введіть ціле число від 1 до 100&#x27;</span>;
+    <span class="hljs-keyword">return</span>;
+  }
+
+  message.<span class="hljs-property">textContent</span> = <span class="hljs-string">&#x27;&#x27;</span>;
+  <span class="hljs-title function_">createBoxes</span>(amount);
+  amountInput.<span class="hljs-property">value</span> = <span class="hljs-string">&#x27;&#x27;</span>;
+});
+
+destroyButton.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;click&#x27;</span>, destroyBoxes);</code></pre>
+</details>
+        </section>
+
+        <section class="report-section" id="delegation" aria-labelledby="delegation-title">
+          <h2 id="delegation-title">Делегування у WEB-застосунку</h2>
+<p>Картки екскурсій створюються динамічно і змінюються при фільтрації та перемиканні сторінок, тому окремі обробники на кожній картці довелося б щоразу додавати заново. Замість цього один обробник <code>click</code> висить на списку <code>ul#tour-list</code>:</p>
+<ul>
+  <li><code>event.target.closest('.tour-card')</code> знаходить картку, на якій стався клік (навіть якщо клікнули по зображенню чи тексту всередині);</li>
+  <li>кнопка з <code>data-action="add"</code> додає екскурсію в кошик, а будь-який інший клік по картці відкриває модальне вікно з описом;</li>
+  <li>модальне вікно — елемент <code>&lt;dialog&gt;</code>: фото, місто, тема, тривалість, ціна, повний опис і кнопка «Додати до кошика»; закривається хрестиком, Escape або кліком по фону.</li>
+</ul>
+<figure class="shot ">
+<a href="images/lab6/app-tour-modal.jpg" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab6/app-tour-modal.jpg" alt="Клік по картці відкриває модальне вікно з описом екскурсії" width="1280" height="900" loading="lazy"></a>
+<figcaption>Клік по картці відкриває модальне вікно з описом екскурсії</figcaption>
+</figure>
+<figure class="code"><figcaption><span class="file">appWEB/js/catalog.js</span> <span class="note">делегування на списку карток</span></figcaption><pre><code class="hljs language-javascript"><span class="hljs-comment">// ДЕЛЕГУВАННЯ ПОДІЙ: один обробник на весь список карток</span>
+list.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;click&#x27;</span>, <span class="hljs-function">(<span class="hljs-params">event</span>) =&gt;</span> {
+  <span class="hljs-keyword">const</span> card = event.<span class="hljs-property">target</span>.<span class="hljs-title function_">closest</span>(<span class="hljs-string">&#x27;.tour-card&#x27;</span>);
+  <span class="hljs-keyword">if</span> (!card) <span class="hljs-keyword">return</span>;
+  <span class="hljs-keyword">const</span> id = <span class="hljs-title class_">Number</span>(card.<span class="hljs-property">dataset</span>.<span class="hljs-property">id</span>);
+
+  <span class="hljs-keyword">if</span> (event.<span class="hljs-property">target</span>.<span class="hljs-title function_">closest</span>(<span class="hljs-string">&#x27;[data-action=&quot;add&quot;]&#x27;</span>)) {
+    <span class="hljs-title function_">onAdd</span>(id);
+  } <span class="hljs-keyword">else</span> {
+    <span class="hljs-title function_">onOpen</span>(id);                                 <span class="hljs-comment">// клік будь-де по картці відкриває опис</span>
+  }
+});</code></pre></figure>
+<figure class="code"><figcaption><span class="file">appWEB/js/modal.js</span></figcaption><pre><code class="hljs language-javascript"><span class="hljs-comment">// Модальне вікно з описом екскурсії</span>
+
+<span class="hljs-keyword">import</span> { formatPrice, formatHours } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./ui.js&#x27;</span>;
+
+<span class="hljs-keyword">const</span> dialog = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;#tour-modal&#x27;</span>);
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">openTourModal</span>(<span class="hljs-params">tour, cityName, onAdd</span>) {
+  dialog.<span class="hljs-property">innerHTML</span> = <span class="hljs-string">`
+    &lt;button type=&quot;button&quot; class=&quot;modal-close&quot; data-close aria-label=&quot;Закрити&quot;&gt;&amp;times;&lt;/button&gt;
+    &lt;img src=&quot;images/tours/<span class="hljs-subst">${tour.image}</span>.jpg&quot; alt=&quot;<span class="hljs-subst">${tour.title}</span>&quot; width=&quot;960&quot; height=&quot;640&quot;&gt;
+    &lt;div class=&quot;tour-modal-body&quot;&gt;
+      &lt;p class=&quot;tour-city&quot;&gt;<span class="hljs-subst">${cityName}</span> · <span class="hljs-subst">${tour.theme}</span>&lt;/p&gt;
+      &lt;h2&gt;<span class="hljs-subst">${tour.title}</span>&lt;/h2&gt;
+      &lt;p&gt;<span class="hljs-subst">${tour.text}</span>&lt;/p&gt;
+      &lt;dl&gt;
+        &lt;div&gt;&lt;dt&gt;Тривалість&lt;/dt&gt;&lt;dd&gt;<span class="hljs-subst">${formatHours(tour.hours)}</span>&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Ціна за особу&lt;/dt&gt;&lt;dd&gt;<span class="hljs-subst">${formatPrice(tour.price)}</span>&lt;/dd&gt;&lt;/div&gt;
+      &lt;/dl&gt;
+      &lt;button type=&quot;button&quot; class=&quot;btn btn-primary&quot; data-add&gt;Додати до кошика&lt;/button&gt;
+    &lt;/div&gt;`</span>;
+
+  dialog.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;[data-add]&#x27;</span>).<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;click&#x27;</span>, <span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-title function_">onAdd</span>(tour.<span class="hljs-property">id</span>);
+    dialog.<span class="hljs-title function_">close</span>();
+  });
+
+  dialog.<span class="hljs-title function_">showModal</span>();
+}</code></pre></figure>
+<figure class="code"><figcaption><span class="file">appWEB/js/ui.js</span> <span class="note">закриття вікон</span></figcaption><pre><code class="hljs language-javascript"><span class="hljs-comment">// Закриття будь-якого &lt;dialog&gt; кнопкою з атрибутом data-close</span>
+<span class="hljs-comment">// або кліком по затемненому фону (подія приходить на сам dialog)</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">setupDialogClosing</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;click&#x27;</span>, <span class="hljs-function">(<span class="hljs-params">event</span>) =&gt;</span> {
+    <span class="hljs-keyword">if</span> (event.<span class="hljs-property">target</span>.<span class="hljs-title function_">closest</span>(<span class="hljs-string">&#x27;[data-close]&#x27;</span>)) {
+      event.<span class="hljs-property">target</span>.<span class="hljs-title function_">closest</span>(<span class="hljs-string">&#x27;dialog&#x27;</span>).<span class="hljs-title function_">close</span>();
+    } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (event.<span class="hljs-property">target</span>.<span class="hljs-property">tagName</span> === <span class="hljs-string">&#x27;DIALOG&#x27;</span>) {
+      event.<span class="hljs-property">target</span>.<span class="hljs-title function_">close</span>();
+    }
+  });
+}</code></pre></figure>
+<h3>Клас і прототипи у застосунку</h3>
+<p>Кошик реалізовано класом <code>Cart</code> з приватним полем <code>#items</code> і методами додавання, зміни кількості, видалення та очищення. Методи класу зберігаються в його прототипі (<code>Cart.prototype</code>), тому всі екземпляри користуються одними й тими самими функціями.</p>
+<details class="code">
+<summary>appWEB/js/cart.js · 56 рядків</summary>
+<pre><code class="hljs language-javascript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Cart</span> {
+  #items;                                   <span class="hljs-comment">// приватне поле: [{ id, quantity }]</span>
+
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params">tours</span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">tours</span> = tours;
+    <span class="hljs-variable language_">this</span>.#items = <span class="hljs-title function_">load</span>(<span class="hljs-variable constant_">STORAGE_KEY</span>, []).<span class="hljs-title function_">filter</span>(<span class="hljs-function">(<span class="hljs-params">item</span>) =&gt;</span> <span class="hljs-variable language_">this</span>.#<span class="hljs-title function_">findTour</span>(item.<span class="hljs-property">id</span>));
+  }
+
+  #<span class="hljs-title function_">findTour</span>(<span class="hljs-params">id</span>) {
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.<span class="hljs-property">tours</span>.<span class="hljs-title function_">find</span>(<span class="hljs-function">(<span class="hljs-params">tour</span>) =&gt;</span> tour.<span class="hljs-property">id</span> === id);
+  }
+
+  #<span class="hljs-title function_">commit</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-title function_">save</span>(<span class="hljs-variable constant_">STORAGE_KEY</span>, <span class="hljs-variable language_">this</span>.#items);
+    <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">dispatchEvent</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">CustomEvent</span>(<span class="hljs-string">&#x27;cart:change&#x27;</span>));
+  }
+
+  <span class="hljs-keyword">get</span> <span class="hljs-title function_">items</span>() {
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.#items.<span class="hljs-title function_">map</span>(<span class="hljs-function">(<span class="hljs-params">{ id, quantity }</span>) =&gt;</span> ({ <span class="hljs-attr">tour</span>: <span class="hljs-variable language_">this</span>.#<span class="hljs-title function_">findTour</span>(id), quantity }));
+  }
+
+  <span class="hljs-keyword">get</span> <span class="hljs-title function_">count</span>() {
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.#items.<span class="hljs-title function_">reduce</span>(<span class="hljs-function">(<span class="hljs-params">sum, item</span>) =&gt;</span> sum + item.<span class="hljs-property">quantity</span>, <span class="hljs-number">0</span>);
+  }
+
+  <span class="hljs-keyword">get</span> <span class="hljs-title function_">total</span>() {
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.<span class="hljs-property">items</span>.<span class="hljs-title function_">reduce</span>(<span class="hljs-function">(<span class="hljs-params">sum, { tour, quantity }</span>) =&gt;</span> sum + tour.<span class="hljs-property">price</span> * quantity, <span class="hljs-number">0</span>);
+  }
+
+  <span class="hljs-title function_">add</span>(<span class="hljs-params">id</span>) {
+    <span class="hljs-keyword">const</span> item = <span class="hljs-variable language_">this</span>.#items.<span class="hljs-title function_">find</span>(<span class="hljs-function">(<span class="hljs-params">entry</span>) =&gt;</span> entry.<span class="hljs-property">id</span> === id);
+    <span class="hljs-keyword">if</span> (item) {
+      item.<span class="hljs-property">quantity</span> = <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">min</span>(item.<span class="hljs-property">quantity</span> + <span class="hljs-number">1</span>, <span class="hljs-variable constant_">MAX_PEOPLE</span>);
+    } <span class="hljs-keyword">else</span> {
+      <span class="hljs-variable language_">this</span>.#items.<span class="hljs-title function_">push</span>({ id, <span class="hljs-attr">quantity</span>: <span class="hljs-number">1</span> });
+    }
+    <span class="hljs-variable language_">this</span>.#<span class="hljs-title function_">commit</span>();
+  }
+
+  <span class="hljs-title function_">setQuantity</span>(<span class="hljs-params">id, quantity</span>) {
+    <span class="hljs-keyword">if</span> (quantity &lt; <span class="hljs-number">1</span>) <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">remove</span>(id);
+    <span class="hljs-keyword">const</span> item = <span class="hljs-variable language_">this</span>.#items.<span class="hljs-title function_">find</span>(<span class="hljs-function">(<span class="hljs-params">entry</span>) =&gt;</span> entry.<span class="hljs-property">id</span> === id);
+    item.<span class="hljs-property">quantity</span> = <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">min</span>(quantity, <span class="hljs-variable constant_">MAX_PEOPLE</span>);
+    <span class="hljs-variable language_">this</span>.#<span class="hljs-title function_">commit</span>();
+  }
+
+  <span class="hljs-title function_">remove</span>(<span class="hljs-params">id</span>) {
+    <span class="hljs-variable language_">this</span>.#items = <span class="hljs-variable language_">this</span>.#items.<span class="hljs-title function_">filter</span>(<span class="hljs-function">(<span class="hljs-params">entry</span>) =&gt;</span> entry.<span class="hljs-property">id</span> !== id);
+    <span class="hljs-variable language_">this</span>.#<span class="hljs-title function_">commit</span>();
+  }
+
+  <span class="hljs-title function_">clear</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-variable language_">this</span>.#items = [];
+    <span class="hljs-variable language_">this</span>.#<span class="hljs-title function_">commit</span>();
+  }
+}</code></pre>
+</details>
+        </section>
+
+        <section class="report-section" id="conclusions" aria-labelledby="conclusions-title">
+          <h2 id="conclusions-title">Висновки</h2>
+<p>Виконуючи лабораторну роботу, я знаходив елементи DOM (<code>querySelector</code>, <code>querySelectorAll</code>), змінював їх вміст, атрибути і стилі, створював нові елементи (<code>createElement</code>, <code>replaceChildren</code>) і видаляв їх. Опрацьовував події <code>click</code>, <code>input</code>, <code>submit</code> та використовував об'єкт події: <code>event.target</code>, <code>event.currentTarget</code>, <code>preventDefault()</code>, доступ до полів форми через <code>elements</code>.</p>
+<p>Завдання 5 показало, як визначити, де стався клік (<code>contains()</code>), а завдання 10 — як генерувати колекцію елементів за даними користувача з перевіркою діапазону. У власному застосунку застосував делегування подій: один обробник на списку карток обслуговує всі картки, зокрема ті, що з'являються після фільтрації, і відкриває модальне вікно з описом обраної екскурсії. Кошик оформлено класом з приватним полем, методи якого знаходяться в прототипі.</p>
+        </section>
+      <nav class="pager" aria-label="Перехід між розділами" hidden>
+        <button type="button" data-step="-1">← Попередній розділ</button>
+        <button type="button" data-step="1">Наступний розділ →</button>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="report-footer">
+    <p>&copy; 2026 Сизоненко Артем, група ІО-45, ФІОТ, КПІ ім. Ігоря Сікорського</p>
+    <p><a href="https://github.com/IO45SizonenkoArtem/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026" target="_blank" rel="noopener">Репозиторій звіту</a> · <a href="https://io45sizonenkoartem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">WEB-застосунок</a> · <a href="https://io45sizonenkoartem.github.io/IO-45_INDEPENDENT-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">Самостійні роботи</a></p>
+  </footer>
+
+  <dialog class="zoom-dialog" id="zoom-dialog" aria-label="Зображення у повному розмірі">
+    <button type="button" class="zoom-close" aria-label="Закрити">×</button>
+    <img src="" alt="">
+  </dialog>
+</body>
+</html>

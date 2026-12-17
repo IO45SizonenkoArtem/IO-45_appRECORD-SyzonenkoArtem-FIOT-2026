@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛР №2. Каскадні таблиці стилів | Звіти Сизоненко А.О., ІО-45</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/report.css">
+  <link rel="stylesheet" href="css/media.css">
+  <script src="js/report.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#output">До змісту</a>
+
+  <header class="report-header">
+    <div class="report-title">
+      <h1>Звіти з лабораторних робіт</h1>
+      <p class="discipline">з дисципліни «WEB-орієнтовані технології. Frontend розробки»</p>
+      <p class="author"><span>Виконавець:</span> студент групи ІО-45 <b>Сизоненко Артем Олександрович</b></p>
+    </div>
+    <figure class="student-photo">
+      <img src="images/photo.svg" alt="Фото студента" width="110" height="130">
+      <figcaption>ФОТО студента</figcaption>
+    </figure>
+  </header>
+
+  <nav class="lab-tabs" aria-label="Лабораторні роботи">
+    <ul>
+          <li><a class="tab" href="index.html">Лабораторна робота №1</a></li>
+          <li><a class="tab" href="lab2.html" aria-current="page">Лабораторна робота №2</a></li>
+          <li><a class="tab" href="lab3.html">Лабораторна робота №3</a></li>
+          <li><a class="tab" href="lab4.html">Лабораторна робота №4</a></li>
+          <li><a class="tab" href="lab5.html">Лабораторна робота №5</a></li>
+          <li><a class="tab" href="lab6.html">Лабораторна робота №6</a></li>
+          <li><a class="tab" href="lab7.html">Лабораторна робота №7</a></li>
+          <li><span class="tab is-disabled" aria-disabled="true">Лабораторна робота №8</span></li>
+          <li><span class="tab is-disabled" aria-disabled="true">Лабораторна робота №9</span></li>
+    </ul>
+  </nav>
+
+  <div class="report-layout">
+    <nav class="section-menu" aria-label="Розділи лабораторної роботи №2">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="section-list">Розділи ЛР №2</button>
+      <ul id="section-list">
+          <li><a class="pill" href="#theme">Тема, мета, посилання</a></li>
+          <li><a class="pill" href="#tag-selectors">Селектори тегу</a></li>
+          <li><a class="pill" href="#class-selectors">Селектори класів</a></li>
+          <li><a class="pill" href="#id-selectors">Селектори ідентифікаторів</a></li>
+          <li><a class="pill" href="#other-selectors">Інші селектори</a></li>
+          <li><a class="pill" href="#css-text">CSS: шрифти, текст, таблиці, фон, контур, списки</a></li>
+          <li><a class="pill" href="#resume">Резюме</a></li>
+          <li><a class="pill" href="#figma">Макет звіту у Figma</a></li>
+          <li><a class="pill" href="#report-styles">Верстка і стилі звіту</a></li>
+          <li><a class="pill" href="#results">Результати ЛР №1 і №2</a></li>
+          <li><a class="pill" href="#classroom">Посилання для Classroom</a></li>
+          <li><a class="pill" href="#conclusions">Висновки</a></li>
+          <li><a class="pill" href="#questions">Контрольні питання</a></li>
+      </ul>
+    </nav>
+
+    <main class="output" id="output" tabindex="-1">
+      <p class="lab-label">Лабораторна робота №2. Каскадні таблиці стилів</p>
+
+        <section class="report-section" id="theme" aria-labelledby="theme-title">
+          <h2 id="theme-title">Лабораторна робота №2. Тема, мета, посилання</h2>
+<h3>Тема</h3>
+<p>Каскадні таблиці стилів. Селектори тегу, класу, ідентифікатора. Стильове оформлення текстових елементів в HTML-документах.</p>
+<h3>Мета</h3>
+<p>Придбати практичні навички роботи з селекторами, ідентифікаторами, списками, різноманітними властивостями кольору і фону, зовнішніми та внутрішніми відступами, плаваючими елементами, оформленням текстових елементів.</p>
+<h3>Посилання (розміщені також у Classroom, п. 13)</h3>
+<ul class="links">
+<li><a href="https://github.com/IO45SizonenkoArtem/IO-45_appWEB-SyzonenkoArtem-FIOT-2026" target="_blank" rel="noopener">Репозиторій власного WEB-застосунку</a><span class="url">https://github.com/IO45SizonenkoArtem/IO-45_appWEB-SyzonenkoArtem-FIOT-2026</span></li>
+<li><a href="https://io45sizonenkoartem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">Жива сторінка власного WEB-застосунку</a><span class="url">https://io45sizonenkoartem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/</span></li>
+<li><a href="https://github.com/IO45SizonenkoArtem/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026" target="_blank" rel="noopener">Репозиторій звітного HTML-документа</a><span class="url">https://github.com/IO45SizonenkoArtem/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026</span></li>
+<li><a href="https://io45sizonenkoartem.github.io/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">Жива сторінка звітного HTML-документа</a><span class="url">https://io45sizonenkoartem.github.io/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026/</span></li>
+<li><a href="https://github.com/IO45SizonenkoArtem/IO-45_INDEPENDENT-SyzonenkoArtem-FIOT-2026" target="_blank" rel="noopener">Репозиторій самостійних робіт</a><span class="url">https://github.com/IO45SizonenkoArtem/IO-45_INDEPENDENT-SyzonenkoArtem-FIOT-2026</span></li>
+<li><a href="https://io45sizonenkoartem.github.io/IO-45_INDEPENDENT-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">Жива сторінка самостійних робіт</a><span class="url">https://io45sizonenkoartem.github.io/IO-45_INDEPENDENT-SyzonenkoArtem-FIOT-2026/</span></li>
+<li><a href="https://io45sizonenkoartem.github.io/IO-45_INDEPENDENT-SyzonenkoArtem-FIOT-2026/resume/" target="_blank" rel="noopener">Жива сторінка резюме</a><span class="url">https://io45sizonenkoartem.github.io/IO-45_INDEPENDENT-SyzonenkoArtem-FIOT-2026/resume/</span></li>
+</ul>
+<h3>Як підключено стилі у WEB-застосунку</h3>
+<p>Використано зовнішні таблиці стилів: <code>css/style.css</code> (основні стилі, розділені на пронумеровані блоки) і <code>css/media.css</code> (медіа-запити, ЛР №3). Шрифти підключені з Google Fonts.</p>
+<figure class="code"><figcaption><span class="file">appWEB/index.html</span> <span class="note">фрагмент <head></span></figcaption><pre><code class="hljs language-xml">  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;preconnect&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://fonts.googleapis.com&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;preconnect&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://fonts.gstatic.com&quot;</span> <span class="hljs-attr">crossorigin</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&amp;family=Unbounded:wght@500;700&amp;display=swap&quot;</span>&gt;</span>
+  <span class="hljs-comment">&lt;!-- Зовнішні таблиці стилів --&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;css/style.css&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;css/media.css&quot;</span>&gt;</span></code></pre></figure>
+        </section>
+
+        <section class="report-section" id="tag-selectors" aria-labelledby="tag-selectors-title">
+          <h2 id="tag-selectors-title">Селектори тегу</h2>
+<p>Селектор тегу застосовує правило до всіх елементів з указаним іменем. У застосунку ним задано базове оформлення документа: шрифт і колір тексту <code>body</code>, шрифт і розмір заголовків <code>h1</code>–<code>h3</code>, колір <code>h2</code>, поведінку зображень <code>img</code> і посилань <code>a</code>.</p>
+<h3>HTML-код</h3>
+<figure class="code"><figcaption><span class="file">appWEB/index.html</span> <span class="note">заголовок розділу «Екскурсії»</span></figcaption><pre><code class="hljs language-xml">    <span class="hljs-tag">&lt;<span class="hljs-name">section</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;tours&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;container section&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Екскурсії<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;city-info&quot;</span>&gt;</span>Натисніть на картку, щоб прочитати опис, або одразу додайте екскурсію до кошика.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></code></pre></figure>
+<h3>CSS-код</h3>
+<figure class="code"><figcaption><span class="file">appWEB/css/style.css</span></figcaption><pre><code class="hljs language-css"><span class="hljs-comment">/* ---------- 3. Селектори тегів ---------- */</span>
+<span class="hljs-selector-tag">html</span> {
+  <span class="hljs-attribute">scroll-behavior</span>: smooth;
+  <span class="hljs-attribute">scroll-padding-top</span>: <span class="hljs-number">5.5rem</span>;
+}
+
+<span class="hljs-selector-tag">body</span> {
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--ink);
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#ffffff</span>;
+  <span class="hljs-attribute">font-family</span>: <span class="hljs-built_in">var</span>(--font-text);
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">1rem</span>;
+  <span class="hljs-attribute">line-height</span>: <span class="hljs-number">1.6</span>;
+}
+
+<span class="hljs-selector-tag">h1</span>, <span class="hljs-selector-tag">h2</span>, <span class="hljs-selector-tag">h3</span> {
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span> <span class="hljs-number">0</span> <span class="hljs-number">1rem</span>;
+  <span class="hljs-attribute">font-family</span>: <span class="hljs-built_in">var</span>(--font-title);
+  <span class="hljs-attribute">line-height</span>: <span class="hljs-number">1.25</span>;
+  <span class="hljs-attribute">text-wrap</span>: balance;
+}
+
+<span class="hljs-selector-tag">h1</span> { <span class="hljs-attribute">font-size</span>: <span class="hljs-built_in">clamp</span>(<span class="hljs-number">1.8rem</span>, <span class="hljs-number">4vw</span>, <span class="hljs-number">3rem</span>); }
+
+<span class="hljs-selector-tag">h2</span> {
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-built_in">clamp</span>(<span class="hljs-number">1.4rem</span>, <span class="hljs-number">2.6vw</span>, <span class="hljs-number">2rem</span>);
+  <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--navy);
+}
+
+<span class="hljs-selector-tag">h3</span> { <span class="hljs-attribute">font-size</span>: <span class="hljs-number">1.05rem</span>; }
+
+<span class="hljs-selector-tag">p</span> { <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span> <span class="hljs-number">0</span> <span class="hljs-number">1rem</span>; }
+
+<span class="hljs-selector-tag">img</span> {
+  <span class="hljs-attribute">display</span>: block;
+  <span class="hljs-attribute">max-width</span>: <span class="hljs-number">100%</span>;
+  <span class="hljs-attribute">height</span>: auto;
+}
+
+<span class="hljs-selector-tag">a</span> { <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--blue); }
+
+<span class="hljs-selector-tag">button</span>, <span class="hljs-selector-tag">input</span>, <span class="hljs-selector-tag">select</span>, <span class="hljs-selector-tag">textarea</span> { <span class="hljs-attribute">font</span>: inherit; }</code></pre></figure>
+<h3>Результат у браузері</h3>
+<figure class="shot ">
+<a href="images/lab2/el-h2p.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab2/el-h2p.png" alt="Заголовок h2 (шрифт Unbounded, темно-синій колір) і абзац тексту, оформлені селекторами тегів" width="1194" height="128" loading="lazy"></a>
+<figcaption>Заголовок h2 (шрифт Unbounded, темно-синій колір) і абзац тексту, оформлені селекторами тегів</figcaption>
+</figure>
+        </section>
+
+        <section class="report-section" id="class-selectors" aria-labelledby="class-selectors-title">
+          <h2 id="class-selectors-title">Селектори класів</h2>
+<p>Клас можна призначити будь-якій кількості елементів, тому класами оформлено повторювані компоненти: кнопки <code>.btn</code> з модифікаторами <code>.btn-primary</code>, <code>.btn-outline</code>, <code>.btn-accent</code>, контейнер <code>.container</code>, картки екскурсій <code>.tour-card</code>. Картки створюються в JavaScript за шаблоном.</p>
+<h3>HTML-код</h3>
+<figure class="code"><figcaption><span class="file">appWEB/js/catalog.js</span> <span class="note">шаблон розмітки картки</span></figcaption><pre><code class="hljs language-javascript"><span class="hljs-keyword">const</span> <span class="hljs-title function_">cardTemplate</span> = (<span class="hljs-params">tour</span>) =&gt; <span class="hljs-string">`
+  &lt;li class=&quot;tour-card&quot; data-id=&quot;<span class="hljs-subst">${tour.id}</span>&quot;&gt;
+    &lt;img src=&quot;images/tours/<span class="hljs-subst">${tour.image}</span>-small.jpg&quot; alt=&quot;<span class="hljs-subst">${tour.title}</span>&quot; width=&quot;480&quot; height=&quot;320&quot; loading=&quot;lazy&quot;&gt;
+    &lt;div class=&quot;tour-body&quot;&gt;
+      &lt;p class=&quot;tour-city&quot;&gt;<span class="hljs-subst">${cityName(tour.city)}</span> · <span class="hljs-subst">${tour.theme}</span>&lt;/p&gt;
+      &lt;h3&gt;&lt;button type=&quot;button&quot; class=&quot;tour-title&quot; data-action=&quot;open&quot;&gt;<span class="hljs-subst">${tour.title}</span>&lt;/button&gt;&lt;/h3&gt;
+      &lt;p&gt;<span class="hljs-subst">${tour.short}</span>&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;tour-ticket&quot;&gt;
+      &lt;p class=&quot;tour-price&quot;&gt;<span class="hljs-subst">${formatPrice(tour.price)}</span>&lt;small&gt;<span class="hljs-subst">${formatHours(tour.hours)}</span> · за особу&lt;/small&gt;&lt;/p&gt;
+      &lt;button type=&quot;button&quot; class=&quot;btn btn-primary&quot; data-action=&quot;add&quot;&gt;У кошик&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;`</span>;</code></pre></figure>
+<figure class="code"><figcaption><span class="file">appWEB/index.html</span> <span class="note">кнопки в шапці</span></figcaption><pre><code class="hljs language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;header-actions&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-ghost&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;auth-open&quot;</span>&gt;</span>Увійти<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-accent&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;cart-open&quot;</span>&gt;</span>Кошик <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;cart-count&quot;</span>&gt;</span>0<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;burger&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;burger&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Меню&quot;</span> <span class="hljs-attr">aria-expanded</span>=<span class="hljs-string">&quot;false&quot;</span> <span class="hljs-attr">aria-controls</span>=<span class="hljs-string">&quot;site-nav&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code></pre></figure>
+<h3>CSS-код</h3>
+<figure class="code"><figcaption><span class="file">appWEB/css/style.css</span> <span class="note">загальні класи</span></figcaption><pre><code class="hljs language-css"><span class="hljs-comment">/* ---------- 6. Загальні класи ---------- */</span>
+<span class="hljs-selector-class">.container</span> {
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">92%</span>;
+  <span class="hljs-attribute">max-width</span>: <span class="hljs-number">75rem</span>;
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span> auto;
+}
+
+<span class="hljs-selector-class">.section</span> { <span class="hljs-attribute">padding</span>: <span class="hljs-number">4rem</span> <span class="hljs-number">0</span>; }
+
+<span class="hljs-selector-class">.section-tinted</span> { <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--sky); }
+
+<span class="hljs-selector-class">.btn</span> {
+  <span class="hljs-attribute">display</span>: inline-flex;
+  <span class="hljs-attribute">align-items</span>: center;
+  <span class="hljs-attribute">justify-content</span>: center;
+  <span class="hljs-attribute">gap</span>: <span class="hljs-number">0.5em</span>;
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">0.6em</span> <span class="hljs-number">1.1em</span>;          <span class="hljs-comment">/* em: відступи масштабуються разом зі шрифтом кнопки */</span>
+  <span class="hljs-attribute">border</span>: <span class="hljs-number">2px</span> solid transparent;
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">0.5em</span>;
+  <span class="hljs-attribute">font-weight</span>: <span class="hljs-number">700</span>;
+  <span class="hljs-attribute">text-decoration</span>: none;
+  <span class="hljs-attribute">white-space</span>: nowrap;
+  <span class="hljs-attribute">cursor</span>: pointer;
+  <span class="hljs-attribute">transition</span>: background-color <span class="hljs-number">0.2s</span>, color <span class="hljs-number">0.2s</span>, transform <span class="hljs-number">0.2s</span>;
+}
+
+<span class="hljs-selector-class">.btn</span><span class="hljs-selector-pseudo">:active</span> { <span class="hljs-attribute">transform</span>: <span class="hljs-built_in">translateY</span>(<span class="hljs-number">2px</span>); }
+
+<span class="hljs-selector-class">.btn-primary</span> { <span class="hljs-attribute">color</span>: <span class="hljs-number">#ffffff</span>; <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--blue); }
+<span class="hljs-selector-class">.btn-primary</span><span class="hljs-selector-pseudo">:hover</span> { <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--navy); }
+
+<span class="hljs-selector-class">.btn-accent</span> { <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--ink); <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--yellow); }
+<span class="hljs-selector-class">.btn-accent</span><span class="hljs-selector-pseudo">:hover</span> { <span class="hljs-attribute">background</span>: <span class="hljs-number">#ffe45c</span>; }
+
+<span class="hljs-selector-class">.btn-ghost</span> { <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--blue); <span class="hljs-attribute">background</span>: transparent; <span class="hljs-attribute">border-color</span>: <span class="hljs-built_in">var</span>(--line); }
+<span class="hljs-selector-class">.btn-ghost</span><span class="hljs-selector-pseudo">:hover</span> { <span class="hljs-attribute">border-color</span>: <span class="hljs-built_in">var</span>(--blue); }</code></pre></figure>
+<figure class="code"><figcaption><span class="file">appWEB/css/style.css</span> <span class="note">картка екскурсії</span></figcaption><pre><code class="hljs language-css"><span class="hljs-selector-class">.tour-card</span> {
+  <span class="hljs-attribute">display</span>: flex;
+  <span class="hljs-attribute">flex-direction</span>: column;
+  <span class="hljs-attribute">flex</span>: <span class="hljs-number">0</span> <span class="hljs-number">0</span> <span class="hljs-built_in">calc</span>((<span class="hljs-number">100%</span> - <span class="hljs-number">3rem</span>) / <span class="hljs-number">3</span>);
+  <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid <span class="hljs-built_in">var</span>(--line);
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-built_in">var</span>(--radius);
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#ffffff</span>;
+  <span class="hljs-attribute">overflow</span>: hidden;
+  <span class="hljs-attribute">cursor</span>: pointer;
+  <span class="hljs-attribute">animation</span>: appear <span class="hljs-number">0.4s</span> both;
+  <span class="hljs-attribute">transition</span>: border-color <span class="hljs-number">0.2s</span>, box-shadow <span class="hljs-number">0.2s</span>;
+}
+
+<span class="hljs-selector-class">.tour-card</span><span class="hljs-selector-pseudo">:hover</span> {
+  <span class="hljs-attribute">border-color</span>: <span class="hljs-built_in">var</span>(--blue);
+  <span class="hljs-attribute">box-shadow</span>: <span class="hljs-number">0</span> <span class="hljs-number">0.6rem</span> <span class="hljs-number">1.4rem</span> <span class="hljs-built_in">rgb</span>(<span class="hljs-number">10</span> <span class="hljs-number">47</span> <span class="hljs-number">102</span> / <span class="hljs-number">0.16</span>);
+}
+
+<span class="hljs-comment">/* нижня частина картки схожа на відривний корінець квитка */</span>
+<span class="hljs-selector-class">.tour-ticket</span> {
+  <span class="hljs-attribute">display</span>: flex;
+  <span class="hljs-attribute">align-items</span>: center;
+  <span class="hljs-attribute">justify-content</span>: space-between;
+  <span class="hljs-attribute">gap</span>: <span class="hljs-number">0.5rem</span>;
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span> <span class="hljs-number">1.2rem</span>;
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">0.9rem</span> <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">border-top</span>: <span class="hljs-number">2px</span> dashed <span class="hljs-built_in">var</span>(--line);
+}</code></pre></figure>
+<h3>Результат у браузері</h3>
+<div class="grid-2">
+<figure class="shot " style="max-width:420px">
+<a href="images/lab2/el-card.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab2/el-card.png" alt="Картка екскурсії: класи .tour-card, .tour-ticket, .btn-primary" width="401" height="511" loading="lazy"></a>
+<figcaption>Картка екскурсії: класи .tour-card, .tour-ticket, .btn-primary</figcaption>
+</figure>
+<figure class="shot " style="max-width:300px">
+<a href="images/lab2/el-buttons.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab2/el-buttons.png" alt="Кнопки .btn-outline і .btn-accent у шапці" width="246" height="68" loading="lazy"></a>
+<figcaption>Кнопки .btn-outline і .btn-accent у шапці</figcaption>
+</figure>
+</div>
+        </section>
+
+        <section class="report-section" id="id-selectors" aria-labelledby="id-selectors-title">
+          <h2 id="id-selectors-title">Селектори ідентифікаторів</h2>
+<p>Ідентифікатор унікальний на сторінці, тому ним оформлено елементи, що існують в одному екземплярі: «липку» шапку <code>#site-header</code> та лічильник кошика <code>#cart-count</code>. Ці ж ідентифікатори використовує JavaScript для пошуку елементів.</p>
+<h3>HTML-код</h3>
+<figure class="code"><figcaption><span class="file">appWEB/index.html</span></figcaption><pre><code class="hljs language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">header</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;site-header&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;container header-row&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;logo&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;index.html&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Мандри Україною, головна&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;images/logo.svg&quot;</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">&quot;&quot;</span> <span class="hljs-attr">width</span>=<span class="hljs-string">&quot;44&quot;</span> <span class="hljs-attr">height</span>=<span class="hljs-string">&quot;44&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">span</span>&gt;</span>Мандри Україною<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">nav</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;site-nav&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;site-nav&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Головне меню&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#tours&quot;</span>&gt;</span>Екскурсії<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#table&quot;</span>&gt;</span>Порівняння міст<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#plan&quot;</span>&gt;</span>Планування<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#request&quot;</span>&gt;</span>Заявка<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;about.html&quot;</span>&gt;</span>Про проєкт<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">nav</span>&gt;</span>
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;header-actions&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-ghost&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;auth-open&quot;</span>&gt;</span>Увійти<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-accent&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;cart-open&quot;</span>&gt;</span>Кошик <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;cart-count&quot;</span>&gt;</span>0<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;burger&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;burger&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Меню&quot;</span> <span class="hljs-attr">aria-expanded</span>=<span class="hljs-string">&quot;false&quot;</span> <span class="hljs-attr">aria-controls</span>=<span class="hljs-string">&quot;site-nav&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">header</span>&gt;</span></code></pre></figure>
+<h3>CSS-код</h3>
+<figure class="code"><figcaption><span class="file">appWEB/css/style.css</span></figcaption><pre><code class="hljs language-css"><span class="hljs-comment">/* ---------- 4. Селектори ідентифікаторів ---------- */</span>
+<span class="hljs-selector-id">#site-header</span> {
+  <span class="hljs-attribute">position</span>: sticky;
+  <span class="hljs-attribute">top</span>: <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">z-index</span>: <span class="hljs-number">10</span>;
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#ffffff</span>;
+  <span class="hljs-attribute">border-bottom</span>: <span class="hljs-number">1px</span> solid <span class="hljs-built_in">var</span>(--line);
+}
+
+<span class="hljs-selector-id">#cart-count</span> {
+  <span class="hljs-attribute">min-width</span>: <span class="hljs-number">1.5rem</span>;
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">0</span> <span class="hljs-number">0.4rem</span>;
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">1rem</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#ffffff</span>;
+  <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--navy);
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">0.85rem</span>;
+  <span class="hljs-attribute">text-align</span>: center;
+}</code></pre></figure>
+<h3>Результат у браузері</h3>
+<figure class="shot ">
+<a href="images/lab2/el-header.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab2/el-header.png" alt="Шапка #site-header (залишається вгорі під час прокручування) і лічильник #cart-count" width="1280" height="73" loading="lazy"></a>
+<figcaption>Шапка #site-header (залишається вгорі під час прокручування) і лічильник #cart-count</figcaption>
+</figure>
+        </section>
+
+        <section class="report-section" id="other-selectors" aria-labelledby="other-selectors-title">
+          <h2 id="other-selectors-title">Інші селектори</h2>
+<table>
+  <thead><tr><th>Селектор</th><th>Приклад</th><th>Що робить у застосунку</th></tr></thead>
+  <tbody>
+    <tr><td>Універсальний</td><td><code>*</code></td><td>для всіх елементів <code>box-sizing: border-box</code>, щоб рамки і відступи входили у ширину</td></tr>
+    <tr><td>Сусідній</td><td><code>h2 + p</code></td><td>абзац одразу після заголовка розділу стає вступом: сірий колір, більший шрифт, обмежена ширина</td></tr>
+    <tr><td>Дочірній</td><td><code>.site-nav &gt; ul &gt; li</code></td><td>прибирає маркери лише в пунктів першого рівня меню</td></tr>
+    <tr><td>Атрибута</td><td><code>a[target="_blank"]::after</code></td><td>додає стрілку ↗ до посилань, що відкриваються в новій вкладці</td></tr>
+    <tr><td>Атрибута</td><td><code>[hidden]</code></td><td>гарантовано ховає елементи з атрибутом hidden</td></tr>
+    <tr><td>Псевдоклас</td><td><code>:focus-visible</code></td><td>помітний контур фокусу при керуванні з клавіатури</td></tr>
+  </tbody>
+</table>
+<h3>CSS-код</h3>
+<figure class="code"><figcaption><span class="file">appWEB/css/style.css</span></figcaption><pre><code class="hljs language-css"><span class="hljs-comment">/* ---------- 2. Універсальний селектор ---------- */</span>
+* {
+  <span class="hljs-attribute">box-sizing</span>: border-box;
+}</code></pre></figure>
+<figure class="code"><figcaption><span class="file">appWEB/css/style.css</span></figcaption><pre><code class="hljs language-css"><span class="hljs-comment">/* ---------- 5. Інші селектори ---------- */</span>
+
+<span class="hljs-comment">/* сусідній: абзац одразу після заголовка другого рівня */</span>
+<span class="hljs-selector-tag">h2</span> + <span class="hljs-selector-tag">p</span> {
+  <span class="hljs-attribute">max-width</span>: <span class="hljs-number">42rem</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--muted);
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">1.1rem</span>;
+}
+
+<span class="hljs-comment">/* дочірній: лише пункти першого рівня в меню */</span>
+<span class="hljs-selector-class">.site-nav</span> &gt; <span class="hljs-selector-tag">ul</span> &gt; <span class="hljs-selector-tag">li</span> {
+  <span class="hljs-attribute">list-style</span>: none;
+}
+
+<span class="hljs-comment">/* селектор атрибута: посилання, що відкриваються в новій вкладці */</span>
+<span class="hljs-selector-tag">a</span><span class="hljs-selector-attr">[target=<span class="hljs-string">&quot;_blank&quot;</span>]</span><span class="hljs-selector-pseudo">::after</span> {
+  <span class="hljs-attribute">content</span>: <span class="hljs-string">&quot; ↗&quot;</span>;
+}
+
+<span class="hljs-comment">/* селектор атрибута: приховані елементи */</span>
+<span class="hljs-selector-attr">[hidden]</span> {
+  <span class="hljs-attribute">display</span>: none <span class="hljs-meta">!important</span>;
+}
+
+<span class="hljs-comment">/* видимий фокус для керування з клавіатури */</span>
+<span class="hljs-selector-pseudo">:focus-visible</span> {
+  <span class="hljs-attribute">outline</span>: <span class="hljs-number">3px</span> solid <span class="hljs-built_in">var</span>(--yellow);
+  <span class="hljs-attribute">outline-offset</span>: <span class="hljs-number">2px</span>;
+  <span class="hljs-attribute">box-shadow</span>: <span class="hljs-number">0</span> <span class="hljs-number">0</span> <span class="hljs-number">0</span> <span class="hljs-number">2px</span> <span class="hljs-built_in">var</span>(--navy);
+}</code></pre></figure>
+<h3>HTML-код, до якого вони застосовуються</h3>
+<figure class="code"><figcaption><span class="file">appWEB/index.html</span> <span class="note">дочірній селектор</span></figcaption><pre><code class="hljs language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">nav</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;site-nav&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;site-nav&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Головне меню&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#tours&quot;</span>&gt;</span>Екскурсії<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#table&quot;</span>&gt;</span>Порівняння міст<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#plan&quot;</span>&gt;</span>Планування<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#request&quot;</span>&gt;</span>Заявка<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;about.html&quot;</span>&gt;</span>Про проєкт<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">nav</span>&gt;</span></code></pre></figure>
+<figure class="code"><figcaption><span class="file">appWEB/index.html</span> <span class="note">посилання target="_blank" у підвалі</span></figcaption><pre><code class="hljs language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">footer</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;site-footer&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;container footer-row&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">h3</span>&gt;</span>Мандри Україною<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Навчальний проєкт. Екскурсії, ціни та замовлення умовні.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">h3</span>&gt;</span>Розділи<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#tours&quot;</span>&gt;</span>Екскурсії<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#request&quot;</span>&gt;</span>Заявка на маршрут<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;about.html&quot;</span>&gt;</span>Предметна область і бізнес-логіка<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;credits.html&quot;</span>&gt;</span>Автори фотографій<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">h3</span>&gt;</span>Розробник<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Сизоненко Артем, група ІО-45<span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>ФІОТ, КПІ ім. Ігоря Сікорського<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://github.com/IO45SizonenkoArtem&quot;</span> <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;_blank&quot;</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;noopener&quot;</span>&gt;</span>GitHub<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;copyright&quot;</span>&gt;</span><span class="hljs-symbol">&amp;copy;</span> 2026 Мандри Україною<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">footer</span>&gt;</span></code></pre></figure>
+<h3>Результат у браузері</h3>
+<figure class="shot ">
+<a href="images/lab2/el-h2p.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab2/el-h2p.png" alt="Сусідній селектор h2 + p: вступний абзац після заголовка" width="1194" height="128" loading="lazy"></a>
+<figcaption>Сусідній селектор h2 + p: вступний абзац після заголовка</figcaption>
+</figure>
+<figure class="shot ">
+<a href="images/lab2/el-footer.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab2/el-footer.png" alt="Селектор атрибута: стрілка ↗ після зовнішніх посилань у підвалі" width="1280" height="262" loading="lazy"></a>
+<figcaption>Селектор атрибута: стрілка ↗ після зовнішніх посилань у підвалі</figcaption>
+</figure>
+        </section>
+
+        <section class="report-section" id="css-text" aria-labelledby="css-text-title">
+          <h2 id="css-text-title">CSS: шрифти, текст, таблиці, фон, контур, списки</h2>
+<h3>Шрифти</h3>
+<p>Підключено два шрифти Google Fonts з кирилицею: <b>Unbounded</b> для заголовків і <b>Golos Text</b> для тексту. Їх імена збережено у змінних, тому шрифт змінюється в одному місці. Розмір заголовків адаптивний завдяки <code>clamp()</code>.</p>
+<figure class="code"><figcaption><span class="file">appWEB/css/style.css</span> <span class="note">змінні: кольори і шрифти</span></figcaption><pre><code class="hljs language-css"><span class="hljs-comment">/* ---------- 1. Змінні ---------- */</span>
+<span class="hljs-selector-pseudo">:root</span> {
+  <span class="hljs-attr">--blue</span>: <span class="hljs-number">#0057b7</span>;
+  <span class="hljs-attr">--navy</span>: <span class="hljs-number">#0a2f66</span>;
+  <span class="hljs-attr">--yellow</span>: <span class="hljs-number">#ffd500</span>;
+  <span class="hljs-attr">--ink</span>: <span class="hljs-number">#14233b</span>;
+  <span class="hljs-attr">--muted</span>: <span class="hljs-number">#52627a</span>;
+  <span class="hljs-attr">--sky</span>: <span class="hljs-number">#eaf2fb</span>;
+  <span class="hljs-attr">--line</span>: <span class="hljs-number">#c9d8ea</span>;
+  <span class="hljs-attr">--error</span>: <span class="hljs-number">#b3261e</span>;
+  <span class="hljs-attr">--radius</span>: <span class="hljs-number">0.75rem</span>;
+  <span class="hljs-attr">--font-title</span>: <span class="hljs-string">&quot;Unbounded&quot;</span>, Arial, sans-serif;
+  <span class="hljs-attr">--font-text</span>: <span class="hljs-string">&quot;Golos Text&quot;</span>, Arial, sans-serif;
+}</code></pre></figure>
+<figure class="code"><figcaption><span class="file">appWEB/css/style.css</span></figcaption><pre><code class="hljs language-css"><span class="hljs-selector-tag">h1</span>, <span class="hljs-selector-tag">h2</span>, <span class="hljs-selector-tag">h3</span> {
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span> <span class="hljs-number">0</span> <span class="hljs-number">1rem</span>;
+  <span class="hljs-attribute">font-family</span>: <span class="hljs-built_in">var</span>(--font-title);
+  <span class="hljs-attribute">line-height</span>: <span class="hljs-number">1.25</span>;
+  <span class="hljs-attribute">text-wrap</span>: balance;
+}
+
+<span class="hljs-selector-tag">h1</span> { <span class="hljs-attribute">font-size</span>: <span class="hljs-built_in">clamp</span>(<span class="hljs-number">1.8rem</span>, <span class="hljs-number">4vw</span>, <span class="hljs-number">3rem</span>); }</code></pre></figure>
+<figure class="shot ">
+<a href="images/lab2/el-hero.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab2/el-hero.png" alt="Перший екран: заголовок h1 шрифтом Unbounded, текст шрифтом Golos Text" width="1280" height="630" loading="lazy"></a>
+<figcaption>Перший екран: заголовок h1 шрифтом Unbounded, текст шрифтом Golos Text</figcaption>
+</figure>
+
+<h3>Колір тексту</h3>
+<p>Основний текст темно-синьо-сірий <code>var(--ink)</code>, заголовки <code>var(--navy)</code>, другорядний текст <code>var(--muted)</code>, на темному тлі першого екрана — білий. Контраст тексту з фоном не нижчий за 4.5 : 1.</p>
+<figure class="code"><figcaption><span class="file">appWEB/css/style.css</span></figcaption><pre><code class="hljs language-css"><span class="hljs-selector-tag">body</span> {
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--ink);
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#ffffff</span>;
+  <span class="hljs-attribute">font-family</span>: <span class="hljs-built_in">var</span>(--font-text);
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">1rem</span>;
+  <span class="hljs-attribute">line-height</span>: <span class="hljs-number">1.6</span>;
+}
+
+<span class="hljs-selector-tag">h2</span> {
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-built_in">clamp</span>(<span class="hljs-number">1.4rem</span>, <span class="hljs-number">2.6vw</span>, <span class="hljs-number">2rem</span>);
+  <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--navy);
+}
+
+<span class="hljs-selector-class">.hero-text</span> <span class="hljs-selector-tag">p</span> {
+  <span class="hljs-attribute">max-width</span>: <span class="hljs-number">30rem</span>;
+  <span class="hljs-attribute">margin-bottom</span>: <span class="hljs-number">1.8rem</span>;
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">1.15rem</span>;
+}</code></pre></figure>
+
+<h3>Фон</h3>
+<p>Фон першого екрана — темно-синій з «картою маршрутів»; розділи «Порівняння міст» і «Заявка» виділені світло-блакитним тлом <code>.section-tinted</code>; нижня частина картки має пунктирну межу як у відривного квитка.</p>
+<figure class="code"><figcaption><span class="file">appWEB/css/style.css</span></figcaption><pre><code class="hljs language-css"><span class="hljs-comment">/* ---------- 8. Перший екран ---------- */</span>
+<span class="hljs-selector-class">.hero</span> {
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#ffffff</span>;
+  <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--navy);
+}
+
+<span class="hljs-selector-class">.hero-row</span> {
+  <span class="hljs-attribute">display</span>: flex;
+  <span class="hljs-attribute">align-items</span>: center;
+  <span class="hljs-attribute">gap</span>: <span class="hljs-number">3rem</span>;
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">3.5rem</span> <span class="hljs-number">0</span>;
+}
+
+<span class="hljs-selector-class">.hero-text</span> { <span class="hljs-attribute">flex</span>: <span class="hljs-number">1</span> <span class="hljs-number">1</span> <span class="hljs-number">40%</span>; }
+
+<span class="hljs-selector-class">.hero-text</span> <span class="hljs-selector-tag">p</span> {
+  <span class="hljs-attribute">max-width</span>: <span class="hljs-number">30rem</span>;
+  <span class="hljs-attribute">margin-bottom</span>: <span class="hljs-number">1.8rem</span>;
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">1.15rem</span>;
+}
+
+<span class="hljs-selector-class">.route-map</span> {
+  <span class="hljs-attribute">flex</span>: <span class="hljs-number">1</span> <span class="hljs-number">1</span> <span class="hljs-number">60%</span>;
+  <span class="hljs-attribute">min-width</span>: <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">100%</span>;
+}
+
+<span class="hljs-selector-class">.map-lines</span> <span class="hljs-selector-tag">path</span> {
+  <span class="hljs-attribute">fill</span>: none;
+  <span class="hljs-attribute">stroke</span>: <span class="hljs-built_in">var</span>(--yellow);
+  <span class="hljs-attribute">stroke-width</span>: <span class="hljs-number">7</span>;
+  <span class="hljs-attribute">stroke-linejoin</span>: round;
+}
+
+<span class="hljs-selector-class">.station</span> { <span class="hljs-attribute">cursor</span>: pointer; <span class="hljs-attribute">outline</span>: none; }
+<span class="hljs-selector-class">.station</span><span class="hljs-selector-pseudo">:focus-visible</span> { <span class="hljs-attribute">box-shadow</span>: none; }
+
+<span class="hljs-selector-class">.station</span> <span class="hljs-selector-tag">circle</span> {
+  <span class="hljs-attribute">fill</span>: <span class="hljs-built_in">var</span>(--navy);
+  <span class="hljs-attribute">stroke</span>: <span class="hljs-number">#ffffff</span>;
+  <span class="hljs-attribute">stroke-width</span>: <span class="hljs-number">6</span>;
+  <span class="hljs-attribute">transition</span>: fill <span class="hljs-number">0.2s</span>;
+}
+
+<span class="hljs-selector-class">.station</span> <span class="hljs-selector-tag">text</span> {
+  <span class="hljs-attribute">fill</span>: <span class="hljs-number">#ffffff</span>;
+  <span class="hljs-attribute">font-family</span>: <span class="hljs-built_in">var</span>(--font-title);
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">22px</span>;
+}
+
+<span class="hljs-selector-class">.station</span><span class="hljs-selector-pseudo">:hover</span> <span class="hljs-selector-tag">circle</span>,
+<span class="hljs-selector-class">.station</span><span class="hljs-selector-pseudo">:focus-visible</span> <span class="hljs-selector-tag">circle</span>,
+<span class="hljs-selector-class">.station</span><span class="hljs-selector-class">.active</span> <span class="hljs-selector-tag">circle</span> { <span class="hljs-attribute">fill</span>: <span class="hljs-built_in">var</span>(--yellow); }
+
+<span class="hljs-selector-class">.station</span><span class="hljs-selector-pseudo">:hover</span> <span class="hljs-selector-tag">text</span>,
+<span class="hljs-selector-class">.station</span><span class="hljs-selector-pseudo">:focus-visible</span> <span class="hljs-selector-tag">text</span>,
+<span class="hljs-selector-class">.station</span><span class="hljs-selector-class">.active</span> <span class="hljs-selector-tag">text</span> { <span class="hljs-attribute">fill</span>: <span class="hljs-built_in">var</span>(--yellow); }</code></pre></figure>
+
+<h3>Контури</h3>
+<p>Контур (<code>outline</code>) не займає місця в розкладці, тому ним показано фокус: жовта лінія з темною обвідкою через <code>box-shadow</code>. Рамки (<code>border</code>) використано для полів форми, карток і пунктирного «корінця квитка».</p>
+<figure class="code"><figcaption><span class="file">appWEB/css/style.css</span></figcaption><pre><code class="hljs language-css"><span class="hljs-comment">/* видимий фокус для керування з клавіатури */</span>
+<span class="hljs-selector-pseudo">:focus-visible</span> {
+  <span class="hljs-attribute">outline</span>: <span class="hljs-number">3px</span> solid <span class="hljs-built_in">var</span>(--yellow);
+  <span class="hljs-attribute">outline-offset</span>: <span class="hljs-number">2px</span>;
+  <span class="hljs-attribute">box-shadow</span>: <span class="hljs-number">0</span> <span class="hljs-number">0</span> <span class="hljs-number">0</span> <span class="hljs-number">2px</span> <span class="hljs-built_in">var</span>(--navy);
+}
+
+<span class="hljs-comment">/* нижня частина картки схожа на відривний корінець квитка */</span>
+<span class="hljs-selector-class">.tour-ticket</span> {
+  <span class="hljs-attribute">display</span>: flex;
+  <span class="hljs-attribute">align-items</span>: center;
+  <span class="hljs-attribute">justify-content</span>: space-between;
+  <span class="hljs-attribute">gap</span>: <span class="hljs-number">0.5rem</span>;
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span> <span class="hljs-number">1.2rem</span>;
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">0.9rem</span> <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">border-top</span>: <span class="hljs-number">2px</span> dashed <span class="hljs-built_in">var</span>(--line);
+}</code></pre></figure>
+<figure class="shot ">
+<a href="images/lab2/el-focus.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab2/el-focus.png" alt="Поле пошуку у фокусі: жовтий контур :focus-visible" width="1198" height="97" loading="lazy"></a>
+<figcaption>Поле пошуку у фокусі: жовтий контур :focus-visible</figcaption>
+</figure>
+
+<h3>Таблиці</h3>
+<p>Таблиця порівняння міст: злиті межі <code>border-collapse</code>, заголовок і підвал виділені фоном, підпис <code>caption</code> над таблицею, на вузьких екранах таблиця прокручується горизонтально в обгортці <code>.table-scroll</code>.</p>
+<details class="code">
+<summary>appWEB/index.html · 26 рядків</summary>
+<pre><code class="hljs language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">table</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;cities-table&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">caption</span>&gt;</span>Таблиця 1. Основні відомості про міста<span class="hljs-tag">&lt;/<span class="hljs-name">caption</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">thead</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">th</span> <span class="hljs-attr">rowspan</span>=<span class="hljs-string">&quot;2&quot;</span>&gt;</span>Місто<span class="hljs-tag">&lt;/<span class="hljs-name">th</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">th</span> <span class="hljs-attr">rowspan</span>=<span class="hljs-string">&quot;2&quot;</span>&gt;</span>Область<span class="hljs-tag">&lt;/<span class="hljs-name">th</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">th</span> <span class="hljs-attr">rowspan</span>=<span class="hljs-string">&quot;2&quot;</span>&gt;</span>Заснування / перша згадка<span class="hljs-tag">&lt;/<span class="hljs-name">th</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">th</span> <span class="hljs-attr">colspan</span>=<span class="hljs-string">&quot;2&quot;</span>&gt;</span>Рекомендації<span class="hljs-tag">&lt;/<span class="hljs-name">th</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">th</span>&gt;</span>Головна пам&#x27;ятка<span class="hljs-tag">&lt;/<span class="hljs-name">th</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">th</span>&gt;</span>Скільки днів<span class="hljs-tag">&lt;/<span class="hljs-name">th</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">thead</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">tbody</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>Київ<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>Київська<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>482 р.<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>Софійський собор<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>3–4<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>Львів<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>Львівська<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>1256 р.<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>Площа Ринок<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>2–3<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>Одеса<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>Одеська<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>1794 р.<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>Оперний театр<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>2–3<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>Харків<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>Харківська<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>1654 р.<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>Держпром<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>2<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>Чернівці<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>Чернівецька<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>1408 р.<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>Резиденція митрополитів<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>1–2<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>Кам&#x27;янець-Подільський<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>Хмельницька<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>XI ст.<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>Стара фортеця<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>1–2<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">tbody</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">tfoot</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span> <span class="hljs-attr">colspan</span>=<span class="hljs-string">&quot;4&quot;</span>&gt;</span>Разом на всі міста<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>11–16<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">tfoot</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">table</span>&gt;</span></code></pre>
+</details>
+<figure class="code"><figcaption><span class="file">appWEB/css/style.css</span></figcaption><pre><code class="hljs language-css"><span class="hljs-comment">/* ---------- 12. Таблиця ---------- */</span>
+<span class="hljs-selector-class">.table-scroll</span> { <span class="hljs-attribute">overflow-x</span>: auto; }
+
+<span class="hljs-selector-class">.cities-table</span> {
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">100%</span>;
+  <span class="hljs-attribute">border-collapse</span>: collapse;
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#ffffff</span>;
+}
+
+<span class="hljs-selector-class">.cities-table</span> <span class="hljs-selector-tag">caption</span> {
+  <span class="hljs-attribute">padding-bottom</span>: <span class="hljs-number">0.6rem</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--muted);
+  <span class="hljs-attribute">text-align</span>: left;
+}
+
+<span class="hljs-selector-class">.cities-table</span> <span class="hljs-selector-tag">th</span>,
+<span class="hljs-selector-class">.cities-table</span> <span class="hljs-selector-tag">td</span> {
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">0.75rem</span> <span class="hljs-number">1rem</span>;
+  <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid <span class="hljs-built_in">var</span>(--line);
+  <span class="hljs-attribute">text-align</span>: left;
+}
+
+<span class="hljs-selector-class">.cities-table</span> <span class="hljs-selector-tag">thead</span> <span class="hljs-selector-tag">th</span> {
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#ffffff</span>;
+  <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--navy);
+}
+
+<span class="hljs-selector-class">.cities-table</span> <span class="hljs-selector-tag">tbody</span> <span class="hljs-selector-tag">tr</span><span class="hljs-selector-pseudo">:nth-child</span>(even) { <span class="hljs-attribute">background</span>: <span class="hljs-number">#f5f9fe</span>; }
+<span class="hljs-selector-class">.cities-table</span> <span class="hljs-selector-tag">tbody</span> <span class="hljs-selector-tag">tr</span><span class="hljs-selector-pseudo">:hover</span> { <span class="hljs-attribute">background</span>: <span class="hljs-number">#fff8d1</span>; }
+
+<span class="hljs-selector-class">.cities-table</span> <span class="hljs-selector-tag">tfoot</span> <span class="hljs-selector-tag">td</span> {
+  <span class="hljs-attribute">font-weight</span>: <span class="hljs-number">700</span>;
+  <span class="hljs-attribute">border-top</span>: <span class="hljs-number">3px</span> solid <span class="hljs-built_in">var</span>(--navy);
+}</code></pre></figure>
+<figure class="shot ">
+<a href="images/lab2/el-table.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab2/el-table.png" alt="Таблиця порівняння міст з об'єднаними комірками" width="1194" height="510" loading="lazy"></a>
+<figcaption>Таблиця порівняння міст з об'єднаними комірками</figcaption>
+</figure>
+
+<h3>Багаторівневі списки і плаваюче зображення</h3>
+<p>Розділ «Як спланувати подорож»: зображення обтікається текстом (<code>float: left</code>), нумерований список кроків, трирівневий маркований список з різними маркерами (<code>disc</code> → <code>circle</code> → <code>square</code>), список типів подорожей з маркерами <code>upper-roman</code> і кольоровими <code>::marker</code>.</p>
+<details class="code">
+<summary>appWEB/index.html · 44 рядків</summary>
+<pre><code class="hljs language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">section</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;plan&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;container section&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Як спланувати подорож<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Від вибору міста до готового маршруту п&#x27;ять кроків.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">figure</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;photo-left&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;images/tours/lviv-panorama.jpg&quot;</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">&quot;Краєвид на Львів з Високого замку&quot;</span> <span class="hljs-attr">width</span>=<span class="hljs-string">&quot;960&quot;</span> <span class="hljs-attr">height</span>=<span class="hljs-string">&quot;640&quot;</span> <span class="hljs-attr">loading</span>=<span class="hljs-string">&quot;lazy&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">figcaption</span>&gt;</span>Львів з Високого замку<span class="hljs-tag">&lt;/<span class="hljs-name">figcaption</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">figure</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">h3</span>&gt;</span>Покроковий план<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">ol</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;steps&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Оберіть місто на схемі або в каталозі.<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Прочитайте описи та додайте екскурсії до кошика.<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Перевірте кількість учасників і суму.<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Увійдіть та оформіть замовлення.<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Потрібен власний маршрут? Надішліть заявку.<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">ol</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">h3</span>&gt;</span>Що є в путівнику<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;features&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Каталог екскурсій з фото та описами<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Маршрути різної тривалості
+      <span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>оглядові, 1–2 години<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>тематичні, 2–3 години
+          <span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>архітектура та історія<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>природа<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+          <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Порівняння міст за тривалістю візиту<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">h3</span>&gt;</span>Типи подорожей<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">ol</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;trip-types&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Вихідні в одному місті<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Тиждень: кілька міст одного регіону<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Велика подорож Україною<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">ol</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;note&quot;</span>&gt;</span>Перед поїздкою перевірте безпекову ситуацію, комендантську годину в області та розташування найближчих укриттів.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span></code></pre>
+</details>
+<figure class="code"><figcaption><span class="file">appWEB/css/style.css</span></figcaption><pre><code class="hljs language-css"><span class="hljs-comment">/* ---------- 13. Плаваюче фото і списки ---------- */</span>
+<span class="hljs-selector-class">.photo-left</span> {
+  <span class="hljs-attribute">float</span>: left;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">42%</span>;
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0.4rem</span> <span class="hljs-number">2.5rem</span> <span class="hljs-number">1.5rem</span> <span class="hljs-number">0</span>;
+}
+
+<span class="hljs-selector-class">.photo-left</span> <span class="hljs-selector-tag">img</span> { <span class="hljs-attribute">border-radius</span>: <span class="hljs-built_in">var</span>(--radius); }
+
+<span class="hljs-selector-class">.photo-left</span> <span class="hljs-selector-tag">figcaption</span> {
+  <span class="hljs-attribute">margin-top</span>: <span class="hljs-number">0.4rem</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--muted);
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">0.9rem</span>;
+}
+
+<span class="hljs-selector-class">.steps</span>,
+<span class="hljs-selector-class">.features</span>,
+<span class="hljs-selector-class">.trip-types</span> {
+  <span class="hljs-attribute">overflow</span>: hidden;              <span class="hljs-comment">/* список не заходить під плаваюче фото */</span>
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span> <span class="hljs-number">0</span> <span class="hljs-number">1.6rem</span>;
+  <span class="hljs-attribute">padding-left</span>: <span class="hljs-number">1.8rem</span>;
+}
+
+<span class="hljs-selector-class">.steps</span> <span class="hljs-selector-tag">li</span><span class="hljs-selector-pseudo">::marker</span> { <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--blue); <span class="hljs-attribute">font-weight</span>: <span class="hljs-number">700</span>; }
+
+<span class="hljs-selector-class">.features</span> { <span class="hljs-attribute">list-style-type</span>: square; }
+<span class="hljs-selector-class">.features</span> <span class="hljs-selector-tag">ul</span> { <span class="hljs-attribute">padding-left</span>: <span class="hljs-number">1.4rem</span>; <span class="hljs-attribute">list-style-type</span>: circle; }
+<span class="hljs-selector-class">.features</span> <span class="hljs-selector-tag">ul</span> <span class="hljs-selector-tag">ul</span> { <span class="hljs-attribute">list-style-type</span>: <span class="hljs-string">&quot;– &quot;</span>; }
+
+<span class="hljs-selector-class">.trip-types</span> { <span class="hljs-attribute">list-style-type</span>: upper-roman; }
+
+<span class="hljs-selector-class">.note</span> {
+  <span class="hljs-attribute">clear</span>: both;
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">1rem</span> <span class="hljs-number">1.2rem</span>;
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-built_in">var</span>(--radius);
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#fff8d1</span>;
+}</code></pre></figure>
+<figure class="shot ">
+<a href="images/lab2/el-plan.jpg" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab2/el-plan.jpg" alt="Плаваюче фото, нумерований і багаторівневий списки" width="1178" height="873" loading="lazy"></a>
+<figcaption>Плаваюче фото, нумерований і багаторівневий списки</figcaption>
+</figure>
+
+<h3>CSS Просунутий (Самостійна робота №2)</h3>
+<p>Окрема сторінка з прикладами сучасного CSS: змінні і <code>hsl()</code>, кілька градієнтів в одному фоні, 3D-перевертання картки, анімація <code>@keyframes</code>, фільтри і <code>mix-blend-mode</code>, селектори <code>:has()</code>, <code>:is()</code>, <code>:where()</code>, container queries. Перемикач теми працює лише на CSS через <code>:root:has(#theme:checked)</code>.</p>
+<ul class="links">
+<li><a href="https://io45sizonenkoartem.github.io/IO-45_INDEPENDENT-SyzonenkoArtem-FIOT-2026/css-advanced/" target="_blank" rel="noopener">Жива сторінка «CSS Просунутий»</a><span class="url">https://io45sizonenkoartem.github.io/IO-45_INDEPENDENT-SyzonenkoArtem-FIOT-2026/css-advanced/</span></li>
+</ul>
+<div class="grid-2">
+<figure class="shot tall">
+<a href="images/lab2/css-advanced.jpg" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab2/css-advanced.jpg" alt="CSS Просунутий: світла тема" width="1280" height="1436" loading="lazy"></a>
+<figcaption>CSS Просунутий: світла тема</figcaption>
+</figure>
+<figure class="shot tall">
+<a href="images/lab2/css-advanced-dark.jpg" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab2/css-advanced-dark.jpg" alt="Темна тема через :has() і перевернута картка" width="1280" height="1436" loading="lazy"></a>
+<figcaption>Темна тема через :has() і перевернута картка</figcaption>
+</figure>
+</div>
+<figure class="code"><figcaption><span class="file">INDEPENDENT/css-advanced/style.css</span> <span class="note">ключові правила</span></figcaption><pre><code class="hljs language-css"><span class="hljs-comment">/* Темна тема без JavaScript: :has() перевіряє стан чекбокса всередині сторінки */</span>
+<span class="hljs-selector-pseudo">:root</span><span class="hljs-selector-pseudo">:has</span>(<span class="hljs-selector-id">#theme</span><span class="hljs-selector-pseudo">:checked</span>) {
+  <span class="hljs-attr">--bg</span>: <span class="hljs-number">#0f1724</span>;
+  <span class="hljs-attr">--card</span>: <span class="hljs-number">#18233a</span>;
+  <span class="hljs-attr">--ink</span>: <span class="hljs-number">#e8eefc</span>;
+  <span class="hljs-attr">--muted</span>: <span class="hljs-number">#9fb0cf</span>;
+  <span class="hljs-attr">--accent</span>: <span class="hljs-number">#6ea8ff</span>;
+  <span class="hljs-attr">--shadow</span>: <span class="hljs-number">0</span> <span class="hljs-number">10px</span> <span class="hljs-number">30px</span> <span class="hljs-built_in">rgba</span>(<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0.4</span>);
+  <span class="hljs-attribute">color-scheme</span>: dark;
+}
+
+<span class="hljs-selector-class">.flip</span><span class="hljs-selector-pseudo">:hover</span> <span class="hljs-selector-class">.flip-inner</span>,
+<span class="hljs-selector-class">.flip</span><span class="hljs-selector-pseudo">:focus-visible</span> <span class="hljs-selector-class">.flip-inner</span> {
+  <span class="hljs-attribute">transform</span>: <span class="hljs-built_in">rotateY</span>(<span class="hljs-number">180deg</span>);
+}
+
+<span class="hljs-keyword">@keyframes</span> ride {
+  <span class="hljs-number">0%</span>,
+  <span class="hljs-number">10%</span> {
+    <span class="hljs-attribute">left</span>: <span class="hljs-number">4%</span>;
+  }
+
+  <span class="hljs-number">45%</span>,
+  <span class="hljs-number">55%</span> {
+    <span class="hljs-attribute">left</span>: <span class="hljs-built_in">calc</span>(<span class="hljs-number">50%</span> - <span class="hljs-number">18px</span>);
+  }
+
+  <span class="hljs-number">90%</span>,
+  <span class="hljs-number">100%</span> {
+    <span class="hljs-attribute">left</span>: <span class="hljs-built_in">calc</span>(<span class="hljs-number">96%</span> - <span class="hljs-number">36px</span>);
+  }
+}
+
+<span class="hljs-comment">/* Рядок з відміченим чекбоксом: батьківський селектор :has() */</span>
+<span class="hljs-selector-class">.checklist</span> <span class="hljs-selector-tag">li</span><span class="hljs-selector-pseudo">:has</span>(<span class="hljs-selector-pseudo">:checked</span>) {
+  <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--muted);
+  <span class="hljs-attribute">text-decoration</span>: line-through;
+}
+
+<span class="hljs-keyword">@container</span> (<span class="hljs-attribute">min-width</span>: <span class="hljs-number">560px</span>) {
+  <span class="hljs-selector-class">.city-card</span> {
+    <span class="hljs-attribute">grid-template-areas</span>: <span class="hljs-string">&quot;image text&quot;</span>;
+    <span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-number">240px</span> <span class="hljs-number">1</span>fr;
+  }
+
+  <span class="hljs-selector-class">.city-card</span> <span class="hljs-selector-tag">img</span> {
+    <span class="hljs-attribute">height</span>: <span class="hljs-number">100%</span>;
+    <span class="hljs-attribute">aspect-ratio</span>: auto;
+  }
+}</code></pre></figure>
+        </section>
+
+        <section class="report-section" id="resume" aria-labelledby="resume-title">
+          <h2 id="resume-title">Резюме</h2>
+<p>Резюме зверстане за власним макетом: двоколонкова сітка (бічна панель з контактами і навичками, основна колонка з освітою та проєктами), часова шкала з маркерами <code>::before</code>, шкали навичок з шириною у змінній <code>--level</code>. На смартфоні колонки стають одна під одною.</p>
+<ul class="links">
+<li><a href="https://io45sizonenkoartem.github.io/IO-45_INDEPENDENT-SyzonenkoArtem-FIOT-2026/resume/" target="_blank" rel="noopener">Жива сторінка резюме</a><span class="url">https://io45sizonenkoartem.github.io/IO-45_INDEPENDENT-SyzonenkoArtem-FIOT-2026/resume/</span></li>
+</ul>
+<div class="grid-2">
+<figure class="shot ">
+<a href="images/lab2/resume-desktop.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab2/resume-desktop.png" alt="Резюме: десктопна версія" width="1200" height="1159" loading="lazy"></a>
+<figcaption>Резюме: десктопна версія</figcaption>
+</figure>
+<figure class="shot tall" style="max-width:300px">
+<a href="images/lab2/resume-mobile.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab2/resume-mobile.png" alt="Резюме: мобільна версія" width="390" height="2327" loading="lazy"></a>
+<figcaption>Резюме: мобільна версія</figcaption>
+</figure>
+</div>
+<details class="code">
+<summary>INDEPENDENT/resume/index.html · 97 рядків</summary>
+<pre><code class="hljs language-xml"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">&quot;uk&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;UTF-8&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;viewport&quot;</span> <span class="hljs-attr">content</span>=<span class="hljs-string">&quot;width=device-width, initial-scale=1.0&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>Резюме | Сизоненко Артем<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;icon&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;../favicon.svg&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;image/svg+xml&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;preconnect&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://fonts.googleapis.com&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;preconnect&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://fonts.gstatic.com&quot;</span> <span class="hljs-attr">crossorigin</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;family=Unbounded:wght@600;700&amp;display=swap&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;style.css&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">main</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;resume&quot;</span>&gt;</span>
+
+    <span class="hljs-comment">&lt;!-- Бічна колонка: фото, контакти, навички --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">aside</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;sidebar&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;photo&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;img&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Місце для фото&quot;</span>&gt;</span>СА<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+      <span class="hljs-tag">&lt;<span class="hljs-name">section</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Контакти<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;contacts&quot;</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">span</span>&gt;</span>GitHub<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://github.com/IO45SizonenkoArtem&quot;</span> <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;_blank&quot;</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;noopener&quot;</span>&gt;</span>IO45SizonenkoArtem<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span>
+
+      <span class="hljs-tag">&lt;<span class="hljs-name">section</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Навички<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;skills&quot;</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">li</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;--level: 80%&quot;</span>&gt;</span>HTML5 <span class="hljs-tag">&lt;<span class="hljs-name">span</span>&gt;</span>семантична розмітка, форми, таблиці<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">li</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;--level: 75%&quot;</span>&gt;</span>CSS3 <span class="hljs-tag">&lt;<span class="hljs-name">span</span>&gt;</span>Flexbox, Grid, media queries, анімації<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">li</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;--level: 60%&quot;</span>&gt;</span>JavaScript <span class="hljs-tag">&lt;<span class="hljs-name">span</span>&gt;</span>DOM, події, localStorage, fetch<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">li</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;--level: 60%&quot;</span>&gt;</span>Git і GitHub <span class="hljs-tag">&lt;<span class="hljs-name">span</span>&gt;</span>коміти, гілки, GitHub Pages<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">li</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;--level: 40%&quot;</span>&gt;</span>Figma <span class="hljs-tag">&lt;<span class="hljs-name">span</span>&gt;</span>макети сторінок<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span>
+
+      <span class="hljs-tag">&lt;<span class="hljs-name">section</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Мови<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;plain&quot;</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Українська — рідна<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">aside</span>&gt;</span>
+
+    <span class="hljs-comment">&lt;!-- Основна колонка --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;content&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">header</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;head&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Сизоненко Артем<span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Олександрович<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;position&quot;</span>&gt;</span>Студент · Junior Frontend-розробник<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">header</span>&gt;</span>
+
+      <span class="hljs-tag">&lt;<span class="hljs-name">section</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Про себе<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Студент ФІОТ КПІ ім. Ігоря Сікорського. Вивчаю frontend-розробку: верстаю адаптивні сторінки
+          та пишу інтерактивність на JavaScript. Мета — розвиватися у frontend-розробці та працювати
+          над реальними вебзастосунками в команді.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span>
+
+      <span class="hljs-tag">&lt;<span class="hljs-name">section</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Освіта<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">article</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;entry&quot;</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;entry-date&quot;</span>&gt;</span>2024 — дотепер<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">h3</span>&gt;</span>КПІ ім. Ігоря Сікорського<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Факультет інформатики та обчислювальної техніки, група ІО-45, бакалаврат.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">article</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span>
+
+      <span class="hljs-tag">&lt;<span class="hljs-name">section</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Проєкти<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">article</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;entry&quot;</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;entry-date&quot;</span>&gt;</span>2026<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">h3</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://io45sizonenkoartem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/&quot;</span> <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;_blank&quot;</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;noopener&quot;</span>&gt;</span>«Мандри Україною»<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Туристичний путівник містами України: інтерактивна карта-схема маршрутів, каталог екскурсій
+            з фільтрами та пагінацією, кошик, реєстрація і вхід, форма заявки з перевіркою даних.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;tags&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>HTML<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>CSS<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>JavaScript<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>localStorage<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">article</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">article</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;entry&quot;</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;entry-date&quot;</span>&gt;</span>2026<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">h3</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://io45sizonenkoartem.github.io/IO-45_GALLERY-SyzonenkoArtem-FIOT-2026/&quot;</span> <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;_blank&quot;</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;noopener&quot;</span>&gt;</span>Галерея міст<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Галерея фото з модальним переглядом (basicLightbox) та форма зворотного зв&#x27;язку,
+            що зберігає введені дані між перезавантаженнями.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;tags&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>JavaScript<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>делегування подій<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>CDN<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">article</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span>
+
+      <span class="hljs-tag">&lt;<span class="hljs-name">section</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Курси<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;plain&quot;</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Web-орієнтовані технології. Frontend-розробка (КПІ, 2026)<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">main</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre>
+</details>
+<details class="code">
+<summary>INDEPENDENT/resume/style.css · 255 рядків</summary>
+<pre><code class="hljs language-css"><span class="hljs-comment">/* Резюме: двоколонковий макет (бічна панель + основний вміст) */</span>
+
+<span class="hljs-selector-pseudo">:root</span> {
+  <span class="hljs-attr">--navy</span>: <span class="hljs-number">#0a2f66</span>;
+  <span class="hljs-attr">--blue</span>: <span class="hljs-number">#0057b7</span>;
+  <span class="hljs-attr">--yellow</span>: <span class="hljs-number">#ffd500</span>;
+  <span class="hljs-attr">--ink</span>: <span class="hljs-number">#1b2333</span>;
+  <span class="hljs-attr">--muted</span>: <span class="hljs-number">#5b6475</span>;
+  <span class="hljs-attr">--line</span>: <span class="hljs-number">#dde2ea</span>;
+  <span class="hljs-attr">--paper</span>: <span class="hljs-number">#ffffff</span>;
+}
+
+* {
+  <span class="hljs-attribute">box-sizing</span>: border-box;
+}
+
+<span class="hljs-selector-tag">body</span> {
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">40px</span> <span class="hljs-number">16px</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--ink);
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#eef1f6</span>;
+  <span class="hljs-attribute">font-family</span>: <span class="hljs-string">&quot;Golos Text&quot;</span>, <span class="hljs-string">&quot;Segoe UI&quot;</span>, Arial, sans-serif;
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">16px</span>;
+  <span class="hljs-attribute">line-height</span>: <span class="hljs-number">1.6</span>;
+}
+
+<span class="hljs-selector-tag">h1</span>,
+<span class="hljs-selector-tag">h2</span>,
+<span class="hljs-selector-tag">h3</span> {
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">line-height</span>: <span class="hljs-number">1.2</span>;
+}
+
+<span class="hljs-selector-tag">a</span> {
+  <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--blue);
+}
+
+<span class="hljs-selector-tag">ul</span> {
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">list-style</span>: none;
+}
+
+<span class="hljs-selector-class">.resume</span> {
+  <span class="hljs-attribute">display</span>: grid;
+  <span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-number">300px</span> <span class="hljs-number">1</span>fr;
+  <span class="hljs-attribute">max-width</span>: <span class="hljs-number">980px</span>;
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span> auto;
+  <span class="hljs-attribute">overflow</span>: hidden;
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">16px</span>;
+  <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--paper);
+  <span class="hljs-attribute">box-shadow</span>: <span class="hljs-number">0</span> <span class="hljs-number">20px</span> <span class="hljs-number">50px</span> <span class="hljs-built_in">rgba</span>(<span class="hljs-number">10</span>, <span class="hljs-number">47</span>, <span class="hljs-number">102</span>, <span class="hljs-number">0.15</span>);
+}
+
+<span class="hljs-comment">/* ---------- Бічна панель ---------- */</span>
+<span class="hljs-selector-class">.sidebar</span> {
+  <span class="hljs-attribute">display</span>: flex;
+  <span class="hljs-attribute">flex-direction</span>: column;
+  <span class="hljs-attribute">gap</span>: <span class="hljs-number">32px</span>;
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">40px</span> <span class="hljs-number">32px</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#ffffff</span>;
+  <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--navy);
+}
+
+<span class="hljs-selector-class">.sidebar</span> <span class="hljs-selector-tag">h2</span> {
+  <span class="hljs-attribute">margin-bottom</span>: <span class="hljs-number">14px</span>;
+  <span class="hljs-attribute">padding-bottom</span>: <span class="hljs-number">6px</span>;
+  <span class="hljs-attribute">border-bottom</span>: <span class="hljs-number">2px</span> solid <span class="hljs-built_in">var</span>(--yellow);
+  <span class="hljs-attribute">font-family</span>: <span class="hljs-string">&quot;Unbounded&quot;</span>, sans-serif;
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">13px</span>;
+  <span class="hljs-attribute">letter-spacing</span>: <span class="hljs-number">0.08em</span>;
+  <span class="hljs-attribute">text-transform</span>: uppercase;
+}
+
+<span class="hljs-selector-class">.sidebar</span> <span class="hljs-selector-tag">a</span> {
+  <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--yellow);
+}
+
+<span class="hljs-selector-class">.photo</span> {
+  <span class="hljs-attribute">display</span>: grid;
+  <span class="hljs-attribute">place-items</span>: center;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">160px</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">160px</span>;
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span> auto;
+  <span class="hljs-attribute">border</span>: <span class="hljs-number">4px</span> solid <span class="hljs-built_in">var</span>(--yellow);
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">50%</span>;
+  <span class="hljs-attribute">background</span>: <span class="hljs-built_in">linear-gradient</span>(<span class="hljs-number">135deg</span>, <span class="hljs-built_in">var</span>(--blue), <span class="hljs-number">#1b7be0</span>);
+  <span class="hljs-attribute">font-family</span>: <span class="hljs-string">&quot;Unbounded&quot;</span>, sans-serif;
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">44px</span>;
+}
+
+<span class="hljs-selector-class">.contacts</span> <span class="hljs-selector-tag">li</span> {
+  <span class="hljs-attribute">display</span>: flex;
+  <span class="hljs-attribute">flex-direction</span>: column;
+  <span class="hljs-attribute">margin-bottom</span>: <span class="hljs-number">10px</span>;
+  <span class="hljs-attribute">word-break</span>: break-word;
+}
+
+<span class="hljs-selector-class">.contacts</span> <span class="hljs-selector-tag">span</span> {
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#a9bcd9</span>;
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">13px</span>;
+}
+
+<span class="hljs-comment">/* Шкала рівня навички: ширина задається змінною --level у розмітці */</span>
+<span class="hljs-selector-class">.skills</span> <span class="hljs-selector-tag">li</span> {
+  <span class="hljs-attribute">display</span>: flex;
+  <span class="hljs-attribute">flex-direction</span>: column;
+  <span class="hljs-attribute">margin-bottom</span>: <span class="hljs-number">14px</span>;
+  <span class="hljs-attribute">font-weight</span>: <span class="hljs-number">600</span>;
+}
+
+<span class="hljs-selector-class">.skills</span> <span class="hljs-selector-tag">li</span><span class="hljs-selector-pseudo">::after</span> {
+  <span class="hljs-attribute">content</span>: <span class="hljs-string">&quot;&quot;</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">6px</span>;
+  <span class="hljs-attribute">margin-top</span>: <span class="hljs-number">6px</span>;
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">3px</span>;
+  <span class="hljs-attribute">background</span>:
+    <span class="hljs-built_in">linear-gradient</span>(<span class="hljs-built_in">var</span>(--yellow), <span class="hljs-built_in">var</span>(--yellow)) <span class="hljs-number">0</span> <span class="hljs-number">0</span> / <span class="hljs-built_in">var</span>(--level) <span class="hljs-number">100%</span> no-repeat,
+    <span class="hljs-built_in">rgba</span>(<span class="hljs-number">255</span>, <span class="hljs-number">255</span>, <span class="hljs-number">255</span>, <span class="hljs-number">0.18</span>);
+}
+
+<span class="hljs-selector-class">.skills</span> <span class="hljs-selector-tag">span</span> {
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#a9bcd9</span>;
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">13px</span>;
+  <span class="hljs-attribute">font-weight</span>: <span class="hljs-number">400</span>;
+}
+
+<span class="hljs-selector-class">.plain</span> <span class="hljs-selector-tag">li</span> {
+  <span class="hljs-attribute">margin-bottom</span>: <span class="hljs-number">6px</span>;
+}
+
+<span class="hljs-comment">/* ---------- Основна колонка ---------- */</span>
+<span class="hljs-selector-class">.content</span> {
+  <span class="hljs-attribute">display</span>: flex;
+  <span class="hljs-attribute">flex-direction</span>: column;
+  <span class="hljs-attribute">gap</span>: <span class="hljs-number">30px</span>;
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">44px</span> <span class="hljs-number">48px</span>;
+}
+
+<span class="hljs-selector-class">.head</span> <span class="hljs-selector-tag">h1</span> {
+  <span class="hljs-attribute">font-family</span>: <span class="hljs-string">&quot;Unbounded&quot;</span>, sans-serif;
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">34px</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--navy);
+}
+
+<span class="hljs-selector-class">.position</span> {
+  <span class="hljs-attribute">display</span>: inline-block;
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">12px</span> <span class="hljs-number">0</span> <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">4px</span> <span class="hljs-number">12px</span>;
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">999px</span>;
+  <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--yellow);
+  <span class="hljs-attribute">font-weight</span>: <span class="hljs-number">600</span>;
+}
+
+<span class="hljs-selector-class">.content</span> <span class="hljs-selector-tag">h2</span> {
+  <span class="hljs-attribute">display</span>: flex;
+  <span class="hljs-attribute">align-items</span>: center;
+  <span class="hljs-attribute">gap</span>: <span class="hljs-number">12px</span>;
+  <span class="hljs-attribute">margin-bottom</span>: <span class="hljs-number">14px</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--navy);
+  <span class="hljs-attribute">font-family</span>: <span class="hljs-string">&quot;Unbounded&quot;</span>, sans-serif;
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">17px</span>;
+}
+
+<span class="hljs-comment">/* Лінія після заголовка розділу */</span>
+<span class="hljs-selector-class">.content</span> <span class="hljs-selector-tag">h2</span><span class="hljs-selector-pseudo">::after</span> {
+  <span class="hljs-attribute">content</span>: <span class="hljs-string">&quot;&quot;</span>;
+  <span class="hljs-attribute">flex</span>: <span class="hljs-number">1</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">1px</span>;
+  <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--line);
+}
+
+<span class="hljs-selector-class">.content</span> <span class="hljs-selector-tag">p</span> {
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span>;
+}
+
+<span class="hljs-selector-class">.entry</span> {
+  <span class="hljs-attribute">position</span>: relative;
+  <span class="hljs-attribute">margin-bottom</span>: <span class="hljs-number">18px</span>;
+  <span class="hljs-attribute">padding-left</span>: <span class="hljs-number">20px</span>;
+  <span class="hljs-attribute">border-left</span>: <span class="hljs-number">2px</span> solid <span class="hljs-built_in">var</span>(--line);
+}
+
+<span class="hljs-comment">/* Маркер на часовій шкалі */</span>
+<span class="hljs-selector-class">.entry</span><span class="hljs-selector-pseudo">::before</span> {
+  <span class="hljs-attribute">content</span>: <span class="hljs-string">&quot;&quot;</span>;
+  <span class="hljs-attribute">position</span>: absolute;
+  <span class="hljs-attribute">top</span>: <span class="hljs-number">6px</span>;
+  <span class="hljs-attribute">left</span>: -<span class="hljs-number">7px</span>;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">12px</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">12px</span>;
+  <span class="hljs-attribute">border</span>: <span class="hljs-number">2px</span> solid <span class="hljs-built_in">var</span>(--blue);
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">50%</span>;
+  <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--paper);
+}
+
+<span class="hljs-selector-class">.entry-date</span> {
+  <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--muted);
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">14px</span>;
+}
+
+<span class="hljs-selector-class">.entry</span> <span class="hljs-selector-tag">h3</span> {
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">2px</span> <span class="hljs-number">0</span> <span class="hljs-number">6px</span>;
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">18px</span>;
+}
+
+<span class="hljs-selector-class">.entry</span> <span class="hljs-selector-tag">h3</span> <span class="hljs-selector-tag">a</span> {
+  <span class="hljs-attribute">text-decoration</span>: none;
+}
+
+<span class="hljs-selector-class">.entry</span> <span class="hljs-selector-tag">h3</span> <span class="hljs-selector-tag">a</span><span class="hljs-selector-pseudo">:hover</span> {
+  <span class="hljs-attribute">text-decoration</span>: underline;
+}
+
+<span class="hljs-selector-class">.tags</span> {
+  <span class="hljs-attribute">display</span>: flex;
+  <span class="hljs-attribute">flex-wrap</span>: wrap;
+  <span class="hljs-attribute">gap</span>: <span class="hljs-number">6px</span>;
+  <span class="hljs-attribute">margin-top</span>: <span class="hljs-number">10px</span>;
+}
+
+<span class="hljs-selector-class">.tags</span> <span class="hljs-selector-tag">li</span> {
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">2px</span> <span class="hljs-number">10px</span>;
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">999px</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--blue);
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#e6effb</span>;
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">13px</span>;
+}
+
+<span class="hljs-comment">/* ---------- Адаптивність ---------- */</span>
+<span class="hljs-keyword">@media</span> (<span class="hljs-attribute">max-width</span>: <span class="hljs-number">760px</span>) {
+  <span class="hljs-selector-class">.resume</span> {
+    <span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-number">1</span>fr;
+  }
+
+  <span class="hljs-selector-class">.content</span> {
+    <span class="hljs-attribute">padding</span>: <span class="hljs-number">32px</span> <span class="hljs-number">24px</span>;
+  }
+
+  <span class="hljs-selector-class">.head</span> <span class="hljs-selector-tag">h1</span> {
+    <span class="hljs-attribute">font-size</span>: <span class="hljs-number">26px</span>;
+  }
+}
+
+<span class="hljs-keyword">@media</span> print {
+  <span class="hljs-selector-tag">body</span> {
+    <span class="hljs-attribute">padding</span>: <span class="hljs-number">0</span>;
+    <span class="hljs-attribute">background</span>: none;
+  }
+
+  <span class="hljs-selector-class">.resume</span> {
+    <span class="hljs-attribute">box-shadow</span>: none;
+  }
+}</code></pre>
+</details>
+        </section>
+
+        <section class="report-section" id="figma" aria-labelledby="figma-title">
+          <h2 id="figma-title">Макет звіту у Figma</h2>
+<p>Макет звітного документа побудовано за орієнтовним макетом з методички: шапка з назвою дисципліни, виконавцем і фото; рядок вкладок «Лабораторна робота №1…№9» з жовтою активною вкладкою; ліворуч меню-«овали» розділів; праворуч «місце виведення інформації».</p>
+<figure class="shot ">
+<a href="images/figma/report-desktop.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/figma/report-desktop.png" alt="Макет звітного HTML-документа (десктоп)" width="1440" height="1000" loading="lazy"></a>
+<figcaption>Макет звітного HTML-документа (десктоп)</figcaption>
+</figure>
+<div class="grid-2">
+<figure class="shot " style="max-width:420px">
+<a href="images/figma/report-tablet.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/figma/report-tablet.png" alt="Макет: планшет" width="820" height="1180" loading="lazy"></a>
+<figcaption>Макет: планшет</figcaption>
+</figure>
+<figure class="shot " style="max-width:260px">
+<a href="images/figma/report-mobile.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/figma/report-mobile.png" alt="Макет: смартфон" width="390" height="844" loading="lazy"></a>
+<figcaption>Макет: смартфон</figcaption>
+</figure>
+</div>
+<p>Файли макетів у форматі SVG (імпортуються у Figma перетягуванням): <a href="figma/report-desktop.svg" target="_blank" rel="noopener">десктоп</a>, <a href="figma/report-tablet.svg" target="_blank" rel="noopener">планшет</a>, <a href="figma/report-mobile.svg" target="_blank" rel="noopener">смартфон</a>.</p>
+        </section>
+
+        <section class="report-section" id="report-styles" aria-labelledby="report-styles-title">
+          <h2 id="report-styles-title">Верстка і стилі звіту</h2>
+<p>Перший етап верстки — <code>index.html</code> звіту (ЛР №1, чиста розмітка таблицями). У ЛР №2 звіт отримав стильове оформлення: фон «зошит у клітинку» з двох лінійних градієнтів, шрифти Unbounded і Golos Text, вкладки та меню-«овали», рамку області виведення, підсвічування програмного коду. Кожен розділ показується окремо в області виведення (вибір у лівому меню).</p>
+<figure class="code"><figcaption><span class="file">appRECORD/css/report.css</span> <span class="note">початок файлу</span></figcaption><pre><code class="hljs language-css"><span class="hljs-comment">/* =====================================================
+   Звітний HTML-документ: основні стилі
+   Макет: шапка з фото, вкладки ЛР, ліве меню-«овали»,
+   праворуч «місце виведення інформації»
+   ===================================================== */</span>
+
+<span class="hljs-comment">/* ---------- 1. Змінні ---------- */</span>
+<span class="hljs-selector-pseudo">:root</span> {
+  <span class="hljs-attr">--paper</span>: <span class="hljs-number">#fffdf7</span>;
+  <span class="hljs-attr">--grid</span>: <span class="hljs-built_in">rgba</span>(<span class="hljs-number">0</span>, <span class="hljs-number">87</span>, <span class="hljs-number">183</span>, <span class="hljs-number">0.07</span>);
+  <span class="hljs-attr">--ink</span>: <span class="hljs-number">#1d2433</span>;
+  <span class="hljs-attr">--muted</span>: <span class="hljs-number">#5d6677</span>;
+  <span class="hljs-attr">--navy</span>: <span class="hljs-number">#0a2f66</span>;
+  <span class="hljs-attr">--blue</span>: <span class="hljs-number">#0057b7</span>;
+  <span class="hljs-attr">--yellow</span>: <span class="hljs-number">#ffd500</span>;
+  <span class="hljs-attr">--yellow-soft</span>: <span class="hljs-number">#fff3a6</span>;
+  <span class="hljs-attr">--line</span>: <span class="hljs-number">#d9dee8</span>;
+  <span class="hljs-attr">--code-bg</span>: <span class="hljs-number">#f6f8fb</span>;
+  <span class="hljs-attr">--radius</span>: <span class="hljs-number">14px</span>;
+  <span class="hljs-attr">--shadow</span>: <span class="hljs-number">0</span> <span class="hljs-number">8px</span> <span class="hljs-number">24px</span> <span class="hljs-built_in">rgba</span>(<span class="hljs-number">10</span>, <span class="hljs-number">47</span>, <span class="hljs-number">102</span>, <span class="hljs-number">0.1</span>);
+  <span class="hljs-attr">--font</span>: <span class="hljs-string">&quot;Golos Text&quot;</span>, <span class="hljs-string">&quot;Segoe UI&quot;</span>, Arial, sans-serif;
+  <span class="hljs-attr">--font-head</span>: <span class="hljs-string">&quot;Unbounded&quot;</span>, <span class="hljs-string">&quot;Segoe UI&quot;</span>, Arial, sans-serif;
+  <span class="hljs-attr">--font-code</span>: <span class="hljs-string">&quot;JetBrains Mono&quot;</span>, Consolas, monospace;
+}
+
+<span class="hljs-comment">/* ---------- 2. Базові елементи ---------- */</span>
+* {
+  <span class="hljs-attribute">box-sizing</span>: border-box;
+}
+
+<span class="hljs-selector-tag">html</span> {
+  <span class="hljs-attribute">scroll-behavior</span>: smooth;
+}
+
+<span class="hljs-selector-tag">body</span> {
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--ink);
+  <span class="hljs-comment">/* «зошит у клітинку» */</span>
+  <span class="hljs-attribute">background-color</span>: <span class="hljs-built_in">var</span>(--paper);
+  <span class="hljs-attribute">background-image</span>:
+    <span class="hljs-built_in">linear-gradient</span>(<span class="hljs-built_in">var</span>(--grid) <span class="hljs-number">1px</span>, transparent <span class="hljs-number">1px</span>),
+    <span class="hljs-built_in">linear-gradient</span>(<span class="hljs-number">90deg</span>, <span class="hljs-built_in">var</span>(--grid) <span class="hljs-number">1px</span>, transparent <span class="hljs-number">1px</span>);
+  <span class="hljs-attribute">background-size</span>: <span class="hljs-number">22px</span> <span class="hljs-number">22px</span>;
+  <span class="hljs-attribute">font-family</span>: <span class="hljs-built_in">var</span>(--font);
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">1rem</span>;
+  <span class="hljs-attribute">line-height</span>: <span class="hljs-number">1.6</span>;
+}
+
+<span class="hljs-selector-tag">h1</span>, <span class="hljs-selector-tag">h2</span>, <span class="hljs-selector-tag">h3</span>, <span class="hljs-selector-tag">h4</span> {
+  <span class="hljs-attribute">line-height</span>: <span class="hljs-number">1.25</span>;
+}
+
+<span class="hljs-selector-tag">h2</span> {
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span> <span class="hljs-number">0</span> <span class="hljs-number">1rem</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--navy);
+  <span class="hljs-attribute">font-family</span>: <span class="hljs-built_in">var</span>(--font-head);
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">1.45rem</span>;
+}
+
+<span class="hljs-selector-tag">h3</span> {</code></pre></figure>
+<figure class="code"><figcaption><span class="file">appRECORD/css/report.css</span></figcaption><pre><code class="hljs language-css"><span class="hljs-comment">/* ---------- 6. Ліве меню: «овали» ---------- */</span>
+<span class="hljs-selector-class">.section-menu</span> {
+  <span class="hljs-attribute">position</span>: sticky;
+  <span class="hljs-attribute">top</span>: <span class="hljs-number">1rem</span>;
+  <span class="hljs-attribute">max-height</span>: <span class="hljs-built_in">calc</span>(<span class="hljs-number">100vh</span> - <span class="hljs-number">2rem</span>);
+  <span class="hljs-attribute">overflow-y</span>: auto;
+}
+
+<span class="hljs-selector-class">.section-menu</span> <span class="hljs-selector-tag">ul</span> {
+  <span class="hljs-attribute">display</span>: flex;
+  <span class="hljs-attribute">flex-direction</span>: column;
+  <span class="hljs-attribute">gap</span>: <span class="hljs-number">0.55rem</span>;
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">0.2rem</span>;
+  <span class="hljs-attribute">list-style</span>: none;
+}
+
+<span class="hljs-selector-class">.menu-toggle</span> {
+  <span class="hljs-attribute">display</span>: none;
+}
+
+<span class="hljs-selector-class">.pill</span> {
+  <span class="hljs-attribute">display</span>: block;
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">0.55rem</span> <span class="hljs-number">1.1rem</span>;
+  <span class="hljs-attribute">border</span>: <span class="hljs-number">2px</span> solid <span class="hljs-built_in">var</span>(--navy);
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">999px</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--navy);
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#fff</span>;
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">0.82rem</span>;
+  <span class="hljs-attribute">font-weight</span>: <span class="hljs-number">700</span>;
+  <span class="hljs-attribute">line-height</span>: <span class="hljs-number">1.25</span>;
+  <span class="hljs-attribute">text-align</span>: center;
+  <span class="hljs-attribute">text-decoration</span>: none;
+  <span class="hljs-attribute">text-transform</span>: uppercase;
+  <span class="hljs-attribute">box-shadow</span>: <span class="hljs-number">0</span> <span class="hljs-number">2px</span> <span class="hljs-number">0</span> <span class="hljs-built_in">var</span>(--navy);
+  <span class="hljs-attribute">transition</span>: background-color <span class="hljs-number">0.2s</span>, transform <span class="hljs-number">0.15s</span>;
+}
+
+<span class="hljs-selector-class">.pill-sub</span> {
+  <span class="hljs-attribute">margin-left</span>: <span class="hljs-number">1.2rem</span>;
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">0.76rem</span>;
+  <span class="hljs-attribute">text-transform</span>: none;
+}
+
+<span class="hljs-selector-class">.pill</span><span class="hljs-selector-pseudo">:hover</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--yellow-soft);
+}
+
+<span class="hljs-selector-class">.pill</span><span class="hljs-selector-pseudo">:active</span> {
+  <span class="hljs-attribute">transform</span>: <span class="hljs-built_in">translateY</span>(<span class="hljs-number">2px</span>);
+  <span class="hljs-attribute">box-shadow</span>: none;
+}
+
+<span class="hljs-selector-class">.pill</span><span class="hljs-selector-attr">[aria-current=<span class="hljs-string">&quot;true&quot;</span>]</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--yellow);
+}</code></pre></figure>
+<details class="code">
+<summary>appRECORD/js/report.js · 84 рядків</summary>
+<pre><code class="hljs language-javascript"><span class="hljs-comment">// Звітний документ: показ одного розділу в «місці виведення інформації»,</span>
+<span class="hljs-comment">// перехід за меню-«овалами» і кнопками, збільшення скріншотів.</span>
+
+<span class="hljs-variable language_">document</span>.<span class="hljs-property">documentElement</span>.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">&#x27;js&#x27;</span>);
+
+<span class="hljs-keyword">const</span> sections = [...<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelectorAll</span>(<span class="hljs-string">&#x27;.report-section&#x27;</span>)];
+<span class="hljs-keyword">const</span> menu = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;.section-menu&#x27;</span>);
+<span class="hljs-keyword">const</span> pills = [...<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelectorAll</span>(<span class="hljs-string">&#x27;.pill&#x27;</span>)];
+<span class="hljs-keyword">const</span> pager = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;.pager&#x27;</span>);
+<span class="hljs-keyword">const</span> output = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;#output&#x27;</span>);
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">showSection</span>(<span class="hljs-params">id, { focus = <span class="hljs-literal">false</span> } = {}</span>) {
+  <span class="hljs-keyword">const</span> index = <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">max</span>(<span class="hljs-number">0</span>, sections.<span class="hljs-title function_">findIndex</span>(<span class="hljs-function">(<span class="hljs-params">section</span>) =&gt;</span> section.<span class="hljs-property">id</span> === id));
+  <span class="hljs-keyword">const</span> current = sections[index];
+
+  sections.<span class="hljs-title function_">forEach</span>(<span class="hljs-function">(<span class="hljs-params">section</span>) =&gt;</span> section.<span class="hljs-property">classList</span>.<span class="hljs-title function_">toggle</span>(<span class="hljs-string">&#x27;is-active&#x27;</span>, section === current));
+  pills.<span class="hljs-title function_">forEach</span>(<span class="hljs-function">(<span class="hljs-params">pill</span>) =&gt;</span> {
+    <span class="hljs-keyword">if</span> (pill.<span class="hljs-property">hash</span> === <span class="hljs-string">`#<span class="hljs-subst">${current.id}</span>`</span>) pill.<span class="hljs-title function_">setAttribute</span>(<span class="hljs-string">&#x27;aria-current&#x27;</span>, <span class="hljs-string">&#x27;true&#x27;</span>);
+    <span class="hljs-keyword">else</span> pill.<span class="hljs-title function_">removeAttribute</span>(<span class="hljs-string">&#x27;aria-current&#x27;</span>);
+  });
+
+  <span class="hljs-keyword">const</span> [prev, next] = pager.<span class="hljs-title function_">querySelectorAll</span>(<span class="hljs-string">&#x27;button&#x27;</span>);
+  prev.<span class="hljs-property">disabled</span> = index === <span class="hljs-number">0</span>;
+  next.<span class="hljs-property">disabled</span> = index === sections.<span class="hljs-property">length</span> - <span class="hljs-number">1</span>;
+
+  <span class="hljs-keyword">if</span> (focus) {
+    output.<span class="hljs-title function_">focus</span>({ <span class="hljs-attr">preventScroll</span>: <span class="hljs-literal">true</span> });
+    output.<span class="hljs-title function_">scrollIntoView</span>({ <span class="hljs-attr">block</span>: <span class="hljs-string">&#x27;start&#x27;</span> });
+  }
+}
+
+<span class="hljs-comment">// Ліве меню: делегування кліку на весь список</span>
+menu.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;click&#x27;</span>, <span class="hljs-function">(<span class="hljs-params">event</span>) =&gt;</span> {
+  <span class="hljs-keyword">const</span> toggle = event.<span class="hljs-property">target</span>.<span class="hljs-title function_">closest</span>(<span class="hljs-string">&#x27;.menu-toggle&#x27;</span>);
+  <span class="hljs-keyword">if</span> (toggle) {
+    <span class="hljs-keyword">const</span> open = menu.<span class="hljs-property">classList</span>.<span class="hljs-title function_">toggle</span>(<span class="hljs-string">&#x27;is-open&#x27;</span>);
+    toggle.<span class="hljs-title function_">setAttribute</span>(<span class="hljs-string">&#x27;aria-expanded&#x27;</span>, <span class="hljs-title class_">String</span>(open));
+    <span class="hljs-keyword">return</span>;
+  }
+
+  <span class="hljs-keyword">if</span> (event.<span class="hljs-property">target</span>.<span class="hljs-title function_">closest</span>(<span class="hljs-string">&#x27;.pill&#x27;</span>)) {
+    menu.<span class="hljs-property">classList</span>.<span class="hljs-title function_">remove</span>(<span class="hljs-string">&#x27;is-open&#x27;</span>);
+    menu.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;.menu-toggle&#x27;</span>).<span class="hljs-title function_">setAttribute</span>(<span class="hljs-string">&#x27;aria-expanded&#x27;</span>, <span class="hljs-string">&#x27;false&#x27;</span>);
+  }
+});
+
+pager.<span class="hljs-property">hidden</span> = <span class="hljs-literal">false</span>;
+pager.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;click&#x27;</span>, <span class="hljs-function">(<span class="hljs-params">event</span>) =&gt;</span> {
+  <span class="hljs-keyword">const</span> button = event.<span class="hljs-property">target</span>.<span class="hljs-title function_">closest</span>(<span class="hljs-string">&#x27;button[data-step]&#x27;</span>);
+  <span class="hljs-keyword">if</span> (!button) <span class="hljs-keyword">return</span>;
+  <span class="hljs-keyword">const</span> index = sections.<span class="hljs-title function_">findIndex</span>(<span class="hljs-function">(<span class="hljs-params">section</span>) =&gt;</span> section.<span class="hljs-property">classList</span>.<span class="hljs-title function_">contains</span>(<span class="hljs-string">&#x27;is-active&#x27;</span>));
+  <span class="hljs-keyword">const</span> target = sections[index + <span class="hljs-title class_">Number</span>(button.<span class="hljs-property">dataset</span>.<span class="hljs-property">step</span>)];
+  <span class="hljs-keyword">if</span> (target) location.<span class="hljs-property">hash</span> = target.<span class="hljs-property">id</span>;
+});
+
+<span class="hljs-comment">// Посилання #id ведуть або до розділу, або до елемента всередині розділу</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">openFromHash</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> id = <span class="hljs-built_in">decodeURIComponent</span>(location.<span class="hljs-property">hash</span>.<span class="hljs-title function_">slice</span>(<span class="hljs-number">1</span>));
+  <span class="hljs-keyword">const</span> target = id &amp;&amp; <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(id);
+  <span class="hljs-keyword">const</span> section = target ? target.<span class="hljs-title function_">closest</span>(<span class="hljs-string">&#x27;.report-section&#x27;</span>) : <span class="hljs-literal">null</span>;
+  <span class="hljs-title function_">showSection</span>(section ? section.<span class="hljs-property">id</span> : sections[<span class="hljs-number">0</span>].<span class="hljs-property">id</span>, { <span class="hljs-attr">focus</span>: <span class="hljs-title class_">Boolean</span>(section) });
+  <span class="hljs-keyword">if</span> (target &amp;&amp; target !== section) target.<span class="hljs-title function_">scrollIntoView</span>({ <span class="hljs-attr">block</span>: <span class="hljs-string">&#x27;start&#x27;</span> });
+}
+
+<span class="hljs-variable language_">window</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;hashchange&#x27;</span>, openFromHash);
+<span class="hljs-title function_">openFromHash</span>();
+
+<span class="hljs-comment">// Збільшення скріншотів у модальному вікні</span>
+<span class="hljs-keyword">const</span> dialog = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;#zoom-dialog&#x27;</span>);
+<span class="hljs-keyword">const</span> dialogImage = dialog.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;img&#x27;</span>);
+
+output.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;click&#x27;</span>, <span class="hljs-function">(<span class="hljs-params">event</span>) =&gt;</span> {
+  <span class="hljs-keyword">const</span> link = event.<span class="hljs-property">target</span>.<span class="hljs-title function_">closest</span>(<span class="hljs-string">&#x27;a.zoom&#x27;</span>);
+  <span class="hljs-keyword">if</span> (!link) <span class="hljs-keyword">return</span>;
+  event.<span class="hljs-title function_">preventDefault</span>();
+  dialogImage.<span class="hljs-property">src</span> = link.<span class="hljs-property">href</span>;
+  dialogImage.<span class="hljs-property">alt</span> = link.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;img&#x27;</span>).<span class="hljs-property">alt</span>;
+  dialog.<span class="hljs-title function_">showModal</span>();
+});
+
+dialog.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;click&#x27;</span>, <span class="hljs-function">(<span class="hljs-params">event</span>) =&gt;</span> {
+  <span class="hljs-keyword">if</span> (event.<span class="hljs-property">target</span> === dialog || event.<span class="hljs-property">target</span>.<span class="hljs-title function_">closest</span>(<span class="hljs-string">&#x27;.zoom-close&#x27;</span>)) dialog.<span class="hljs-title function_">close</span>();
+});</code></pre>
+</details>
+        </section>
+
+        <section class="report-section" id="results" aria-labelledby="results-title">
+          <h2 id="results-title">Результати ЛР №1 і №2</h2>
+<p>Головна сторінка WEB-застосунку «Мандри Україною» після ЛР №1 (розмітка) і ЛР №2 (стилі). Звіт ЛР №1 — на вкладці «Лабораторна робота №1».</p>
+<figure class="shot tall">
+<a href="images/lab2/app-full.jpg" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab2/app-full.jpg" alt="Головна сторінка WEB-застосунку повністю" width="1280" height="4870" loading="lazy"></a>
+<figcaption>Головна сторінка WEB-застосунку повністю</figcaption>
+</figure>
+<figure class="shot ">
+<a href="images/lab2/el-form.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab2/el-form.png" alt="Форма заявки, оформлена CSS" width="1178" height="636" loading="lazy"></a>
+<figcaption>Форма заявки, оформлена CSS</figcaption>
+</figure>
+        </section>
+
+        <section class="report-section" id="classroom" aria-labelledby="classroom-title">
+          <h2 id="classroom-title">Посилання для Classroom</h2>
+<p>Посилання на живі сторінки, які розміщено у Classroom:</p>
+<ul class="links">
+<li><a href="https://io45sizonenkoartem.github.io/IO-45_INDEPENDENT-SyzonenkoArtem-FIOT-2026/resume/" target="_blank" rel="noopener">Жива сторінка резюме</a><span class="url">https://io45sizonenkoartem.github.io/IO-45_INDEPENDENT-SyzonenkoArtem-FIOT-2026/resume/</span></li>
+<li><a href="https://io45sizonenkoartem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">Жива сторінка власного WEB-застосунку</a><span class="url">https://io45sizonenkoartem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/</span></li>
+<li><a href="https://io45sizonenkoartem.github.io/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">Жива сторінка звітного HTML-документа</a><span class="url">https://io45sizonenkoartem.github.io/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026/</span></li>
+</ul>
+        </section>
+
+        <section class="report-section" id="conclusions" aria-labelledby="conclusions-title">
+          <h2 id="conclusions-title">Висновки</h2>
+<p>У лабораторній роботі я підключив до WEB-застосунку і звіту зовнішні таблиці стилів і на практиці застосував селектори тегів, класів та ідентифікаторів. Селектори тегів задають базовий вигляд усього документа, класи — повторювані компоненти (кнопки, картки), ідентифікатори — унікальні елементи (шапка, лічильник кошика). Також використав універсальний, сусідній, дочірній селектори та селектори атрибутів.</p>
+<p>Оформив текстові елементи: підключив шрифти з кирилицею, задав кольори через CSS-змінні, фон розділів, контури фокусу, стилі таблиці та багаторівневих списків з різними маркерами. У самостійній роботі «CSS Просунутий» розглянув градієнти, трансформації, анімації, фільтри, нові селектори <code>:has()</code>/<code>:is()</code>/<code>:where()</code> і container queries.</p>
+<p>Зверстав резюме за власним макетом, створив макет звітного документа і стилізував звіт: вкладки лабораторних, меню розділів і область виведення, як в орієнтовному макеті. Результати опубліковано на GitHub Pages.</p>
+        </section>
+
+        <section class="report-section" id="questions" aria-labelledby="questions-title">
+          <h2 id="questions-title">Контрольні питання</h2>
+<dl class="answers">
+  <dt>1. Для чого використовуються каскадні таблиці стилів?</dt>
+  <dd>CSS описує зовнішній вигляд HTML-документа: шрифти, кольори, відступи, розташування елементів, анімації. Так зміст (HTML) відокремлено від оформлення: один файл стилів оформлює багато сторінок, а зміна дизайну не потребує зміни розмітки.</dd>
+  <dt>2. Які методи визначення стилів у HTML-документі ви знаєте?</dt>
+  <dd>Вбудовані (inline) стилі в атрибуті <code>style</code>; внутрішня таблиця стилів у тезі <code>&lt;style&gt;</code> в <code>head</code>; зовнішня таблиця стилів у файлі <code>.css</code>, підключена тегом <code>&lt;link rel="stylesheet"&gt;</code> (або правилом <code>@import</code>).</dd>
+  <dt>3. У чому різниця між принципами каскадування і спадкування?</dt>
+  <dd>Каскадування визначає, яке з кількох правил для одного елемента переможе: враховуються джерело і <code>!important</code>, специфічність селектора і порядок у коді. Спадкування — це передавання значень деяких властивостей (колір, шрифт, line-height) від батьківського елемента до дочірніх, якщо для дочірнього значення не задано.</dd>
+  <dt>4. Як в HTML-документі оформлюються селектори тегу і класу?</dt>
+  <dd>Селектор тегу — ім'я тегу: <code>p { … }</code>, діє на всі абзаци. Селектор класу — крапка й ім'я класу: <code>.btn { … }</code>; у розмітці клас додається атрибутом <code>class="btn"</code>, один елемент може мати кілька класів через пробіл.</dd>
+  <dt>5. Для чого використовується ідентифікатор?</dt>
+  <dd>Атрибут <code>id</code> дає елементу унікальне ім'я на сторінці. Його використовують для стилів (<code>#site-header</code>), якорів у посиланнях (<code>href="#tours"</code>), зв'язку <code>label</code> з полем форми і пошуку елемента в JavaScript (<code>getElementById</code>, <code>querySelector('#id')</code>). Специфічність id вища, ніж у класу.</dd>
+  <dt>6. Наведіть приклади оформлення текстових елементів.</dt>
+  <dd><code>font-family: "Golos Text", sans-serif</code> — шрифт; <code>font-size: clamp(1.4rem, 2.6vw, 2rem)</code> — розмір; <code>font-weight: 700</code> — насиченість; <code>color: var(--navy)</code> — колір; <code>line-height: 1.6</code> — інтерліньяж; <code>text-align: center</code>, <code>text-transform: uppercase</code>, <code>letter-spacing: 0.04em</code>, <code>text-decoration: line-through</code> (стара ціна), <code>text-shadow</code>.</dd>
+</dl>
+        </section>
+      <nav class="pager" aria-label="Перехід між розділами" hidden>
+        <button type="button" data-step="-1">← Попередній розділ</button>
+        <button type="button" data-step="1">Наступний розділ →</button>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="report-footer">
+    <p>&copy; 2026 Сизоненко Артем, група ІО-45, ФІОТ, КПІ ім. Ігоря Сікорського</p>
+    <p><a href="https://github.com/IO45SizonenkoArtem/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026" target="_blank" rel="noopener">Репозиторій звіту</a> · <a href="https://io45sizonenkoartem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">WEB-застосунок</a> · <a href="https://io45sizonenkoartem.github.io/IO-45_INDEPENDENT-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">Самостійні роботи</a></p>
+  </footer>
+
+  <dialog class="zoom-dialog" id="zoom-dialog" aria-label="Зображення у повному розмірі">
+    <button type="button" class="zoom-close" aria-label="Закрити">×</button>
+    <img src="" alt="">
+  </dialog>
+</body>
+</html>

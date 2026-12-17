@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" font-family="Arial Black, Arial, sans-serif">
+  <rect width="300" height="720" fill="#27a1e0"/>
+  <rect x="300" width="300" height="720" fill="#f0642a"/>
+  <text x="150" y="250" font-size="54" text-anchor="middle" fill="#14213d">CSS</text>
+  <path d="M60 280h180l-16 200-74 26-74-26z" fill="#1572b6"/>
+  <path d="M150 292v202l60-21 13-181z" fill="#33a9dc"/>
+  <text x="150" y="440" font-size="150" text-anchor="middle" fill="#fff">3</text>
+  <text x="450" y="250" font-size="54" text-anchor="middle" fill="#14213d">HTML</text>
+  <path d="M360 280h180l-16 200-74 26-74-26z" fill="#e44d26"/>
+  <path d="M450 292v202l60-21 13-181z" fill="#f16529"/>
+  <text x="450" y="440" font-size="150" text-anchor="middle" fill="#fff">5</text>
+  <text x="300" y="660" font-size="64" text-anchor="middle" fill="#fff">частина 1</text>
+</svg>

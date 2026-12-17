@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛР №5. Об'єкти. Callback. Стрілочні функції. Перебираючі методи | Звіти Сизоненко А.О., ІО-45</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/report.css">
+  <link rel="stylesheet" href="css/media.css">
+  <script src="js/report.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#output">До змісту</a>
+
+  <header class="report-header">
+    <div class="report-title">
+      <h1>Звіти з лабораторних робіт</h1>
+      <p class="discipline">з дисципліни «WEB-орієнтовані технології. Frontend розробки»</p>
+      <p class="author"><span>Виконавець:</span> студент групи ІО-45 <b>Сизоненко Артем Олександрович</b></p>
+    </div>
+    <figure class="student-photo">
+      <img src="images/photo.svg" alt="Фото студента" width="110" height="130">
+      <figcaption>ФОТО студента</figcaption>
+    </figure>
+  </header>
+
+  <nav class="lab-tabs" aria-label="Лабораторні роботи">
+    <ul>
+          <li><a class="tab" href="index.html">Лабораторна робота №1</a></li>
+          <li><a class="tab" href="lab2.html">Лабораторна робота №2</a></li>
+          <li><a class="tab" href="lab3.html">Лабораторна робота №3</a></li>
+          <li><a class="tab" href="lab4.html">Лабораторна робота №4</a></li>
+          <li><a class="tab" href="lab5.html" aria-current="page">Лабораторна робота №5</a></li>
+          <li><a class="tab" href="lab6.html">Лабораторна робота №6</a></li>
+          <li><a class="tab" href="lab7.html">Лабораторна робота №7</a></li>
+          <li><span class="tab is-disabled" aria-disabled="true">Лабораторна робота №8</span></li>
+          <li><span class="tab is-disabled" aria-disabled="true">Лабораторна робота №9</span></li>
+    </ul>
+  </nav>
+
+  <div class="report-layout">
+    <nav class="section-menu" aria-label="Розділи лабораторної роботи №5">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="section-list">Розділи ЛР №5</button>
+      <ul id="section-list">
+          <li><a class="pill" href="#theme">Тема, мета, посилання</a></li>
+          <li><a class="pill" href="#topic1">1.1 Об'єкт</a></li>
+          <li><a class="pill" href="#topic2">1.2 Методи об'єкта</a></li>
+          <li><a class="pill" href="#topic3">1.3 Масив об'єктів</a></li>
+          <li><a class="pill" href="#topic4">1.4 Деструктуризація об'єктів</a></li>
+          <li><a class="pill" href="#topic5">1.5 Callback-функції</a></li>
+          <li><a class="pill" href="#topic6">1.6 Стрілочні функції</a></li>
+          <li><a class="pill" href="#topic7">1.7 Стрілочні функції як колбеки</a></li>
+          <li><a class="pill" href="#topic8">1.8 Перебираючі методи масиву</a></li>
+          <li><a class="pill" href="#task2">Практичне завдання №2</a></li>
+          <li><a class="pill" href="#conclusions">Висновки</a></li>
+          <li><a class="pill" href="#questions">Контрольні питання</a></li>
+      </ul>
+    </nav>
+
+    <main class="output" id="output" tabindex="-1">
+      <p class="lab-label">Лабораторна робота №5. Об'єкти. Callback. Стрілочні функції. Перебираючі методи</p>
+
+        <section class="report-section" id="theme" aria-labelledby="theme-title">
+          <h2 id="theme-title">Лабораторна робота №5. Тема, мета, посилання</h2>
+<h3>Тема</h3>
+<p>Об'єкт. Методи об'єкта. Масив об'єктів. Деструктуризація об'єктів. Callback-функції. Стрілочні функції. Стрілочні функції як колбеки. Перебираючі методи масиву.</p>
+<h3>Мета</h3>
+<p>Засвоїти принципи створення та опрацювання об'єктів у JavaScript, навчитися використовувати методи об'єктів і масиви об'єктів, застосовувати деструктуризацію, розуміти роботу callback-функцій і синтаксис стрілочних функцій, опрацьовувати колекції перебираючими методами <code>forEach()</code>, <code>map()</code>, <code>filter()</code>, <code>find()</code>, <code>findIndex()</code>, <code>some()</code>, <code>every()</code>.</p>
+<h3>Посилання (розміщені також у Classroom)</h3>
+<ul class="links">
+<li><a href="https://github.com/IO45SizonenkoArtem/IO-45_appWEB-SyzonenkoArtem-FIOT-2026" target="_blank" rel="noopener">Репозиторій власного WEB-застосунку</a><span class="url">https://github.com/IO45SizonenkoArtem/IO-45_appWEB-SyzonenkoArtem-FIOT-2026</span></li>
+<li><a href="https://io45sizonenkoartem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">Жива сторінка власного WEB-застосунку</a><span class="url">https://io45sizonenkoartem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/</span></li>
+<li><a href="https://github.com/IO45SizonenkoArtem/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026" target="_blank" rel="noopener">Репозиторій звітного HTML-документа</a><span class="url">https://github.com/IO45SizonenkoArtem/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026</span></li>
+<li><a href="https://io45sizonenkoartem.github.io/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">Жива сторінка звітного HTML-документа</a><span class="url">https://io45sizonenkoartem.github.io/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026/</span></li>
+<li><a href="https://github.com/IO45SizonenkoArtem/LR_IO-45_Syzonenko" target="_blank" rel="noopener">Репозиторій WEB-застосунку з завданнями (LR_IO-45_Syzonenko)</a><span class="url">https://github.com/IO45SizonenkoArtem/LR_IO-45_Syzonenko</span></li>
+<li><a href="https://io45sizonenkoartem.github.io/LR_IO-45_Syzonenko/" target="_blank" rel="noopener">Жива сторінка WEB-застосунку з завданнями</a><span class="url">https://io45sizonenkoartem.github.io/LR_IO-45_Syzonenko/</span></li>
+</ul>
+<h3>Варіант 5</h3>
+<table>
+  <thead><tr><th>Підтема</th><th>Номери завдань</th></tr></thead>
+  <tbody>
+    <tr><td>1. Об'єкт</td><td>5, 9</td></tr>
+    <tr><td>2. Методи об'єкта</td><td>5, 8</td></tr>
+    <tr><td>3. Масив об'єктів</td><td>5, 10</td></tr>
+    <tr><td>4. Деструктуризація об'єктів</td><td>1, 5, 8</td></tr>
+    <tr><td>5. Callback-функції</td><td>5, 7</td></tr>
+    <tr><td>6. Стрілочні функції</td><td>5, 8</td></tr>
+    <tr><td>7. Стрілочні функції як колбеки</td><td>2, 5, 8</td></tr>
+    <tr><td>8. Перебираючі методи масиву</td><td>1, 5, 9</td></tr>
+  </tbody>
+</table>
+<p>Файл <code>js/lesson-5.js</code> підключено до <code>index.html</code> репозиторію LR_IO-45_Syzonenko. Умови завдань записано коментарями перед кодом. Кожна підтема запускається своєю кнопкою, кнопка «Запустити все» виконує всі підтеми і завдання №2.</p>
+<figure class="code"><figcaption><span class="file">LR_IO-45_Syzonenko/index.html</span></figcaption><pre><code class="hljs language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">section</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;lab&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;lr5&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>ЛР №5. Об&#x27;єкти, callback, стрілочні функції, перебираючі методи<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Файл <span class="hljs-tag">&lt;<span class="hljs-name">code</span>&gt;</span>js/lesson-5.js<span class="hljs-tag">&lt;/<span class="hljs-name">code</span>&gt;</span>. Варіант <span class="hljs-tag">&lt;<span class="hljs-name">b</span>&gt;</span>5<span class="hljs-tag">&lt;/<span class="hljs-name">b</span>&gt;</span>.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;button-grid&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">data-task</span>=<span class="hljs-string">&quot;lr5Section1&quot;</span>&gt;</span>1.1 Об&#x27;єкт (5, 9)<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">data-task</span>=<span class="hljs-string">&quot;lr5Section2&quot;</span>&gt;</span>1.2 Методи об&#x27;єкта (5, 8)<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">data-task</span>=<span class="hljs-string">&quot;lr5Section3&quot;</span>&gt;</span>1.3 Масив об&#x27;єктів (5, 10)<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">data-task</span>=<span class="hljs-string">&quot;lr5Section4&quot;</span>&gt;</span>1.4 Деструктуризація (1, 5, 8)<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">data-task</span>=<span class="hljs-string">&quot;lr5Section5&quot;</span>&gt;</span>1.5 Callback (5, 7)<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">data-task</span>=<span class="hljs-string">&quot;lr5Section6&quot;</span>&gt;</span>1.6 Стрілочні функції (5, 8)<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">data-task</span>=<span class="hljs-string">&quot;lr5Section7&quot;</span>&gt;</span>1.7 Стрілочні як колбеки (2, 5, 8)<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">data-task</span>=<span class="hljs-string">&quot;lr5Section8&quot;</span>&gt;</span>1.8 Перебираючі методи (1, 5, 9)<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">data-task</span>=<span class="hljs-string">&quot;lr5Task2&quot;</span>&gt;</span>Завдання №2<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">data-task</span>=<span class="hljs-string">&quot;lr5RunAll&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;primary&quot;</span>&gt;</span>Запустити все<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;click-demo&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Підтема 1.7, завдання 5: обробник click зі стрілочною функцією.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;lr5-click-button&quot;</span>&gt;</span>Натисни мене<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">output</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;lr5-click-output&quot;</span>&gt;</span>Кнопку ще не натискали<span class="hljs-tag">&lt;/<span class="hljs-name">output</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span></code></pre></figure>
+<figure class="shot ">
+<a href="images/lab5/tasks-section.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab5/tasks-section.png" alt="Блок ЛР №5 на сторінці з завданнями" width="920" height="406" loading="lazy"></a>
+<figcaption>Блок ЛР №5 на сторінці з завданнями</figcaption>
+</figure>
+        </section>
+
+        <section class="report-section" id="topic1" aria-labelledby="topic1-title">
+          <h2 id="topic1-title">Практичне завдання №1. Підтема 1: Об'єкт (завдання 5, 9)</h2>
+<h3>Програмний код з умовами (js/lesson-5.js)</h3>
+<figure class="code"><figcaption><span class="file">LR_IO-45_Syzonenko/js/lesson-5.js</span> <span class="note">підтема 1</span></figcaption><pre><code class="hljs language-javascript"><span class="hljs-comment">/* =====================================================================
+   1. ПІДТЕМА «ОБ&#x27;ЄКТ»
+   ===================================================================== */</span>
+
+<span class="hljs-comment">/* Завдання 5. Зміна властивостей об&#x27;єкта
+   Створіть об&#x27;єкт car із властивостями brand, model, year, color.
+   Змініть рік випуску та колір автомобіля. Виведіть початкові та
+   оновлені значення властивостей. */</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">lr5Object5</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> car = { <span class="hljs-attr">brand</span>: <span class="hljs-string">&#x27;Škoda&#x27;</span>, <span class="hljs-attr">model</span>: <span class="hljs-string">&#x27;Octavia&#x27;</span>, <span class="hljs-attr">year</span>: <span class="hljs-number">2018</span>, <span class="hljs-attr">color</span>: <span class="hljs-string">&#x27;сірий&#x27;</span> };
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Початково: <span class="hljs-subst">${car.brand}</span> <span class="hljs-subst">${car.model}</span>, рік <span class="hljs-subst">${car.year}</span>, колір <span class="hljs-subst">${car.color}</span>`</span>);
+
+  car.<span class="hljs-property">year</span> = <span class="hljs-number">2021</span>;
+  car.<span class="hljs-property">color</span> = <span class="hljs-string">&#x27;синій&#x27;</span>;
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Оновлено:  <span class="hljs-subst">${car.brand}</span> <span class="hljs-subst">${car.model}</span>, рік <span class="hljs-subst">${car.year}</span>, колір <span class="hljs-subst">${car.color}</span>`</span>);
+}
+
+<span class="hljs-comment">/* Завдання 9. Вкладені об&#x27;єкти
+   Створіть об&#x27;єкт user, який містить інформацію про користувача: ім&#x27;я,
+   прізвище, вік та вкладений об&#x27;єкт address. Об&#x27;єкт address повинен
+   містити місто, вулицю, номер будинку та поштовий індекс.
+   Виведіть у консоль місто та вулицю проживання користувача. */</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">lr5Object9</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> user = {
+    <span class="hljs-attr">firstName</span>: <span class="hljs-string">&#x27;Олена&#x27;</span>,
+    <span class="hljs-attr">lastName</span>: <span class="hljs-string">&#x27;Коваленко&#x27;</span>,
+    <span class="hljs-attr">age</span>: <span class="hljs-number">24</span>,
+    <span class="hljs-attr">address</span>: {
+      <span class="hljs-attr">city</span>: <span class="hljs-string">&#x27;Київ&#x27;</span>,
+      <span class="hljs-attr">street</span>: <span class="hljs-string">&#x27;вул. Хрещатик&#x27;</span>,
+      <span class="hljs-attr">house</span>: <span class="hljs-number">22</span>,
+      <span class="hljs-attr">postalCode</span>: <span class="hljs-string">&#x27;01001&#x27;</span>,
+    },
+  };
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Місто: <span class="hljs-subst">${user.address.city}</span>, вулиця: <span class="hljs-subst">${user.address.street}</span>`</span>);
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">lr5Section1</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">group</span>(<span class="hljs-string">&quot;1. Об&#x27;єкт&quot;</span>);
+  <span class="hljs-title function_">lr5Object5</span>();
+  <span class="hljs-title function_">lr5Object9</span>();
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">groupEnd</span>();
+}</code></pre></figure>
+<h3>Результат виконання (вкладка Console)</h3>
+<figure class="shot ">
+<a href="images/lab5/console-section1.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab5/console-section1.png" alt="Console: підтема 1" width="1000" height="199" loading="lazy"></a>
+<figcaption>Console: підтема 1</figcaption>
+</figure>
+        </section>
+
+        <section class="report-section" id="topic2" aria-labelledby="topic2-title">
+          <h2 id="topic2-title">Практичне завдання №1. Підтема 2: Методи об'єкта (завдання 5, 8)</h2>
+<h3>Програмний код з умовами (js/lesson-5.js)</h3>
+<figure class="code"><figcaption><span class="file">LR_IO-45_Syzonenko/js/lesson-5.js</span> <span class="note">підтема 2</span></figcaption><pre><code class="hljs language-javascript"><span class="hljs-comment">/* =====================================================================
+   2. ПІДТЕМА «МЕТОДИ ОБ&#x27;ЄКТА»
+   ===================================================================== */</span>
+
+<span class="hljs-comment">/* Завдання 5. Обчислення суми числових значень
+   Створіть об&#x27;єкт order, який містить властивості product1, product2,
+   product3, product4. Значеннями властивостей мають бути числові ціни
+   товарів. Використовуючи Object.values(), отримайте всі значення та
+   обчисліть їхню суму. */</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">lr5Methods5</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> order = { <span class="hljs-attr">product1</span>: <span class="hljs-number">350</span>, <span class="hljs-attr">product2</span>: <span class="hljs-number">1200</span>, <span class="hljs-attr">product3</span>: <span class="hljs-number">89.5</span>, <span class="hljs-attr">product4</span>: <span class="hljs-number">460</span> };
+  <span class="hljs-keyword">const</span> prices = <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">values</span>(order);
+  <span class="hljs-keyword">let</span> sum = <span class="hljs-number">0</span>;
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> price <span class="hljs-keyword">of</span> prices) {
+    sum += price;
+  }
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;Ціни:&#x27;</span>, prices);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Сума замовлення: <span class="hljs-subst">${sum}</span> грн`</span>);
+}
+
+<span class="hljs-comment">/* Завдання 8. Створення копії об&#x27;єкта
+   Створіть об&#x27;єкт product із властивостями name, price, category.
+   Створіть його поверхневу копію за допомогою Object.assign(). Змініть
+   значення властивості price у копії. Перевірте, чи змінився початковий об&#x27;єкт. */</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">lr5Methods8</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> product = { <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Путівник по Львову&#x27;</span>, <span class="hljs-attr">price</span>: <span class="hljs-number">320</span>, <span class="hljs-attr">category</span>: <span class="hljs-string">&#x27;Книги&#x27;</span> };
+  <span class="hljs-keyword">const</span> copy = <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">assign</span>({}, product);
+  copy.<span class="hljs-property">price</span> = <span class="hljs-number">280</span>;
+
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;Оригінал:&#x27;</span>, product);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;Копія:&#x27;</span>, copy);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Чи змінився оригінал? <span class="hljs-subst">${product.price !== <span class="hljs-number">320</span> ? <span class="hljs-string">&#x27;так&#x27;</span> : <span class="hljs-string">&#x27;ні&#x27;</span>}</span>`</span>);
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">lr5Section2</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">group</span>(<span class="hljs-string">&quot;2. Методи об&#x27;єкта&quot;</span>);
+  <span class="hljs-title function_">lr5Methods5</span>();
+  <span class="hljs-title function_">lr5Methods8</span>();
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">groupEnd</span>();
+}</code></pre></figure>
+<h3>Результат виконання (вкладка Console)</h3>
+<figure class="shot ">
+<a href="images/lab5/console-section2.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab5/console-section2.png" alt="Console: підтема 2" width="1000" height="243" loading="lazy"></a>
+<figcaption>Console: підтема 2</figcaption>
+</figure>
+        </section>
+
+        <section class="report-section" id="topic3" aria-labelledby="topic3-title">
+          <h2 id="topic3-title">Практичне завдання №1. Підтема 3: Масив об'єктів (завдання 5, 10)</h2>
+<h3>Програмний код з умовами (js/lesson-5.js)</h3>
+<figure class="code"><figcaption><span class="file">LR_IO-45_Syzonenko/js/lesson-5.js</span> <span class="note">підтема 3</span></figcaption><pre><code class="hljs language-javascript"><span class="hljs-comment">/* =====================================================================
+   3. ПІДТЕМА «МАСИВ ОБ&#x27;ЄКТІВ»
+   ===================================================================== */</span>
+
+<span class="hljs-comment">/* Завдання 5. Видалення об&#x27;єкта з масиву
+   Створіть масив об&#x27;єктів employees, кожен із яких містить id, name та
+   position. Видаліть останній елемент масиву за допомогою методу pop().
+   Виведіть масив до та після видалення. */</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">lr5Array5</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> employees = [
+    { <span class="hljs-attr">id</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Ірина&#x27;</span>, <span class="hljs-attr">position</span>: <span class="hljs-string">&#x27;екскурсовод&#x27;</span> },
+    { <span class="hljs-attr">id</span>: <span class="hljs-number">2</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Максим&#x27;</span>, <span class="hljs-attr">position</span>: <span class="hljs-string">&#x27;менеджер турів&#x27;</span> },
+    { <span class="hljs-attr">id</span>: <span class="hljs-number">3</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Дарина&#x27;</span>, <span class="hljs-attr">position</span>: <span class="hljs-string">&#x27;дизайнерка&#x27;</span> },
+  ];
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;До видалення:&#x27;</span>, <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(employees));
+  <span class="hljs-keyword">const</span> removed = employees.<span class="hljs-title function_">pop</span>();
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;Видалено:&#x27;</span>, removed);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;Після видалення:&#x27;</span>, <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(employees));
+}
+
+<span class="hljs-comment">/* Завдання 10. Створення нового масиву з властивостей об&#x27;єктів
+   Створіть масив об&#x27;єктів студентів із властивостями id, name, age,
+   group. За допомогою циклу for...of створіть новий масив, який містить
+   лише імена студентів. Виведіть обидва масиви в консоль. */</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">lr5Array10</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> students = [
+    { <span class="hljs-attr">id</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Артем&#x27;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">19</span>, <span class="hljs-attr">group</span>: <span class="hljs-string">&#x27;ІО-45&#x27;</span> },
+    { <span class="hljs-attr">id</span>: <span class="hljs-number">2</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Софія&#x27;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">20</span>, <span class="hljs-attr">group</span>: <span class="hljs-string">&#x27;ІО-45&#x27;</span> },
+    { <span class="hljs-attr">id</span>: <span class="hljs-number">3</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Богдан&#x27;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">19</span>, <span class="hljs-attr">group</span>: <span class="hljs-string">&#x27;ІО-41&#x27;</span> },
+    { <span class="hljs-attr">id</span>: <span class="hljs-number">4</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Марта&#x27;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">18</span>, <span class="hljs-attr">group</span>: <span class="hljs-string">&#x27;ІО-42&#x27;</span> },
+  ];
+  <span class="hljs-keyword">const</span> names = [];
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> student <span class="hljs-keyword">of</span> students) {
+    names.<span class="hljs-title function_">push</span>(student.<span class="hljs-property">name</span>);
+  }
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;Студенти:&#x27;</span>);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">table</span>(students);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;Імена:&#x27;</span>, names);
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">lr5Section3</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">group</span>(<span class="hljs-string">&quot;3. Масив об&#x27;єктів&quot;</span>);
+  <span class="hljs-title function_">lr5Array5</span>();
+  <span class="hljs-title function_">lr5Array10</span>();
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">groupEnd</span>();
+}</code></pre></figure>
+<h3>Результат виконання (вкладка Console)</h3>
+<figure class="shot ">
+<a href="images/lab5/console-section3.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab5/console-section3.png" alt="Console: підтема 3" width="1000" height="395" loading="lazy"></a>
+<figcaption>Console: підтема 3</figcaption>
+</figure>
+        </section>
+
+        <section class="report-section" id="topic4" aria-labelledby="topic4-title">
+          <h2 id="topic4-title">Практичне завдання №1. Підтема 4: Деструктуризація об'єктів (завдання 1, 5, 8)</h2>
+<h3>Програмний код з умовами (js/lesson-5.js)</h3>
+<figure class="code"><figcaption><span class="file">LR_IO-45_Syzonenko/js/lesson-5.js</span> <span class="note">підтема 4</span></figcaption><pre><code class="hljs language-javascript"><span class="hljs-comment">/* =====================================================================
+   4. ПІДТЕМА «ДЕСТРУКТУРИЗАЦІЯ ОБ&#x27;ЄКТІВ»
+   ===================================================================== */</span>
+
+<span class="hljs-comment">/* Завдання 1. Базова деструктуризація об&#x27;єкта
+   Створіть об&#x27;єкт student із властивостями name, age, group, course.
+   Використовуючи деструктуризацію, створіть окремі змінні для отримання
+   значень цих властивостей. Виведіть змінні в консоль. */</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">lr5Destructuring1</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> student = { <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Артем&#x27;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">19</span>, <span class="hljs-attr">group</span>: <span class="hljs-string">&#x27;ІО-45&#x27;</span>, <span class="hljs-attr">course</span>: <span class="hljs-number">3</span> };
+  <span class="hljs-keyword">const</span> { name, age, group, course } = student;
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(name, age, group, course);
+}
+
+<span class="hljs-comment">/* Завдання 5. Отримання решти властивостей об&#x27;єкта
+   Створіть об&#x27;єкт student із властивостями name, age, group, email,
+   phone, course. За допомогою деструктуризації отримайте значення name
+   та group, а оператор rest (...) використайте для збереження решти
+   властивостей в окремий об&#x27;єкт. Виведіть усі результати. */</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">lr5Destructuring5</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> student = {
+    <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Софія&#x27;</span>,
+    <span class="hljs-attr">age</span>: <span class="hljs-number">20</span>,
+    <span class="hljs-attr">group</span>: <span class="hljs-string">&#x27;ІО-45&#x27;</span>,
+    <span class="hljs-attr">email</span>: <span class="hljs-string">&#x27;sofia@example.com&#x27;</span>,
+    <span class="hljs-attr">phone</span>: <span class="hljs-string">&#x27;+380 00 000 0000&#x27;</span>,
+    <span class="hljs-attr">course</span>: <span class="hljs-number">3</span>,
+  };
+  <span class="hljs-keyword">const</span> { name, group, ...rest } = student;
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`name: <span class="hljs-subst">${name}</span>, group: <span class="hljs-subst">${group}</span>`</span>);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;Решта властивостей:&#x27;</span>, rest);
+}
+
+<span class="hljs-comment">/* Завдання 8. Деструктуризація зі значеннями за замовчуванням у функції
+   Створіть функцію createUser(), яка приймає об&#x27;єкт із властивостями
+   name, email, role. Використайте деструктуризацію параметрів функції.
+   Для властивості role задайте значення за замовчуванням &quot;user&quot;.
+   Перевірте роботу функції з об&#x27;єктом, який не містить властивості role. */</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">createUser</span>(<span class="hljs-params">{ name, email, role = <span class="hljs-string">&#x27;user&#x27;</span> }</span>) {
+  <span class="hljs-keyword">return</span> <span class="hljs-string">`<span class="hljs-subst">${name}</span> (<span class="hljs-subst">${email}</span>), роль: <span class="hljs-subst">${role}</span>`</span>;
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">lr5Destructuring8</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">createUser</span>({ <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Олег&#x27;</span>, <span class="hljs-attr">email</span>: <span class="hljs-string">&#x27;oleh@example.com&#x27;</span>, <span class="hljs-attr">role</span>: <span class="hljs-string">&#x27;admin&#x27;</span> }));
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">createUser</span>({ <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Марта&#x27;</span>, <span class="hljs-attr">email</span>: <span class="hljs-string">&#x27;marta@example.com&#x27;</span> }));   <span class="hljs-comment">// role не передано</span>
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">lr5Section4</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">group</span>(<span class="hljs-string">&quot;4. Деструктуризація об&#x27;єктів&quot;</span>);
+  <span class="hljs-title function_">lr5Destructuring1</span>();
+  <span class="hljs-title function_">lr5Destructuring5</span>();
+  <span class="hljs-title function_">lr5Destructuring8</span>();
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">groupEnd</span>();
+}</code></pre></figure>
+<h3>Результат виконання (вкладка Console)</h3>
+<figure class="shot ">
+<a href="images/lab5/console-section4.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab5/console-section4.png" alt="Console: підтема 4" width="1000" height="238" loading="lazy"></a>
+<figcaption>Console: підтема 4</figcaption>
+</figure>
+        </section>
+
+        <section class="report-section" id="topic5" aria-labelledby="topic5-title">
+          <h2 id="topic5-title">Практичне завдання №1. Підтема 5: Callback-функції (завдання 5, 7)</h2>
+<p>Завдання 7 використовує <code>setTimeout()</code>: повідомлення з'являється через 2 секунди, тобто це асинхронний callback.</p>
+<h3>Програмний код з умовами (js/lesson-5.js)</h3>
+<figure class="code"><figcaption><span class="file">LR_IO-45_Syzonenko/js/lesson-5.js</span> <span class="note">підтема 5</span></figcaption><pre><code class="hljs language-javascript"><span class="hljs-comment">/* =====================================================================
+   5. ПІДТЕМА «CALLBACK (ФУНКЦІЇ ЗВОРОТНОГО ВИКЛИКУ)»
+   ===================================================================== */</span>
+
+<span class="hljs-comment">/* Завдання 5. Повторне виконання функції
+   Створіть функцію repeatAction(), яка приймає кількість повторень та
+   функцію зворотного виклику. За допомогою циклу викличте callback
+   задану кількість разів. Передайте функцію, яка виводить повідомлення
+   &quot;JavaScript — цікаво!&quot;. */</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">repeatAction</span>(<span class="hljs-params">times, callback</span>) {
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">1</span>; i &lt;= times; i += <span class="hljs-number">1</span>) {
+    <span class="hljs-title function_">callback</span>(i);
+  }
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">printInteresting</span>(<span class="hljs-params">step</span>) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`<span class="hljs-subst">${step}</span>. JavaScript — цікаво!`</span>);
+}
+
+<span class="hljs-comment">/* Завдання 7. Відкладене виконання повідомлення
+   Створіть функцію showMessage(), яка приймає текст повідомлення та
+   функцію зворотного виклику. Використовуючи setTimeout(), організуйте
+   виклик callback через 3 секунди. Передайте функцію, яка виводить
+   повідомлення в консоль. */</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">showMessage</span>(<span class="hljs-params">text, callback</span>) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;showMessage: чекаємо 3 секунди...&#x27;</span>);
+  <span class="hljs-built_in">setTimeout</span>(<span class="hljs-keyword">function</span> (<span class="hljs-params"></span>) {
+    <span class="hljs-title function_">callback</span>(text);
+  }, <span class="hljs-number">3000</span>);
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">logMessage</span>(<span class="hljs-params">text</span>) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Повідомлення через 3 с: <span class="hljs-subst">${text}</span>`</span>);
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">lr5Section5</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">group</span>(<span class="hljs-string">&#x27;5. Callback-функції&#x27;</span>);
+  <span class="hljs-title function_">repeatAction</span>(<span class="hljs-number">3</span>, printInteresting);
+  <span class="hljs-title function_">showMessage</span>(<span class="hljs-string">&#x27;Callback спрацював після затримки&#x27;</span>, logMessage);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">groupEnd</span>();
+}</code></pre></figure>
+<h3>Результат виконання (вкладка Console)</h3>
+<figure class="shot ">
+<a href="images/lab5/console-section5.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab5/console-section5.png" alt="Console: підтема 5" width="1000" height="216" loading="lazy"></a>
+<figcaption>Console: підтема 5</figcaption>
+</figure>
+        </section>
+
+        <section class="report-section" id="topic6" aria-labelledby="topic6-title">
+          <h2 id="topic6-title">Практичне завдання №1. Підтема 6: Стрілочні функції (завдання 5, 8)</h2>
+<h3>Програмний код з умовами (js/lesson-5.js)</h3>
+<figure class="code"><figcaption><span class="file">LR_IO-45_Syzonenko/js/lesson-5.js</span> <span class="note">підтема 6</span></figcaption><pre><code class="hljs language-javascript"><span class="hljs-comment">/* =====================================================================
+   6. ПІДТЕМА «СТРІЛОЧНІ ФУНКЦІЇ»
+   ===================================================================== */</span>
+
+<span class="hljs-comment">/* Завдання 5. Обчислення вартості товару зі знижкою
+   Створіть стрілочну функцію calculateDiscount, яка приймає початкову
+   ціну товару та відсоток знижки. Функція повинна обчислювати та
+   повертати кінцеву вартість товару. */</span>
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">calculateDiscount</span> = (<span class="hljs-params">price, percent</span>) =&gt; <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">round</span>(price * (<span class="hljs-number">100</span> - percent)) / <span class="hljs-number">100</span>;
+
+<span class="hljs-comment">/* Завдання 8. Стрілочна функція з кількома інструкціями
+   Створіть стрілочну функцію calculateArea, яка приймає довжину та
+   ширину прямокутника. Усередині функції обчисліть площу та периметр.
+   Поверніть результати у вигляді об&#x27;єкта. */</span>
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">calculateArea</span> = (<span class="hljs-params">length, width</span>) =&gt; {
+  <span class="hljs-keyword">const</span> area = length * width;
+  <span class="hljs-keyword">const</span> perimeter = <span class="hljs-number">2</span> * (length + width);
+  <span class="hljs-keyword">return</span> { area, perimeter };
+};
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">lr5Section6</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">group</span>(<span class="hljs-string">&#x27;6. Стрілочні функції&#x27;</span>);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`1000 грн зі знижкою 15% = <span class="hljs-subst">${calculateDiscount(<span class="hljs-number">1000</span>, <span class="hljs-number">15</span>)}</span> грн`</span>);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`349,90 грн зі знижкою 10% = <span class="hljs-subst">${calculateDiscount(<span class="hljs-number">349.9</span>, <span class="hljs-number">10</span>)}</span> грн`</span>);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;Прямокутник 5 × 3:&#x27;</span>, <span class="hljs-title function_">calculateArea</span>(<span class="hljs-number">5</span>, <span class="hljs-number">3</span>));
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;Прямокутник 12,5 × 4:&#x27;</span>, <span class="hljs-title function_">calculateArea</span>(<span class="hljs-number">12.5</span>, <span class="hljs-number">4</span>));
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">groupEnd</span>();
+}</code></pre></figure>
+<h3>Результат виконання (вкладка Console)</h3>
+<figure class="shot ">
+<a href="images/lab5/console-section6.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab5/console-section6.png" alt="Console: підтема 6" width="1000" height="216" loading="lazy"></a>
+<figcaption>Console: підтема 6</figcaption>
+</figure>
+        </section>
+
+        <section class="report-section" id="topic7" aria-labelledby="topic7-title">
+          <h2 id="topic7-title">Практичне завдання №1. Підтема 7: Стрілочні функції як колбеки (завдання 2, 5, 8)</h2>
+<p>Лічильник завдання 8 виводиться щосекунди через <code>setInterval()</code> і зупиняється після п'яти повторень. Завдання 5 (обробник кліку) — кнопка на сторінці, результат показано нижче.</p>
+<h3>Програмний код з умовами (js/lesson-5.js)</h3>
+<figure class="code"><figcaption><span class="file">LR_IO-45_Syzonenko/js/lesson-5.js</span> <span class="note">підтема 7</span></figcaption><pre><code class="hljs language-javascript"><span class="hljs-comment">/* =====================================================================
+   7. ПІДТЕМА «СТРІЛОЧНІ ФУНКЦІЇ ЯК КОЛБЕКИ»
+   ===================================================================== */</span>
+
+<span class="hljs-comment">/* Завдання 2. Використання callback для математичних операцій
+   Створіть функцію calculate(), яка приймає два числа та функцію
+   операції. Передайте у функцію стрілочні функції для виконання
+   додавання, віднімання та множення. Перевірте роботу кожної операції. */</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">calculate</span>(<span class="hljs-params">a, b, operation</span>) {
+  <span class="hljs-keyword">return</span> <span class="hljs-title function_">operation</span>(a, b);
+}
+
+<span class="hljs-comment">/* Завдання 5. Обробка натискання кнопки
+   Створіть HTML-сторінку з кнопкою button та підключеним
+   JavaScript-файлом. За допомогою addEventListener() додайте обробник
+   події click. Для обробника використайте стрілочну функцію, яка виводить
+   повідомлення на сторінці або в консолі.
+   (кнопка #lr5-click-button знаходиться в index.html) */</span>
+<span class="hljs-keyword">const</span> clickButton = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;#lr5-click-button&#x27;</span>);
+<span class="hljs-keyword">const</span> clickOutput = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;#lr5-click-output&#x27;</span>);
+<span class="hljs-keyword">let</span> clicks = <span class="hljs-number">0</span>;
+
+clickButton?.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;click&#x27;</span>, <span class="hljs-function">() =&gt;</span> {
+  clicks += <span class="hljs-number">1</span>;
+  <span class="hljs-keyword">const</span> text = <span class="hljs-string">`Кнопку натиснуто <span class="hljs-subst">${clicks}</span> раз(и)`</span>;
+  clickOutput.<span class="hljs-property">textContent</span> = text;
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(text);
+});
+
+<span class="hljs-comment">/* Завдання 8. Повторне виконання стрілочної функції
+   Використовуючи setInterval(), створіть програму, яка щосекунди виводить
+   у консоль поточне значення лічильника. Callback реалізуйте за допомогою
+   стрілочної функції. Після п&#x27;яти повторень зупиніть виконання через
+   clearInterval(). */</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">startCounter</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">let</span> counter = <span class="hljs-number">0</span>;
+  <span class="hljs-keyword">const</span> intervalId = <span class="hljs-built_in">setInterval</span>(<span class="hljs-function">() =&gt;</span> {
+    counter += <span class="hljs-number">1</span>;
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Лічильник: <span class="hljs-subst">${counter}</span>`</span>);
+    <span class="hljs-keyword">if</span> (counter === <span class="hljs-number">5</span>) {
+      <span class="hljs-built_in">clearInterval</span>(intervalId);
+      <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;Лічильник зупинено через clearInterval()&#x27;</span>);
+    }
+  }, <span class="hljs-number">1000</span>);
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">lr5Section7</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">group</span>(<span class="hljs-string">&#x27;7. Стрілочні функції як колбеки&#x27;</span>);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`8 + 3 = <span class="hljs-subst">${calculate(<span class="hljs-number">8</span>, <span class="hljs-number">3</span>, (x, y) =&gt; x + y)}</span>`</span>);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`8 - 3 = <span class="hljs-subst">${calculate(<span class="hljs-number">8</span>, <span class="hljs-number">3</span>, (x, y) =&gt; x - y)}</span>`</span>);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`8 * 3 = <span class="hljs-subst">${calculate(<span class="hljs-number">8</span>, <span class="hljs-number">3</span>, (x, y) =&gt; x * y)}</span>`</span>);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;Завдання 5: натисніть кнопку «Натисни мене» на сторінці&#x27;</span>);
+  <span class="hljs-title function_">startCounter</span>();
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">groupEnd</span>();
+}</code></pre></figure>
+<h3>Результат виконання (вкладка Console)</h3>
+<figure class="shot ">
+<a href="images/lab5/console-section7.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab5/console-section7.png" alt="Console: підтема 7" width="1000" height="375" loading="lazy"></a>
+<figcaption>Console: підтема 7</figcaption>
+</figure>
+<figure class="shot " style="max-width:700px">
+<a href="images/lab5/click-demo.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab5/click-demo.png" alt="Завдання 5: після трьох натискань кнопки" width="870" height="110" loading="lazy"></a>
+<figcaption>Завдання 5: після трьох натискань кнопки</figcaption>
+</figure>
+<figure class="shot ">
+<a href="images/lab5/console-click.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab5/console-click.png" alt="Console: обробник click зі стрілочною функцією" width="1000" height="150" loading="lazy"></a>
+<figcaption>Console: обробник click зі стрілочною функцією</figcaption>
+</figure>
+        </section>
+
+        <section class="report-section" id="topic8" aria-labelledby="topic8-title">
+          <h2 id="topic8-title">Практичне завдання №1. Підтема 8: Перебираючі методи масиву (завдання 1, 5, 9)</h2>
+<h3>Програмний код з умовами (js/lesson-5.js)</h3>
+<details class="code">
+<summary>LR_IO-45_Syzonenko/js/lesson-5.js · 66 рядків · підтема 8</summary>
+<pre><code class="hljs language-javascript"><span class="hljs-comment">/* =====================================================================
+   8. ПІДТЕМА «ПЕРЕБИРАЮЧІ МЕТОДИ МАСИВУ»
+   ===================================================================== */</span>
+
+<span class="hljs-comment">/* Завдання 1. Перебір масиву за допомогою forEach()
+   Створіть масив об&#x27;єктів students, кожен із яких містить властивості
+   name, age, group. Використовуючи метод forEach() та стрілочну функцію,
+   виведіть інформацію про кожного студента в консоль. */</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">lr5Iterate1</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> students = [
+    { <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Артем&#x27;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">19</span>, <span class="hljs-attr">group</span>: <span class="hljs-string">&#x27;ІО-45&#x27;</span> },
+    { <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Софія&#x27;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">20</span>, <span class="hljs-attr">group</span>: <span class="hljs-string">&#x27;ІО-45&#x27;</span> },
+    { <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Богдан&#x27;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">19</span>, <span class="hljs-attr">group</span>: <span class="hljs-string">&#x27;ІО-41&#x27;</span> },
+  ];
+  students.<span class="hljs-title function_">forEach</span>(<span class="hljs-function">(<span class="hljs-params">student, index</span>) =&gt;</span> {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`<span class="hljs-subst">${index + <span class="hljs-number">1</span>}</span>. <span class="hljs-subst">${student.name}</span>, <span class="hljs-subst">${student.age}</span> р., група <span class="hljs-subst">${student.group}</span>`</span>);
+  });
+}
+
+<span class="hljs-comment">/* Завдання 5. Пошук індексу елемента за допомогою findIndex()
+   Створіть масив об&#x27;єктів товарів із властивостями id, name, price.
+   Використовуючи метод findIndex(), знайдіть індекс товару з визначеним
+   ідентифікатором. Виведіть індекс у консоль. Якщо товар не знайдено,
+   виведіть повідомлення. */</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">findProductIndex</span>(<span class="hljs-params">products, id</span>) {
+  <span class="hljs-keyword">const</span> index = products.<span class="hljs-title function_">findIndex</span>(<span class="hljs-function">(<span class="hljs-params">product</span>) =&gt;</span> product.<span class="hljs-property">id</span> === id);
+  <span class="hljs-keyword">if</span> (index === -<span class="hljs-number">1</span>) {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Товар з id = <span class="hljs-subst">${id}</span> не знайдено`</span>);
+  } <span class="hljs-keyword">else</span> {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Товар з id = <span class="hljs-subst">${id}</span> («<span class="hljs-subst">${products[index].name}</span>») має індекс <span class="hljs-subst">${index}</span>`</span>);
+  }
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">lr5Iterate5</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> products = [
+    { <span class="hljs-attr">id</span>: <span class="hljs-number">101</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Мапа Києва&#x27;</span>, <span class="hljs-attr">price</span>: <span class="hljs-number">90</span> },
+    { <span class="hljs-attr">id</span>: <span class="hljs-number">205</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Путівник по Одесі&#x27;</span>, <span class="hljs-attr">price</span>: <span class="hljs-number">310</span> },
+    { <span class="hljs-attr">id</span>: <span class="hljs-number">317</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Листівки «Чернівці»&#x27;</span>, <span class="hljs-attr">price</span>: <span class="hljs-number">120</span> },
+  ];
+  <span class="hljs-title function_">findProductIndex</span>(products, <span class="hljs-number">205</span>);
+  <span class="hljs-title function_">findProductIndex</span>(products, <span class="hljs-number">999</span>);
+}
+
+<span class="hljs-comment">/* Завдання 9. Перетворення масиву за допомогою flatMap()
+   Створіть масив об&#x27;єктів students, кожен із яких містить властивості
+   name та subjects (масив навчальних дисциплін). Використовуючи метод
+   flatMap(), сформуйте один загальний масив усіх навчальних дисциплін
+   студентів. Виведіть отриманий масив. */</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">lr5Iterate9</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> students = [
+    { <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Артем&#x27;</span>, <span class="hljs-attr">subjects</span>: [<span class="hljs-string">&#x27;Web-технології&#x27;</span>, <span class="hljs-string">&#x27;Бази даних&#x27;</span>] },
+    { <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Софія&#x27;</span>, <span class="hljs-attr">subjects</span>: [<span class="hljs-string">&#x27;Алгоритми&#x27;</span>, <span class="hljs-string">&#x27;Web-технології&#x27;</span>] },
+    { <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Богдан&#x27;</span>, <span class="hljs-attr">subjects</span>: [<span class="hljs-string">&#x27;Комп’ютерні мережі&#x27;</span>] },
+  ];
+  <span class="hljs-keyword">const</span> allSubjects = students.<span class="hljs-title function_">flatMap</span>(<span class="hljs-function">(<span class="hljs-params">student</span>) =&gt;</span> student.<span class="hljs-property">subjects</span>);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;Усі дисципліни:&#x27;</span>, allSubjects);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;Без повторів:&#x27;</span>, [...<span class="hljs-keyword">new</span> <span class="hljs-title class_">Set</span>(allSubjects)]);
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">lr5Section8</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">group</span>(<span class="hljs-string">&#x27;8. Перебираючі методи масиву&#x27;</span>);
+  <span class="hljs-title function_">lr5Iterate1</span>();
+  <span class="hljs-title function_">lr5Iterate5</span>();
+  <span class="hljs-title function_">lr5Iterate9</span>();
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">groupEnd</span>();
+}</code></pre>
+</details>
+<h3>Результат виконання (вкладка Console)</h3>
+<figure class="shot ">
+<a href="images/lab5/console-section8.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab5/console-section8.png" alt="Console: підтема 8" width="1000" height="282" loading="lazy"></a>
+<figcaption>Console: підтема 8</figcaption>
+</figure>
+        </section>
+
+        <section class="report-section" id="task2" aria-labelledby="task2-title">
+          <h2 id="task2-title">Практичне завдання №2</h2>
+<p class="note">У методичці під заголовком «Практичне завдання №2» окремої умови немає, тому як завдання №2 виконано блок «Практичні контрольні завдання» (12 пунктів): об'єкт <code>book</code> з методом, масив студентів, деструктуризація, callback, стрілочна функція і методи <code>forEach</code>, <code>map</code>, <code>filter</code>, <code>find</code>, <code>some</code>, <code>every</code>.</p>
+<h3>Програмний код з умовами</h3>
+<details class="code">
+<summary>LR_IO-45_Syzonenko/js/lesson-5.js · 68 рядків · завдання №2</summary>
+<pre><code class="hljs language-javascript"><span class="hljs-comment">/* =====================================================================
+   ПРАКТИЧНЕ ЗАВДАННЯ №2
+   Практичні контрольні завдання з методички (1–12)
+   ===================================================================== */</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">lr5Task2</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">group</span>(<span class="hljs-string">&#x27;Практичне завдання №2&#x27;</span>);
+
+  <span class="hljs-comment">// 1. Створити об&#x27;єкт book із властивостями title, author, year, price.</span>
+  <span class="hljs-comment">//    Вивести значення всіх властивостей у консоль.</span>
+  <span class="hljs-comment">// 2. Додати до об&#x27;єкта метод, який формує та повертає інформаційний рядок про книгу.</span>
+  <span class="hljs-keyword">const</span> book = {
+    <span class="hljs-attr">title</span>: <span class="hljs-string">&#x27;Кобзар&#x27;</span>,
+    <span class="hljs-attr">author</span>: <span class="hljs-string">&#x27;Тарас Шевченко&#x27;</span>,
+    <span class="hljs-attr">year</span>: <span class="hljs-number">1840</span>,
+    <span class="hljs-attr">price</span>: <span class="hljs-number">450</span>,
+    <span class="hljs-title function_">getInfo</span>(<span class="hljs-params"></span>) {
+      <span class="hljs-keyword">return</span> <span class="hljs-string">`«<span class="hljs-subst">${<span class="hljs-variable language_">this</span>.title}</span>», <span class="hljs-subst">${<span class="hljs-variable language_">this</span>.author}</span>, <span class="hljs-subst">${<span class="hljs-variable language_">this</span>.year}</span> р., <span class="hljs-subst">${<span class="hljs-variable language_">this</span>.price}</span> грн`</span>;
+    },
+  };
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> key <span class="hljs-keyword">of</span> <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">keys</span>(book)) {
+    <span class="hljs-keyword">if</span> (<span class="hljs-keyword">typeof</span> book[key] !== <span class="hljs-string">&#x27;function&#x27;</span>) <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`<span class="hljs-subst">${key}</span>: <span class="hljs-subst">${book[key]}</span>`</span>);
+  }
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(book.<span class="hljs-title function_">getInfo</span>());
+
+  <span class="hljs-comment">// 3. Створити масив із п&#x27;яти об&#x27;єктів student, кожен з яких містить ім&#x27;я, вік та середній бал.</span>
+  <span class="hljs-keyword">const</span> students = [
+    { <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Артем&#x27;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">19</span>, <span class="hljs-attr">average</span>: <span class="hljs-number">91</span> },
+    { <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Софія&#x27;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">20</span>, <span class="hljs-attr">average</span>: <span class="hljs-number">100</span> },
+    { <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Богдан&#x27;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">19</span>, <span class="hljs-attr">average</span>: <span class="hljs-number">74</span> },
+    { <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Марта&#x27;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">18</span>, <span class="hljs-attr">average</span>: <span class="hljs-number">85</span> },
+    { <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Ігор&#x27;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">21</span>, <span class="hljs-attr">average</span>: <span class="hljs-number">63</span> },
+  ];
+
+  <span class="hljs-comment">// 4. Використати деструктуризацію для отримання імені та середнього бала студента.</span>
+  <span class="hljs-keyword">const</span> { name, average } = students[<span class="hljs-number">0</span>];
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Деструктуризація: <span class="hljs-subst">${name}</span>, середній бал <span class="hljs-subst">${average}</span>`</span>);
+
+  <span class="hljs-comment">// 5. Створити функцію, яка приймає два числа та callback-функцію для виконання арифметичної операції.</span>
+  <span class="hljs-keyword">const</span> <span class="hljs-title function_">operate</span> = (<span class="hljs-params">a, b, callback</span>) =&gt; <span class="hljs-title function_">callback</span>(a, b);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`operate(6, 7, множення) = <span class="hljs-subst">${operate(<span class="hljs-number">6</span>, <span class="hljs-number">7</span>, (a, b) =&gt; a * b)}</span>`</span>);
+
+  <span class="hljs-comment">// 6. Переписати звичайну функцію обчислення добутку двох чисел у вигляді стрілочної функції.</span>
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">multiplyClassic</span>(<span class="hljs-params">a, b</span>) {
+    <span class="hljs-keyword">return</span> a * b;
+  }
+  <span class="hljs-keyword">const</span> <span class="hljs-title function_">multiply</span> = (<span class="hljs-params">a, b</span>) =&gt; a * b;
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`multiplyClassic(4, 5) = <span class="hljs-subst">${multiplyClassic(<span class="hljs-number">4</span>, <span class="hljs-number">5</span>)}</span>, multiply(4, 5) = <span class="hljs-subst">${multiply(<span class="hljs-number">4</span>, <span class="hljs-number">5</span>)}</span>`</span>);
+
+  <span class="hljs-comment">// 7. За допомогою forEach() вивести імена всіх студентів із масиву.</span>
+  students.<span class="hljs-title function_">forEach</span>(<span class="hljs-function">(<span class="hljs-params">student</span>) =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`forEach: <span class="hljs-subst">${student.name}</span>`</span>));
+
+  <span class="hljs-comment">// 8. За допомогою map() створити новий масив, який містить лише імена студентів.</span>
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;map():&#x27;</span>, students.<span class="hljs-title function_">map</span>(<span class="hljs-function">(<span class="hljs-params">student</span>) =&gt;</span> student.<span class="hljs-property">name</span>));
+
+  <span class="hljs-comment">// 9. За допомогою filter() відібрати студентів, середній бал яких більший за 80.</span>
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;filter() &gt; 80:&#x27;</span>, students.<span class="hljs-title function_">filter</span>(<span class="hljs-function">(<span class="hljs-params">student</span>) =&gt;</span> student.<span class="hljs-property">average</span> &gt; <span class="hljs-number">80</span>));
+
+  <span class="hljs-comment">// 10. За допомогою find() знайти студента за заданим ім&#x27;ям.</span>
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;find(&#x27;Марта&#x27;):&quot;</span>, students.<span class="hljs-title function_">find</span>(<span class="hljs-function">(<span class="hljs-params">student</span>) =&gt;</span> student.<span class="hljs-property">name</span> === <span class="hljs-string">&#x27;Марта&#x27;</span>));
+
+  <span class="hljs-comment">// 11. За допомогою some() перевірити, чи є в масиві студент із середнім балом 100.</span>
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;some() бал 100:&#x27;</span>, students.<span class="hljs-title function_">some</span>(<span class="hljs-function">(<span class="hljs-params">student</span>) =&gt;</span> student.<span class="hljs-property">average</span> === <span class="hljs-number">100</span>));
+
+  <span class="hljs-comment">// 12. За допомогою every() перевірити, чи всі студенти мають середній бал не нижче 60.</span>
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;every() бал ≥ 60:&#x27;</span>, students.<span class="hljs-title function_">every</span>(<span class="hljs-function">(<span class="hljs-params">student</span>) =&gt;</span> student.<span class="hljs-property">average</span> &gt;= <span class="hljs-number">60</span>));
+
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">groupEnd</span>();
+}</code></pre>
+</details>
+<h3>Результат виконання (вкладка Console)</h3>
+<figure class="shot ">
+<a href="images/lab5/console-task2.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab5/console-task2.png" alt="Console: практичне завдання №2" width="1000" height="524" loading="lazy"></a>
+<figcaption>Console: практичне завдання №2</figcaption>
+</figure>
+        </section>
+
+        <section class="report-section" id="conclusions" aria-labelledby="conclusions-title">
+          <h2 id="conclusions-title">Висновки</h2>
+<p>У лабораторній роботі я створював об'єкти літералом, читав і змінював їх властивості через крапку та квадратні дужки, перебирав властивості через <code>Object.keys()</code>, працював з вкладеними об'єктами і створював поверхневу копію об'єкта <code>Object.assign()</code>, перевіривши, що зміна копії не впливає на оригінал.</p>
+<p>Додавав методи об'єктам і використовував у них <code>this</code>; опрацьовував масиви об'єктів: пошук, видалення, побудову нового масиву з окремої властивості. Застосовував деструктуризацію з перейменуванням, значеннями за замовчуванням і залишковими властивостями <code>...rest</code>, у тому числі в параметрах функції.</p>
+<p>Передавав функції як callback (синхронні й асинхронні через <code>setTimeout</code>/<code>setInterval</code>), переписував функції у стрілочні, використовував стрілочні функції як колбеки в обробниках подій і перебираючих методах. Методи <code>map</code>/<code>filter</code> повертають нові масиви, <code>find</code>/<code>findIndex</code> — елемент чи індекс, <code>some</code>/<code>every</code> — логічне значення, а <code>forEach</code> нічого не повертає. Такий підхід робить код коротшим і не змінює вихідні дані.</p>
+        </section>
+
+        <section class="report-section" id="questions" aria-labelledby="questions-title">
+          <h2 id="questions-title">Контрольні питання</h2>
+<dl class="answers">
+  <dt>1. Що таке об'єкт? Його призначення?</dt><dd>Невпорядкована колекція пар «ключ: значення». Об'єкт описує сутність (книгу, студента, екскурсію) і групує її дані та поведінку.</dd>
+  <dt>2. Як створити об'єкт літералом?</dt><dd><code>const book = { title: 'Кобзар', year: 1840 };</code></dd>
+  <dt>3. Що таке властивості? Які типи значень?</dt><dd>Іменовані поля об'єкта; значенням може бути будь-який тип: число, рядок, логічне значення, масив, інший об'єкт, функція.</dd>
+  <dt>4. Як отримати доступ до властивостей?</dt><dd>Через крапку <code>book.title</code> або квадратні дужки <code>book['title']</code> (зокрема, коли ім'я в змінній); також деструктуризацією.</dd>
+  <dt>5. Як додати, змінити, видалити властивість?</dt><dd>Додати/змінити — присвоєнням <code>book.price = 450</code>; видалити — <code>delete book.price</code>.</dd>
+  <dt>6. Що таке метод? Чим відрізняється від властивості?</dt><dd>Метод — властивість, значенням якої є функція; його викликають <code>book.getInfo()</code>, а звичайна властивість просто зберігає дані.</dd>
+  <dt>7. Для чого this у методах?</dt><dd><code>this</code> посилається на об'єкт, для якого викликано метод, і дає доступ до його властивостей: <code>this.title</code>.</dd>
+  <dt>8. Що таке масив об'єктів? Коли використовувати?</dt><dd>Масив, елементи якого — об'єкти однакової структури: список студентів, товарів, екскурсій. Зручно для таблиць, каталогів, фільтрації і сортування.</dd>
+  <dt>9. Доступ до властивості об'єкта в масиві?</dt><dd><code>students[1].name</code>; або знайти об'єкт методом <code>find</code> і звернутися до властивості.</dd>
+  <dt>10. Як додавати і видаляти об'єкти з масиву?</dt><dd><code>push</code>/<code>unshift</code>, <code>splice</code>, розпилення <code>[...arr, obj]</code>; видалення — <code>splice(index, 1)</code> або <code>filter</code> (новий масив без об'єкта).</dd>
+  <dt>11. Що таке деструктуризація? Переваги?</dt><dd>Синтаксис розпакування властивостей у змінні: <code>const { name, age } = student;</code>. Код коротший, одразу видно, які дані потрібні.</dd>
+  <dt>12. Кілька властивостей одразу?</dt><dd>Перелічити їх у фігурних дужках: <code>const { title, author, year } = book;</code></dd>
+  <dt>13. Перейменування змінної?</dt><dd>Через двокрапку: <code>const { name: studentName } = student;</code></dd>
+  <dt>14. Значення за замовчуванням?</dt><dd>Використовуються, коли властивості немає (<code>undefined</code>): <code>const { role = 'user' } = options;</code> — захищають від помилок і задають типову поведінку.</dd>
+  <dt>15. Що таке callback і принцип роботи?</dt><dd>Функція, передана іншій функції як аргумент; та вирішує, коли і з якими даними її викликати.</dd>
+  <dt>16. Як передати функцію як аргумент?</dt><dd>Передати ім'я без дужок <code>repeat(3, printStep)</code> або одразу записати функцію <code>repeat(3, (i) =&gt; console.log(i))</code>.</dd>
+  <dt>17. Синхронні і асинхронні callback?</dt><dd>Синхронний виконується одразу під час роботи функції (<code>forEach</code>, <code>map</code>); асинхронний — пізніше, після події чи таймера (<code>setTimeout</code>, <code>addEventListener</code>, <code>fetch().then</code>).</dd>
+  <dt>18. Що таке стрілочна функція? Оператор?</dt><dd>Скорочений запис функціонального виразу з оператором <code>=&gt;</code>.</dd>
+  <dt>19. Особливості синтаксису?</dt><dd>Один параметр — без дужок; тіло-вираз — без фігурних дужок і <code>return</code>; для повернення об'єкта — обгорнути в круглі дужки <code>() =&gt; ({ … })</code>.</dd>
+  <dt>20. Відмінність від звичайної функції?</dt><dd>Немає власних <code>this</code> і <code>arguments</code>, не піднімається, не може бути конструктором (<code>new</code>), коротший запис.</dd>
+  <dt>21. Неявне повернення?</dt><dd>Якщо тіло — один вираз без фігурних дужок, його значення повертається автоматично: <code>const sq = (x) =&gt; x * x;</code></dd>
+  <dt>22. this у стрілочних функціях?</dt><dd>Стрілочна функція бере <code>this</code> із зовнішньої області, де її створено, тому не підходить для методів об'єкта, але зручна в колбеках усередині методів.</dd>
+  <dt>23. Стрілочні функції як callback?</dt><dd>Їх передають прямо в місці виклику: <code>button.addEventListener('click', () =&gt; …)</code>, <code>students.filter((s) =&gt; s.average &gt; 80)</code>.</dd>
+  <dt>24. Що таке перебираючі методи?</dt><dd>Методи масиву, що викликають callback для кожного елемента: перебір, перетворення, відбір, пошук, перевірка умов без ручного циклу.</dd>
+  <dt>25. forEach() — чи повертає новий масив?</dt><dd>Ні, повертає <code>undefined</code>; використовується для дій з кожним елементом (вивід, запис).</dd>
+  <dt>26. map() і відмінність від forEach()?</dt><dd><code>map()</code> повертає новий масив тієї ж довжини з результатами колбека.</dd>
+  <dt>27. filter()?</dt><dd>Повертає новий масив з елементів, для яких колбек повернув <code>true</code> (може бути порожнім).</dd>
+  <dt>28. find()? Якщо не знайдено?</dt><dd>Повертає перший елемент, що відповідає умові, або <code>undefined</code>.</dd>
+  <dt>29. find() і findIndex()?</dt><dd><code>find()</code> повертає сам елемент, <code>findIndex()</code> — його індекс або −1.</dd>
+  <dt>30. some() і every()?</dt><dd><code>some()</code> — <code>true</code>, якщо умову виконує хоча б один елемент; <code>every()</code> — якщо всі.</dd>
+  <dt>31. Які повертають новий масив, а які — логічне значення?</dt><dd>Новий масив: <code>map</code>, <code>filter</code>, <code>flatMap</code>, <code>slice</code>, <code>toSorted</code>. Логічне: <code>some</code>, <code>every</code>, <code>includes</code>.</dd>
+  <dt>32. Стрілочні функції з перебираючими методами?</dt><dd>Колбек записується стрілочною функцією: <code>students.map(({ name }) =&gt; name)</code> — коротко і з деструктуризацією параметра.</dd>
+  <dt>33. Відбір об'єктів filter() за властивістю?</dt><dd><code>students.filter((s) =&gt; s.average &gt; 80)</code>.</dd>
+  <dt>34. map() для масиву однієї властивості?</dt><dd><code>students.map((s) =&gt; s.name)</code>.</dd>
+  <dt>35. Переваги перебираючих методів?</dt><dd>Декларативний і короткий код, немає ручної роботи з індексами, вихідний масив не змінюється, методи легко поєднувати в ланцюжки (<code>filter().map()</code>).</dd>
+</dl>
+        </section>
+      <nav class="pager" aria-label="Перехід між розділами" hidden>
+        <button type="button" data-step="-1">← Попередній розділ</button>
+        <button type="button" data-step="1">Наступний розділ →</button>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="report-footer">
+    <p>&copy; 2026 Сизоненко Артем, група ІО-45, ФІОТ, КПІ ім. Ігоря Сікорського</p>
+    <p><a href="https://github.com/IO45SizonenkoArtem/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026" target="_blank" rel="noopener">Репозиторій звіту</a> · <a href="https://io45sizonenkoartem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">WEB-застосунок</a> · <a href="https://io45sizonenkoartem.github.io/IO-45_INDEPENDENT-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">Самостійні роботи</a></p>
+  </footer>
+
+  <dialog class="zoom-dialog" id="zoom-dialog" aria-label="Зображення у повному розмірі">
+    <button type="button" class="zoom-close" aria-label="Закрити">×</button>
+    <img src="" alt="">
+  </dialog>
+</body>
+</html>

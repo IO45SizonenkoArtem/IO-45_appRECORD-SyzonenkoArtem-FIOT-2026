@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛР №7. Web Storage API. Кошик, пагінація, галерея, форма | Звіти Сизоненко А.О., ІО-45</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/report.css">
+  <link rel="stylesheet" href="css/media.css">
+  <script src="js/report.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#output">До змісту</a>
+
+  <header class="report-header">
+    <div class="report-title">
+      <h1>Звіти з лабораторних робіт</h1>
+      <p class="discipline">з дисципліни «WEB-орієнтовані технології. Frontend розробки»</p>
+      <p class="author"><span>Виконавець:</span> студент групи ІО-45 <b>Сизоненко Артем Олександрович</b></p>
+    </div>
+    <figure class="student-photo">
+      <img src="images/photo.svg" alt="Фото студента" width="110" height="130">
+      <figcaption>ФОТО студента</figcaption>
+    </figure>
+  </header>
+
+  <nav class="lab-tabs" aria-label="Лабораторні роботи">
+    <ul>
+          <li><a class="tab" href="index.html">Лабораторна робота №1</a></li>
+          <li><a class="tab" href="lab2.html">Лабораторна робота №2</a></li>
+          <li><a class="tab" href="lab3.html">Лабораторна робота №3</a></li>
+          <li><a class="tab" href="lab4.html">Лабораторна робота №4</a></li>
+          <li><a class="tab" href="lab5.html">Лабораторна робота №5</a></li>
+          <li><a class="tab" href="lab6.html">Лабораторна робота №6</a></li>
+          <li><a class="tab" href="lab7.html" aria-current="page">Лабораторна робота №7</a></li>
+          <li><span class="tab is-disabled" aria-disabled="true">Лабораторна робота №8</span></li>
+          <li><span class="tab is-disabled" aria-disabled="true">Лабораторна робота №9</span></li>
+    </ul>
+  </nav>
+
+  <div class="report-layout">
+    <nav class="section-menu" aria-label="Розділи лабораторної роботи №7">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="section-list">Розділи ЛР №7</button>
+      <ul id="section-list">
+          <li><a class="pill" href="#theme">Тема, мета, посилання</a></li>
+          <li><a class="pill" href="#cart">Завдання 1. Кошик</a></li>
+          <li><a class="pill" href="#pagination">Завдання 1. Пагінація</a></li>
+          <li><a class="pill" href="#gallery-mockup">Галерея: макет</a></li>
+          <li><a class="pill" href="#gallery">Галерея: код і результат</a></li>
+          <li><a class="pill" href="#form">Завдання 2. Форма</a></li>
+          <li><a class="pill" href="#conclusions">Висновки</a></li>
+      </ul>
+    </nav>
+
+    <main class="output" id="output" tabindex="-1">
+      <p class="lab-label">Лабораторна робота №7. Web Storage API. Кошик, пагінація, галерея, форма</p>
+
+        <section class="report-section" id="theme" aria-labelledby="theme-title">
+          <h2 id="theme-title">Лабораторна робота №7. Тема, мета, посилання</h2>
+<h3>Тема</h3>
+<p>Web-сховище. Web Storage API. Модульність коду. Node.js. JSON. Асинхронність. Проміси. HTTP-запити. REST API. AJAX. Крос-доменні запити. Пагінація. CRUD.</p>
+<h3>Мета</h3>
+<p>Придбати практичні навички створення модального вікна; повторити процес створення макета, зокрема макета галереї довільних зображень; закріпити навички роботи з делегуванням подій.</p>
+<h3>Посилання</h3>
+<ul class="links">
+<li><a href="https://github.com/IO45SizonenkoArtem/IO-45_appWEB-SyzonenkoArtem-FIOT-2026" target="_blank" rel="noopener">Репозиторій власного WEB-застосунку</a><span class="url">https://github.com/IO45SizonenkoArtem/IO-45_appWEB-SyzonenkoArtem-FIOT-2026</span></li>
+<li><a href="https://io45sizonenkoartem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">Жива сторінка власного WEB-застосунку</a><span class="url">https://io45sizonenkoartem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/</span></li>
+<li><a href="https://github.com/IO45SizonenkoArtem/IO-45_GALLERY-SyzonenkoArtem-FIOT-2026" target="_blank" rel="noopener">Репозиторій галереї (ЛР №7)</a><span class="url">https://github.com/IO45SizonenkoArtem/IO-45_GALLERY-SyzonenkoArtem-FIOT-2026</span></li>
+<li><a href="https://io45sizonenkoartem.github.io/IO-45_GALLERY-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">Жива сторінка галереї (ЛР №7)</a><span class="url">https://io45sizonenkoartem.github.io/IO-45_GALLERY-SyzonenkoArtem-FIOT-2026/</span></li>
+<li><a href="https://github.com/IO45SizonenkoArtem/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026" target="_blank" rel="noopener">Репозиторій звітного HTML-документа</a><span class="url">https://github.com/IO45SizonenkoArtem/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026</span></li>
+<li><a href="https://io45sizonenkoartem.github.io/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">Жива сторінка звітного HTML-документа</a><span class="url">https://io45sizonenkoartem.github.io/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026/</span></li>
+</ul>
+        </section>
+
+        <section class="report-section" id="cart" aria-labelledby="cart-title">
+          <h2 id="cart-title">Завдання №1.1. Кошик у власному застосунку (CRUD, localStorage)</h2>
+<p>Кошик — клас <code>Cart</code> в окремому ES-модулі <code>js/cart.js</code>. Він виконує всі операції CRUD над списком екскурсій:</p>
+<table>
+  <thead><tr><th>Операція</th><th>Метод</th><th>Що робить</th></tr></thead>
+  <tbody>
+    <tr><td>Create</td><td><code>add(id)</code></td><td>додає екскурсію або збільшує кількість осіб, якщо вона вже в кошику (не більше 20)</td></tr>
+    <tr><td>Read</td><td><code>items</code>, <code>count</code>, <code>total</code></td><td>копія списку, кількість місць, загальна вартість</td></tr>
+    <tr><td>Update</td><td><code>setQuantity(id, quantity)</code></td><td>змінює кількість осіб кнопками «−» і «+»</td></tr>
+    <tr><td>Delete</td><td><code>remove(id)</code>, <code>clear()</code></td><td>видаляє екскурсію або очищає кошик</td></tr>
+  </tbody>
+</table>
+<p>Після кожної зміни кошик записується у <code>localStorage</code> (ключ <code>mandry-cart</code>) у форматі JSON і відновлюється після перезавантаження сторінки. Лічильник у шапці оновлюється через подію <code>CustomEvent('cart:change')</code>. Оформити замовлення може лише користувач, що увійшов (вікно входу з ЛР №4).</p>
+<figure class="shot ">
+<a href="images/lab7/app-cart.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab7/app-cart.png" alt="Кошик: три екскурсії, зміна кількості, видалення, загальна сума" width="1280" height="900" loading="lazy"></a>
+<figcaption>Кошик: три екскурсії, зміна кількості, видалення, загальна сума</figcaption>
+</figure>
+<details class="code">
+<summary>appWEB/js/cart.js · 136 рядків</summary>
+<pre><code class="hljs language-javascript"><span class="hljs-comment">// Кошик екскурсій.</span>
+<span class="hljs-comment">// Клас Cart зберігає позиції у localStorage і виконує CRUD-операції:</span>
+<span class="hljs-comment">// Create (add), Read (items, total), Update (setQuantity), Delete (remove, clear).</span>
+
+<span class="hljs-keyword">import</span> { load, save } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./storage.js&#x27;</span>;
+<span class="hljs-keyword">import</span> { formatPrice } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./ui.js&#x27;</span>;
+
+<span class="hljs-keyword">const</span> <span class="hljs-variable constant_">STORAGE_KEY</span> = <span class="hljs-string">&#x27;mandry-cart&#x27;</span>;
+<span class="hljs-keyword">const</span> <span class="hljs-variable constant_">MAX_PEOPLE</span> = <span class="hljs-number">20</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Cart</span> {
+  #items;                                   <span class="hljs-comment">// приватне поле: [{ id, quantity }]</span>
+
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params">tours</span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">tours</span> = tours;
+    <span class="hljs-variable language_">this</span>.#items = <span class="hljs-title function_">load</span>(<span class="hljs-variable constant_">STORAGE_KEY</span>, []).<span class="hljs-title function_">filter</span>(<span class="hljs-function">(<span class="hljs-params">item</span>) =&gt;</span> <span class="hljs-variable language_">this</span>.#<span class="hljs-title function_">findTour</span>(item.<span class="hljs-property">id</span>));
+  }
+
+  #<span class="hljs-title function_">findTour</span>(<span class="hljs-params">id</span>) {
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.<span class="hljs-property">tours</span>.<span class="hljs-title function_">find</span>(<span class="hljs-function">(<span class="hljs-params">tour</span>) =&gt;</span> tour.<span class="hljs-property">id</span> === id);
+  }
+
+  #<span class="hljs-title function_">commit</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-title function_">save</span>(<span class="hljs-variable constant_">STORAGE_KEY</span>, <span class="hljs-variable language_">this</span>.#items);
+    <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">dispatchEvent</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">CustomEvent</span>(<span class="hljs-string">&#x27;cart:change&#x27;</span>));
+  }
+
+  <span class="hljs-keyword">get</span> <span class="hljs-title function_">items</span>() {
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.#items.<span class="hljs-title function_">map</span>(<span class="hljs-function">(<span class="hljs-params">{ id, quantity }</span>) =&gt;</span> ({ <span class="hljs-attr">tour</span>: <span class="hljs-variable language_">this</span>.#<span class="hljs-title function_">findTour</span>(id), quantity }));
+  }
+
+  <span class="hljs-keyword">get</span> <span class="hljs-title function_">count</span>() {
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.#items.<span class="hljs-title function_">reduce</span>(<span class="hljs-function">(<span class="hljs-params">sum, item</span>) =&gt;</span> sum + item.<span class="hljs-property">quantity</span>, <span class="hljs-number">0</span>);
+  }
+
+  <span class="hljs-keyword">get</span> <span class="hljs-title function_">total</span>() {
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.<span class="hljs-property">items</span>.<span class="hljs-title function_">reduce</span>(<span class="hljs-function">(<span class="hljs-params">sum, { tour, quantity }</span>) =&gt;</span> sum + tour.<span class="hljs-property">price</span> * quantity, <span class="hljs-number">0</span>);
+  }
+
+  <span class="hljs-title function_">add</span>(<span class="hljs-params">id</span>) {
+    <span class="hljs-keyword">const</span> item = <span class="hljs-variable language_">this</span>.#items.<span class="hljs-title function_">find</span>(<span class="hljs-function">(<span class="hljs-params">entry</span>) =&gt;</span> entry.<span class="hljs-property">id</span> === id);
+    <span class="hljs-keyword">if</span> (item) {
+      item.<span class="hljs-property">quantity</span> = <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">min</span>(item.<span class="hljs-property">quantity</span> + <span class="hljs-number">1</span>, <span class="hljs-variable constant_">MAX_PEOPLE</span>);
+    } <span class="hljs-keyword">else</span> {
+      <span class="hljs-variable language_">this</span>.#items.<span class="hljs-title function_">push</span>({ id, <span class="hljs-attr">quantity</span>: <span class="hljs-number">1</span> });
+    }
+    <span class="hljs-variable language_">this</span>.#<span class="hljs-title function_">commit</span>();
+  }
+
+  <span class="hljs-title function_">setQuantity</span>(<span class="hljs-params">id, quantity</span>) {
+    <span class="hljs-keyword">if</span> (quantity &lt; <span class="hljs-number">1</span>) <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">remove</span>(id);
+    <span class="hljs-keyword">const</span> item = <span class="hljs-variable language_">this</span>.#items.<span class="hljs-title function_">find</span>(<span class="hljs-function">(<span class="hljs-params">entry</span>) =&gt;</span> entry.<span class="hljs-property">id</span> === id);
+    item.<span class="hljs-property">quantity</span> = <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">min</span>(quantity, <span class="hljs-variable constant_">MAX_PEOPLE</span>);
+    <span class="hljs-variable language_">this</span>.#<span class="hljs-title function_">commit</span>();
+  }
+
+  <span class="hljs-title function_">remove</span>(<span class="hljs-params">id</span>) {
+    <span class="hljs-variable language_">this</span>.#items = <span class="hljs-variable language_">this</span>.#items.<span class="hljs-title function_">filter</span>(<span class="hljs-function">(<span class="hljs-params">entry</span>) =&gt;</span> entry.<span class="hljs-property">id</span> !== id);
+    <span class="hljs-variable language_">this</span>.#<span class="hljs-title function_">commit</span>();
+  }
+
+  <span class="hljs-title function_">clear</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-variable language_">this</span>.#items = [];
+    <span class="hljs-variable language_">this</span>.#<span class="hljs-title function_">commit</span>();
+  }
+}
+
+<span class="hljs-comment">// ---------- Вікно кошика ----------</span>
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">setupCartView</span>(<span class="hljs-params">cart, { isLoggedIn, requestLogin, showToast }</span>) {
+  <span class="hljs-keyword">const</span> dialog = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;#cart-modal&#x27;</span>);
+  <span class="hljs-keyword">const</span> list = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;#cart-list&#x27;</span>);
+  <span class="hljs-keyword">const</span> empty = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;#cart-empty&#x27;</span>);
+  <span class="hljs-keyword">const</span> footer = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;#cart-footer&#x27;</span>);
+  <span class="hljs-keyword">const</span> total = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;#cart-total&#x27;</span>);
+  <span class="hljs-keyword">const</span> counter = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;#cart-count&#x27;</span>);
+
+  <span class="hljs-keyword">const</span> <span class="hljs-title function_">render</span> = (<span class="hljs-params"></span>) =&gt; {
+    counter.<span class="hljs-property">textContent</span> = cart.<span class="hljs-property">count</span>;
+
+    list.<span class="hljs-property">innerHTML</span> = cart.<span class="hljs-property">items</span>
+      .<span class="hljs-title function_">map</span>(<span class="hljs-function">(<span class="hljs-params">{ tour, quantity }</span>) =&gt;</span> <span class="hljs-string">`
+        &lt;li class=&quot;cart-item&quot; data-id=&quot;<span class="hljs-subst">${tour.id}</span>&quot;&gt;
+          &lt;img src=&quot;images/tours/<span class="hljs-subst">${tour.image}</span>-small.jpg&quot; alt=&quot;&quot; width=&quot;72&quot; height=&quot;72&quot;&gt;
+          &lt;div class=&quot;cart-info&quot;&gt;
+            &lt;h3&gt;<span class="hljs-subst">${tour.title}</span>&lt;/h3&gt;
+            &lt;p&gt;<span class="hljs-subst">${formatPrice(tour.price)}</span> × <span class="hljs-subst">${quantity}</span> = <span class="hljs-subst">${formatPrice(tour.price * quantity)}</span>&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;quantity&quot;&gt;
+            &lt;button type=&quot;button&quot; data-action=&quot;minus&quot; aria-label=&quot;Менше учасників&quot;&gt;−&lt;/button&gt;
+            &lt;output aria-label=&quot;Кількість учасників&quot;&gt;<span class="hljs-subst">${quantity}</span>&lt;/output&gt;
+            &lt;button type=&quot;button&quot; data-action=&quot;plus&quot; aria-label=&quot;Більше учасників&quot;&gt;+&lt;/button&gt;
+          &lt;/div&gt;
+          &lt;button type=&quot;button&quot; class=&quot;cart-remove&quot; data-action=&quot;remove&quot;&gt;Видалити&lt;/button&gt;
+        &lt;/li&gt;`</span>)
+      .<span class="hljs-title function_">join</span>(<span class="hljs-string">&#x27;&#x27;</span>);
+
+    <span class="hljs-keyword">const</span> isEmpty = cart.<span class="hljs-property">count</span> === <span class="hljs-number">0</span>;
+    empty.<span class="hljs-property">hidden</span> = !isEmpty;
+    footer.<span class="hljs-property">hidden</span> = isEmpty;
+    total.<span class="hljs-property">textContent</span> = <span class="hljs-title function_">formatPrice</span>(cart.<span class="hljs-property">total</span>);
+  };
+
+  <span class="hljs-comment">// делегування: один обробник на весь список позицій</span>
+  list.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;click&#x27;</span>, <span class="hljs-function">(<span class="hljs-params">event</span>) =&gt;</span> {
+    <span class="hljs-keyword">const</span> button = event.<span class="hljs-property">target</span>.<span class="hljs-title function_">closest</span>(<span class="hljs-string">&#x27;button[data-action]&#x27;</span>);
+    <span class="hljs-keyword">if</span> (!button) <span class="hljs-keyword">return</span>;
+
+    <span class="hljs-keyword">const</span> id = <span class="hljs-title class_">Number</span>(button.<span class="hljs-title function_">closest</span>(<span class="hljs-string">&#x27;.cart-item&#x27;</span>).<span class="hljs-property">dataset</span>.<span class="hljs-property">id</span>);
+    <span class="hljs-keyword">const</span> item = cart.<span class="hljs-property">items</span>.<span class="hljs-title function_">find</span>(<span class="hljs-function">(<span class="hljs-params">entry</span>) =&gt;</span> entry.<span class="hljs-property">tour</span>.<span class="hljs-property">id</span> === id);
+
+    <span class="hljs-keyword">if</span> (button.<span class="hljs-property">dataset</span>.<span class="hljs-property">action</span> === <span class="hljs-string">&#x27;plus&#x27;</span>) cart.<span class="hljs-title function_">setQuantity</span>(id, item.<span class="hljs-property">quantity</span> + <span class="hljs-number">1</span>);
+    <span class="hljs-keyword">if</span> (button.<span class="hljs-property">dataset</span>.<span class="hljs-property">action</span> === <span class="hljs-string">&#x27;minus&#x27;</span>) cart.<span class="hljs-title function_">setQuantity</span>(id, item.<span class="hljs-property">quantity</span> - <span class="hljs-number">1</span>);
+    <span class="hljs-keyword">if</span> (button.<span class="hljs-property">dataset</span>.<span class="hljs-property">action</span> === <span class="hljs-string">&#x27;remove&#x27;</span>) cart.<span class="hljs-title function_">remove</span>(id);
+  });
+
+  <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;#cart-open&#x27;</span>).<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;click&#x27;</span>, <span class="hljs-function">() =&gt;</span> dialog.<span class="hljs-title function_">showModal</span>());
+
+  <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;#cart-clear&#x27;</span>).<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;click&#x27;</span>, <span class="hljs-function">() =&gt;</span> cart.<span class="hljs-title function_">clear</span>());
+
+  <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;#cart-checkout&#x27;</span>).<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;click&#x27;</span>, <span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-keyword">if</span> (!<span class="hljs-title function_">isLoggedIn</span>()) {
+      dialog.<span class="hljs-title function_">close</span>();
+      <span class="hljs-title function_">requestLogin</span>(<span class="hljs-string">&#x27;Увійдіть, щоб оформити замовлення&#x27;</span>);
+      <span class="hljs-keyword">return</span>;
+    }
+    <span class="hljs-keyword">const</span> sum = <span class="hljs-title function_">formatPrice</span>(cart.<span class="hljs-property">total</span>);
+    cart.<span class="hljs-title function_">clear</span>();
+    dialog.<span class="hljs-title function_">close</span>();
+    <span class="hljs-title function_">showToast</span>(<span class="hljs-string">`Замовлення на <span class="hljs-subst">${sum}</span> прийнято. Деталі надішлемо на пошту.`</span>);
+  });
+
+  <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;cart:change&#x27;</span>, render);
+  <span class="hljs-title function_">render</span>();
+}</code></pre>
+</details>
+<figure class="code"><figcaption><span class="file">appWEB/js/storage.js</span></figcaption><pre><code class="hljs language-javascript"><span class="hljs-comment">// Модуль роботи з localStorage (Web Storage API).</span>
+<span class="hljs-comment">// Дані зберігаються як рядок JSON, тому під час читання їх треба розпарсити.</span>
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">load</span>(<span class="hljs-params">key, fallback</span>) {
+  <span class="hljs-keyword">try</span> {
+    <span class="hljs-keyword">const</span> json = <span class="hljs-variable language_">localStorage</span>.<span class="hljs-title function_">getItem</span>(key);
+    <span class="hljs-keyword">return</span> json === <span class="hljs-literal">null</span> ? fallback : <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(json);
+  } <span class="hljs-keyword">catch</span> (error) {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">warn</span>(<span class="hljs-string">`Не вдалося прочитати &quot;<span class="hljs-subst">${key}</span>&quot; зі сховища`</span>, error);
+    <span class="hljs-keyword">return</span> fallback;
+  }
+}
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">save</span>(<span class="hljs-params">key, value</span>) {
+  <span class="hljs-variable language_">localStorage</span>.<span class="hljs-title function_">setItem</span>(key, <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(value));
+}
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">remove</span>(<span class="hljs-params">key</span>) {
+  <span class="hljs-variable language_">localStorage</span>.<span class="hljs-title function_">removeItem</span>(key);
+}</code></pre></figure>
+        </section>
+
+        <section class="report-section" id="pagination" aria-labelledby="pagination-title">
+          <h2 id="pagination-title">Завдання №1.2. Пагінація каталогу</h2>
+<p>Каталог показує по <b>6 екскурсій</b> на сторінці (константа <code>PER_PAGE</code>). Кнопки сторінок генеруються з урахуванням фільтрів: після пошуку чи вибору міста кількість сторінок перераховується і відкривається перша. Кнопки «‹» і «›» вимикаються на крайніх сторінках, поточна сторінка позначена <code>aria-current="page"</code>. Обробник один — делегування на <code>nav#pagination</code>.</p>
+<figure class="shot ">
+<a href="images/lab7/app-catalog-page2.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab7/app-catalog-page2.png" alt="Друга сторінка каталогу (екскурсії 7–12)" width="1280" height="900" loading="lazy"></a>
+<figcaption>Друга сторінка каталогу (екскурсії 7–12)</figcaption>
+</figure>
+<figure class="shot " style="max-width:700px">
+<a href="images/lab7/app-pagination.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab7/app-pagination.png" alt="Кнопки пагінації: сторінка 2 з 3" width="1210" height="76" loading="lazy"></a>
+<figcaption>Кнопки пагінації: сторінка 2 з 3</figcaption>
+</figure>
+<figure class="code"><figcaption><span class="file">appWEB/js/catalog.js</span> <span class="note">фільтрація</span></figcaption><pre><code class="hljs language-javascript"><span class="hljs-keyword">const</span> <span class="hljs-title function_">getFiltered</span> = (<span class="hljs-params"></span>) =&gt; {
+  <span class="hljs-keyword">const</span> query = state.<span class="hljs-property">query</span>.<span class="hljs-title function_">trim</span>().<span class="hljs-title function_">toLowerCase</span>();
+  <span class="hljs-keyword">return</span> tours.<span class="hljs-title function_">filter</span>(<span class="hljs-function">(<span class="hljs-params">tour</span>) =&gt;</span>
+    (!state.<span class="hljs-property">city</span> || tour.<span class="hljs-property">city</span> === state.<span class="hljs-property">city</span>) &amp;&amp;
+    (!state.<span class="hljs-property">theme</span> || tour.<span class="hljs-property">theme</span> === state.<span class="hljs-property">theme</span>) &amp;&amp;
+    (!query || <span class="hljs-string">`<span class="hljs-subst">${tour.title}</span> <span class="hljs-subst">${tour.short}</span>`</span>.<span class="hljs-title function_">toLowerCase</span>().<span class="hljs-title function_">includes</span>(query)));
+};</code></pre></figure>
+<figure class="code"><figcaption><span class="file">appWEB/js/catalog.js</span> <span class="note">кнопки сторінок</span></figcaption><pre><code class="hljs language-javascript"><span class="hljs-keyword">const</span> <span class="hljs-title function_">renderPagination</span> = (<span class="hljs-params">pages</span>) =&gt; {
+  <span class="hljs-keyword">if</span> (pages &lt;= <span class="hljs-number">1</span>) {
+    pager.<span class="hljs-property">innerHTML</span> = <span class="hljs-string">&#x27;&#x27;</span>;
+    <span class="hljs-keyword">return</span>;
+  }
+  <span class="hljs-keyword">let</span> html = <span class="hljs-string">`&lt;button type=&quot;button&quot; data-page=&quot;<span class="hljs-subst">${state.page - <span class="hljs-number">1</span>}</span>&quot; <span class="hljs-subst">${state.page === <span class="hljs-number">1</span> ? <span class="hljs-string">&#x27;disabled&#x27;</span> : <span class="hljs-string">&#x27;&#x27;</span>}</span> aria-label=&quot;Попередня сторінка&quot;&gt;‹&lt;/button&gt;`</span>;
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> page = <span class="hljs-number">1</span>; page &lt;= pages; page += <span class="hljs-number">1</span>) {
+    html += <span class="hljs-string">`&lt;button type=&quot;button&quot; data-page=&quot;<span class="hljs-subst">${page}</span>&quot; <span class="hljs-subst">${page === state.page ? <span class="hljs-string">&#x27;aria-current=&quot;page&quot;&#x27;</span> : <span class="hljs-string">&#x27;&#x27;</span>}</span>&gt;<span class="hljs-subst">${page}</span>&lt;/button&gt;`</span>;
+  }
+  html += <span class="hljs-string">`&lt;button type=&quot;button&quot; data-page=&quot;<span class="hljs-subst">${state.page + <span class="hljs-number">1</span>}</span>&quot; <span class="hljs-subst">${state.page === pages ? <span class="hljs-string">&#x27;disabled&#x27;</span> : <span class="hljs-string">&#x27;&#x27;</span>}</span> aria-label=&quot;Наступна сторінка&quot;&gt;›&lt;/button&gt;`</span>;
+  pager.<span class="hljs-property">innerHTML</span> = html;
+};</code></pre></figure>
+<figure class="code"><figcaption><span class="file">appWEB/js/catalog.js</span> <span class="note">вирізання сторінки slice()</span></figcaption><pre><code class="hljs language-javascript"><span class="hljs-keyword">const</span> <span class="hljs-title function_">render</span> = (<span class="hljs-params"></span>) =&gt; {
+  <span class="hljs-keyword">const</span> filtered = <span class="hljs-title function_">getFiltered</span>();
+  <span class="hljs-keyword">const</span> pages = <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">ceil</span>(filtered.<span class="hljs-property">length</span> / <span class="hljs-variable constant_">PER_PAGE</span>);
+  state.<span class="hljs-property">page</span> = <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">min</span>(state.<span class="hljs-property">page</span>, <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">max</span>(pages, <span class="hljs-number">1</span>));
+
+  <span class="hljs-keyword">const</span> start = (state.<span class="hljs-property">page</span> - <span class="hljs-number">1</span>) * <span class="hljs-variable constant_">PER_PAGE</span>;
+  list.<span class="hljs-property">innerHTML</span> = filtered.<span class="hljs-title function_">slice</span>(start, start + <span class="hljs-variable constant_">PER_PAGE</span>).<span class="hljs-title function_">map</span>(cardTemplate).<span class="hljs-title function_">join</span>(<span class="hljs-string">&#x27;&#x27;</span>);
+  empty.<span class="hljs-property">hidden</span> = filtered.<span class="hljs-property">length</span> &gt; <span class="hljs-number">0</span>;
+  <span class="hljs-title function_">renderPagination</span>(pages);
+
+  <span class="hljs-comment">// підсвічуємо обране місто на схемі</span>
+  map.<span class="hljs-title function_">querySelectorAll</span>(<span class="hljs-string">&#x27;.station&#x27;</span>).<span class="hljs-title function_">forEach</span>(<span class="hljs-function">(<span class="hljs-params">station</span>) =&gt;</span> {
+    station.<span class="hljs-property">classList</span>.<span class="hljs-title function_">toggle</span>(<span class="hljs-string">&#x27;active&#x27;</span>, station.<span class="hljs-property">dataset</span>.<span class="hljs-property">city</span> === state.<span class="hljs-property">city</span>);
+  });
+
+  <span class="hljs-keyword">const</span> city = cities.<span class="hljs-title function_">find</span>(<span class="hljs-function">(<span class="hljs-params">{ id }</span>) =&gt;</span> id === state.<span class="hljs-property">city</span>);
+  cityInfo.<span class="hljs-property">textContent</span> = city ? <span class="hljs-string">`<span class="hljs-subst">${city.name}</span>. <span class="hljs-subst">${city.text}</span> Радимо <span class="hljs-subst">${city.days}</span> дні.`</span> : defaultInfo;
+};</code></pre></figure>
+<figure class="code"><figcaption><span class="file">appWEB/js/catalog.js</span> <span class="note">делегування на пагінації</span></figcaption><pre><code class="hljs language-javascript">pager.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;click&#x27;</span>, <span class="hljs-function">(<span class="hljs-params">event</span>) =&gt;</span> {
+  <span class="hljs-keyword">const</span> button = event.<span class="hljs-property">target</span>.<span class="hljs-title function_">closest</span>(<span class="hljs-string">&#x27;button[data-page]&#x27;</span>);
+  <span class="hljs-keyword">if</span> (!button || button.<span class="hljs-property">disabled</span>) <span class="hljs-keyword">return</span>;
+  state.<span class="hljs-property">page</span> = <span class="hljs-title class_">Number</span>(button.<span class="hljs-property">dataset</span>.<span class="hljs-property">page</span>);
+  <span class="hljs-title function_">render</span>();
+  list.<span class="hljs-title function_">scrollIntoView</span>({ <span class="hljs-attr">block</span>: <span class="hljs-string">&#x27;start&#x27;</span> });
+});</code></pre></figure>
+<h3>Дані у JSON і асинхронне завантаження</h3>
+<p>Міста і екскурсії зберігаються у файлі <code>data/guide.json</code> і завантажуються HTTP-запитом <code>fetch()</code> з <code>async/await</code>; помилка мережі обробляється в <code>try…catch</code> і показується користувачу.</p>
+<figure class="code"><figcaption><span class="file">appWEB/js/api.js</span></figcaption><pre><code class="hljs language-javascript"><span class="hljs-comment">// Модуль завантаження даних.</span>
+<span class="hljs-comment">// fetch() надсилає HTTP-запит GET і повертає проміс; async/await чекає на відповідь.</span>
+
+<span class="hljs-keyword">const</span> <span class="hljs-variable constant_">DATA_URL</span> = <span class="hljs-string">&#x27;data/guide.json&#x27;</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">loadGuide</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-variable constant_">DATA_URL</span>);
+
+  <span class="hljs-keyword">if</span> (!response.<span class="hljs-property">ok</span>) {
+    <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">`Сервер відповів зі статусом <span class="hljs-subst">${response.status}</span>`</span>);
+  }
+
+  <span class="hljs-keyword">return</span> response.<span class="hljs-title function_">json</span>();   <span class="hljs-comment">// теж проміс: перетворення тексту JSON на об&#x27;єкт</span>
+}</code></pre></figure>
+<figure class="code"><figcaption><span class="file">appWEB/js/main.js</span></figcaption><pre><code class="hljs language-javascript"><span class="hljs-comment">// Точка входу: підключає модулі та запускає застосунок</span>
+
+<span class="hljs-keyword">import</span> { loadGuide } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./api.js&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">Cart</span>, setupCartView } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./cart.js&#x27;</span>;
+<span class="hljs-keyword">import</span> { setupCatalog } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./catalog.js&#x27;</span>;
+<span class="hljs-keyword">import</span> { openTourModal } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./modal.js&#x27;</span>;
+<span class="hljs-keyword">import</span> { setupAuth } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./auth.js&#x27;</span>;
+<span class="hljs-keyword">import</span> { setupMenu } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./menu.js&#x27;</span>;
+<span class="hljs-keyword">import</span> { setupRequestForm } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./request-form.js&#x27;</span>;
+<span class="hljs-keyword">import</span> { showToast, setupDialogClosing } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./ui.js&#x27;</span>;
+
+<span class="hljs-title function_">setupMenu</span>();
+<span class="hljs-title function_">setupDialogClosing</span>();
+<span class="hljs-title function_">setupRequestForm</span>({ showToast });
+<span class="hljs-keyword">const</span> auth = <span class="hljs-title function_">setupAuth</span>({ showToast });
+
+<span class="hljs-keyword">try</span> {
+  <span class="hljs-keyword">const</span> { cities, tours } = <span class="hljs-keyword">await</span> <span class="hljs-title function_">loadGuide</span>();
+  <span class="hljs-keyword">const</span> cart = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Cart</span>(tours);
+  <span class="hljs-keyword">const</span> <span class="hljs-title function_">cityName</span> = (<span class="hljs-params">id</span>) =&gt; cities.<span class="hljs-title function_">find</span>(<span class="hljs-function">(<span class="hljs-params">city</span>) =&gt;</span> city.<span class="hljs-property">id</span> === id).<span class="hljs-property">name</span>;
+
+  <span class="hljs-keyword">const</span> <span class="hljs-title function_">addToCart</span> = (<span class="hljs-params">id</span>) =&gt; {
+    cart.<span class="hljs-title function_">add</span>(id);
+    <span class="hljs-keyword">const</span> tour = tours.<span class="hljs-title function_">find</span>(<span class="hljs-function">(<span class="hljs-params">item</span>) =&gt;</span> item.<span class="hljs-property">id</span> === id);
+    <span class="hljs-title function_">showToast</span>(<span class="hljs-string">`«<span class="hljs-subst">${tour.title}</span>» у кошику`</span>);
+  };
+
+  <span class="hljs-title function_">setupCartView</span>(cart, { ...auth, showToast });
+  <span class="hljs-title function_">setupCatalog</span>({
+    cities,
+    tours,
+    <span class="hljs-attr">onAdd</span>: addToCart,
+    <span class="hljs-attr">onOpen</span>: <span class="hljs-function">(<span class="hljs-params">id</span>) =&gt;</span> {
+      <span class="hljs-keyword">const</span> tour = tours.<span class="hljs-title function_">find</span>(<span class="hljs-function">(<span class="hljs-params">item</span>) =&gt;</span> item.<span class="hljs-property">id</span> === id);
+      <span class="hljs-title function_">openTourModal</span>(tour, <span class="hljs-title function_">cityName</span>(tour.<span class="hljs-property">city</span>), addToCart);
+    },
+  });
+} <span class="hljs-keyword">catch</span> (error) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">error</span>(error);
+  <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;#tours-empty&#x27;</span>).<span class="hljs-property">hidden</span> = <span class="hljs-literal">false</span>;
+  <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;#tours-empty&#x27;</span>).<span class="hljs-property">textContent</span> =
+    <span class="hljs-string">&#x27;Не вдалося завантажити каталог. Відкрийте сайт через Live Server або GitHub Pages.&#x27;</span>;
+}</code></pre></figure>
+        </section>
+
+        <section class="report-section" id="gallery-mockup" aria-labelledby="gallery-mockup-title">
+          <h2 id="gallery-mockup-title">Завдання №1.3. Окремий репозиторій і макет галереї</h2>
+<p>Створено окремий репозиторій <a href="https://github.com/IO45SizonenkoArtem/IO-45_GALLERY-SyzonenkoArtem-FIOT-2026" target="_blank" rel="noopener">IO-45_GALLERY-SyzonenkoArtem-FIOT-2026</a> з живою сторінкою на GitHub Pages. Структура: <code>index.html</code>, папка <code>CSS</code> з <code>style.css</code>, папка <code>JS</code> з <code>gallery.js</code>, а також <code>2-form.html</code> і <code>JS/2-form.js</code> для завдання 2.</p>
+<pre class="tree"><code>IO-45_GALLERY-SyzonenkoArtem-FIOT-2026/
+├── index.html        галерея
+├── 2-form.html       форма зворотного зв'язку
+├── CSS/
+│   └── style.css
+├── JS/
+│   ├── gallery.js
+│   └── 2-form.js
+└── images/           *-small.jpg (preview) і *-large.jpg (original)</code></pre>
+<p>Макет галереї: сітка 3 колонки з проміжком 24px, картки з тінню і збільшенням при наведенні; модальне вікно з великим зображенням і підписом.</p>
+<div class="grid-2">
+<figure class="shot ">
+<a href="images/figma/gallery.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/figma/gallery.png" alt="Макет галереї" width="1200" height="900" loading="lazy"></a>
+<figcaption>Макет галереї</figcaption>
+</figure>
+<figure class="shot ">
+<a href="images/figma/gallery-modal.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/figma/gallery-modal.png" alt="Макет модального вікна" width="1200" height="800" loading="lazy"></a>
+<figcaption>Макет модального вікна</figcaption>
+</figure>
+</div>
+<p>Файли макетів для Figma: <a href="figma/gallery.svg" target="_blank" rel="noopener">gallery.svg</a>, <a href="figma/gallery-modal.svg" target="_blank" rel="noopener">gallery-modal.svg</a>.</p>
+        </section>
+
+        <section class="report-section" id="gallery" aria-labelledby="gallery-title">
+          <h2 id="gallery-title">Завдання №1.4. Галерея з basicLightbox</h2>
+<figure class="shot ">
+<a href="images/lab7/gallery.jpg" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab7/gallery.jpg" alt="Галерея на живій сторінці" width="1200" height="800" loading="lazy"></a>
+<figcaption>Галерея на живій сторінці</figcaption>
+</figure>
+<figure class="shot ">
+<a href="images/lab7/gallery-modal.jpg" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab7/gallery-modal.jpg" alt="Модальне вікно basicLightbox з великим зображенням і підписом" width="1200" height="800" loading="lazy"></a>
+<figcaption>Модальне вікно basicLightbox з великим зображенням і підписом</figcaption>
+</figure>
+<figure class="shot ">
+<a href="images/lab7/gallery-console.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab7/gallery-console.png" alt="Console: посилання на велике зображення після кліку" width="1000" height="111" loading="lazy"></a>
+<figcaption>Console: посилання на велике зображення після кліку</figcaption>
+</figure>
+<table>
+  <thead><tr><th>Вимога методички</th><th>Як виконано</th></tr></thead>
+  <tbody>
+    <tr><td>На живій сторінці відображається галерея з масиву images</td><td>✔ 9 зображень міст з масиву <code>images</code></td></tr>
+    <tr><td>Галерея стилізована згідно з макетом</td><td>✔ flex-сітка 3 → 2 → 1 колонки, тінь, збільшення при наведенні</td></tr>
+    <tr><td>Дані для галереї створені динамічно в JS</td><td>✔ шаблон <code>createGalleryItem</code>, усе вставляється одним <code>insertAdjacentHTML</code></td></tr>
+    <tr><td>Під час кліку використано делегування</td><td>✔ один слухач на <code>ul.gallery</code></td></tr>
+    <tr><td>Клік між елементами нічого не робить</td><td>✔ перевірка <code>event.target.nodeName !== "IMG"</code></td></tr>
+    <tr><td>Підключено basicLightbox</td><td>✔ мініфіковані <code>.min.css</code> і <code>.min.js</code> з CDN jsdelivr</td></tr>
+    <tr><td>У модальному вікні збільшене зображення</td><td>✔ адреса з <code>data-source</code>, підпис — description; закриття Escape</td></tr>
+  </tbody>
+</table>
+<figure class="code"><figcaption><span class="file">GALLERY/index.html</span></figcaption><pre><code class="hljs language-xml"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">&quot;uk&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;UTF-8&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;viewport&quot;</span> <span class="hljs-attr">content</span>=<span class="hljs-string">&quot;width=device-width, initial-scale=1.0&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>Галерея міст України | ЛР7<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;icon&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;images/favicon.svg&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;image/svg+xml&quot;</span>&gt;</span>
+  <span class="hljs-comment">&lt;!-- Бібліотека basicLightbox з CDN jsdelivr (мінімізовані файли) --&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://cdn.jsdelivr.net/npm/basiclightbox@5.0.4/dist/basicLightbox.min.css&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;CSS/style.css&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">header</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;page-header&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">nav</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;tabs&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Завдання&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;tab is-active&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;index.html&quot;</span> <span class="hljs-attr">aria-current</span>=<span class="hljs-string">&quot;page&quot;</span>&gt;</span>Завдання 1. Галерея<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;tab&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;2-form.html&quot;</span>&gt;</span>Завдання 2. Форма<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">nav</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Галерея: міста України<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Натисніть на фото, щоб відкрити велике зображення. Закрити: клік поза фото або клавіша Escape.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">header</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">main</span>&gt;</span>
+    <span class="hljs-comment">&lt;!-- Розмітка елементів галереї створюється в JS/gallery.js --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;gallery&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">main</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">footer</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;page-footer&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Сизоненко Артем, ІО-45. Фото з Wikimedia Commons:<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;credits&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://commons.wikimedia.org/wiki/File:80-391-0151_Kyiv_St.Sophia%27s_Cathedral_RB_18_2.jpg&quot;</span> <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;_blank&quot;</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;noopener&quot;</span>&gt;</span>kyiv-sofia<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>, автор: Rbrechko, ліцензія <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://creativecommons.org/licenses/by-sa/4.0&quot;</span> <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;_blank&quot;</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;noopener&quot;</span>&gt;</span>CC BY-SA 4.0<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://commons.wikimedia.org/wiki/File:%D0%90%D0%BD%D0%B4%D1%80%D1%96%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B0_DJI_0176.jpg&quot;</span> <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;_blank&quot;</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;noopener&quot;</span>&gt;</span>kyiv-andriivskyi<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>, автор: Konstantin Brizhnichenko, ліцензія <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://creativecommons.org/licenses/by-sa/4.0&quot;</span> <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;_blank&quot;</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;noopener&quot;</span>&gt;</span>CC BY-SA 4.0<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://commons.wikimedia.org/wiki/File:Lvov,_Rynok,_v%C3%BDchodn%C3%AD_strana.jpg&quot;</span> <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;_blank&quot;</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;noopener&quot;</span>&gt;</span>lviv-rynok<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>, автор: Stepet49, ліцензія <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://creativecommons.org/licenses/by-sa/4.0&quot;</span> <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;_blank&quot;</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;noopener&quot;</span>&gt;</span>CC BY-SA 4.0<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://commons.wikimedia.org/wiki/File:Lviv.Theatre.of.Opera.and.Ballet.jpg&quot;</span> <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;_blank&quot;</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;noopener&quot;</span>&gt;</span>lviv-opera<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>, автор: Oleksandr Samoylyk, Public domain<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BE%D1%82%D1%8C%D0%BE%D0%BC%D0%BA%D1%96%D0%BD%D1%81%D1%8C%D0%BA%D1%96_%D1%81%D1%85%D0%BE%D0%B4%D0%B8_11.jpg&quot;</span> <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;_blank&quot;</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;noopener&quot;</span>&gt;</span>odesa-stairs<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>, автор: Oleksandr Malyon, ліцензія <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://creativecommons.org/licenses/by-sa/4.0&quot;</span> <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;_blank&quot;</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;noopener&quot;</span>&gt;</span>CC BY-SA 4.0<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://commons.wikimedia.org/wiki/File:New_Vorontsov_lighthouse_in_Odessa,_Ukraine.jpg&quot;</span> <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;_blank&quot;</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;noopener&quot;</span>&gt;</span>odesa-lighthouse<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>, автор: Anastasia Mazlina, ліцензія <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://creativecommons.org/licenses/by-sa/2.5&quot;</span> <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;_blank&quot;</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;noopener&quot;</span>&gt;</span>CC BY-SA 2.5<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://commons.wikimedia.org/wiki/File:%D0%91%D1%83%D0%B4%D0%B8%D0%BD%D0%BE%D0%BA_%D0%B4%D0%B5%D1%80%D0%B6%D0%BF%D1%80%D0%BE%D0%BC%D0%B8%D1%81%D0%BB%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%96_(%D0%94%D0%95%D0%A0%D0%96%D0%9F%D0%A0%D0%9E%D0%9C).jpg&quot;</span> <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;_blank&quot;</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;noopener&quot;</span>&gt;</span>kharkiv-derzhprom<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>, автор: Anna Leonenko, ліцензія <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://creativecommons.org/licenses/by-sa/4.0&quot;</span> <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;_blank&quot;</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;noopener&quot;</span>&gt;</span>CC BY-SA 4.0<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://commons.wikimedia.org/wiki/File:The_Residence_of_Bukovinian_and_Dalmatian_Metropolitans_in_Chernivtsi_DSC_9710.JPG&quot;</span> <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;_blank&quot;</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;noopener&quot;</span>&gt;</span>chernivtsi-residence<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>, автор: Posterrr, ліцензія <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://creativecommons.org/licenses/by-sa/4.0&quot;</span> <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;_blank&quot;</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;noopener&quot;</span>&gt;</span>CC BY-SA 4.0<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://commons.wikimedia.org/wiki/File:Zamek_w_Kamie%C5%84cu_Podolskim_2019.jpg&quot;</span> <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;_blank&quot;</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;noopener&quot;</span>&gt;</span>kamianets-fortress<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>, автор: Grzegorz Gołębiowski, ліцензія <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://creativecommons.org/licenses/by-sa/4.0&quot;</span> <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;_blank&quot;</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;noopener&quot;</span>&gt;</span>CC BY-SA 4.0<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">footer</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;https://cdn.jsdelivr.net/npm/basiclightbox@5.0.4/dist/basicLightbox.min.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;JS/gallery.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></figure>
+<details class="code">
+<summary>GALLERY/JS/gallery.js · 113 рядків</summary>
+<pre><code class="hljs language-javascript"><span class="hljs-comment">// ЛР7, завдання 1. Галерея зображень з модальним вікном basicLightbox.</span>
+<span class="hljs-comment">// preview — маленьке зображення для картки, original — велике для модального вікна.</span>
+
+<span class="hljs-keyword">const</span> images = [
+  {
+    <span class="hljs-attr">preview</span>: <span class="hljs-string">&#x27;images/kyiv-sofia-small.jpg&#x27;</span>,
+    <span class="hljs-attr">original</span>: <span class="hljs-string">&#x27;images/kyiv-sofia-large.jpg&#x27;</span>,
+    <span class="hljs-attr">description</span>: <span class="hljs-string">&#x27;Софійський собор, Київ&#x27;</span>,
+  },
+  {
+    <span class="hljs-attr">preview</span>: <span class="hljs-string">&#x27;images/kyiv-andriivskyi-small.jpg&#x27;</span>,
+    <span class="hljs-attr">original</span>: <span class="hljs-string">&#x27;images/kyiv-andriivskyi-large.jpg&#x27;</span>,
+    <span class="hljs-attr">description</span>: <span class="hljs-string">&#x27;Андріївська церква, Київ&#x27;</span>,
+  },
+  {
+    <span class="hljs-attr">preview</span>: <span class="hljs-string">&#x27;images/lviv-rynok-small.jpg&#x27;</span>,
+    <span class="hljs-attr">original</span>: <span class="hljs-string">&#x27;images/lviv-rynok-large.jpg&#x27;</span>,
+    <span class="hljs-attr">description</span>: <span class="hljs-string">&#x27;Площа Ринок, Львів&#x27;</span>,
+  },
+  {
+    <span class="hljs-attr">preview</span>: <span class="hljs-string">&#x27;images/lviv-opera-small.jpg&#x27;</span>,
+    <span class="hljs-attr">original</span>: <span class="hljs-string">&#x27;images/lviv-opera-large.jpg&#x27;</span>,
+    <span class="hljs-attr">description</span>: <span class="hljs-string">&#x27;Львівський оперний театр&#x27;</span>,
+  },
+  {
+    <span class="hljs-attr">preview</span>: <span class="hljs-string">&#x27;images/odesa-stairs-small.jpg&#x27;</span>,
+    <span class="hljs-attr">original</span>: <span class="hljs-string">&#x27;images/odesa-stairs-large.jpg&#x27;</span>,
+    <span class="hljs-attr">description</span>: <span class="hljs-string">&#x27;Потьомкінські сходи, Одеса&#x27;</span>,
+  },
+  {
+    <span class="hljs-attr">preview</span>: <span class="hljs-string">&#x27;images/odesa-lighthouse-small.jpg&#x27;</span>,
+    <span class="hljs-attr">original</span>: <span class="hljs-string">&#x27;images/odesa-lighthouse-large.jpg&#x27;</span>,
+    <span class="hljs-attr">description</span>: <span class="hljs-string">&#x27;Воронцовський маяк, Одеса&#x27;</span>,
+  },
+  {
+    <span class="hljs-attr">preview</span>: <span class="hljs-string">&#x27;images/kharkiv-derzhprom-small.jpg&#x27;</span>,
+    <span class="hljs-attr">original</span>: <span class="hljs-string">&#x27;images/kharkiv-derzhprom-large.jpg&#x27;</span>,
+    <span class="hljs-attr">description</span>: <span class="hljs-string">&#x27;Будинок Держпрому, Харків&#x27;</span>,
+  },
+  {
+    <span class="hljs-attr">preview</span>: <span class="hljs-string">&#x27;images/chernivtsi-residence-small.jpg&#x27;</span>,
+    <span class="hljs-attr">original</span>: <span class="hljs-string">&#x27;images/chernivtsi-residence-large.jpg&#x27;</span>,
+    <span class="hljs-attr">description</span>: <span class="hljs-string">&#x27;Резиденція митрополитів, Чернівці&#x27;</span>,
+  },
+  {
+    <span class="hljs-attr">preview</span>: <span class="hljs-string">&#x27;images/kamianets-fortress-small.jpg&#x27;</span>,
+    <span class="hljs-attr">original</span>: <span class="hljs-string">&#x27;images/kamianets-fortress-large.jpg&#x27;</span>,
+    <span class="hljs-attr">description</span>: <span class="hljs-string">&quot;Фортеця, Кам&#x27;янець-Подільський&quot;</span>,
+  },
+];
+
+<span class="hljs-keyword">const</span> gallery = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;ul.gallery&#x27;</span>);
+
+<span class="hljs-comment">// 1. Створення розмітки за шаблоном і додавання в ul.gallery за одну операцію</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">createGalleryItem</span>(<span class="hljs-params">{ preview, original, description }</span>) {
+  <span class="hljs-keyword">return</span> <span class="hljs-string">`
+    &lt;li class=&quot;gallery-item&quot;&gt;
+      &lt;a class=&quot;gallery-link&quot; href=&quot;<span class="hljs-subst">${original}</span>&quot;&gt;
+        &lt;img
+          class=&quot;gallery-image&quot;
+          src=&quot;<span class="hljs-subst">${preview}</span>&quot;
+          data-source=&quot;<span class="hljs-subst">${original}</span>&quot;
+          alt=&quot;<span class="hljs-subst">${description}</span>&quot;
+          width=&quot;360&quot;
+          height=&quot;240&quot;
+        /&gt;
+      &lt;/a&gt;
+    &lt;/li&gt;`</span>;
+}
+
+gallery.<span class="hljs-title function_">insertAdjacentHTML</span>(<span class="hljs-string">&#x27;beforeend&#x27;</span>, images.<span class="hljs-title function_">map</span>(createGalleryItem).<span class="hljs-title function_">join</span>(<span class="hljs-string">&#x27;&#x27;</span>));
+
+<span class="hljs-comment">// 2. Делегування: один слухач на ul.gallery замість слухачів на кожному зображенні</span>
+gallery.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;click&#x27;</span>, onGalleryClick);
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">onGalleryClick</span>(<span class="hljs-params">event</span>) {
+  <span class="hljs-comment">// Посилання за замовчуванням відкрило б файл зображення — забороняємо це</span>
+  event.<span class="hljs-title function_">preventDefault</span>();
+
+  <span class="hljs-comment">// Реагуємо лише на клік по зображенню, а не по проміжках між картками</span>
+  <span class="hljs-keyword">if</span> (event.<span class="hljs-property">target</span>.<span class="hljs-property">nodeName</span> !== <span class="hljs-string">&#x27;IMG&#x27;</span>) {
+    <span class="hljs-keyword">return</span>;
+  }
+
+  <span class="hljs-keyword">const</span> largeImageURL = event.<span class="hljs-property">target</span>.<span class="hljs-property">dataset</span>.<span class="hljs-property">source</span>;
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(largeImageURL);
+
+  <span class="hljs-title function_">openModal</span>(largeImageURL, event.<span class="hljs-property">target</span>.<span class="hljs-property">alt</span>);
+}
+
+<span class="hljs-comment">// 3. Модальне вікно basicLightbox: велике зображення і підпис з description</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">openModal</span>(<span class="hljs-params">src, description</span>) {
+  <span class="hljs-keyword">const</span> instance = basicLightbox.<span class="hljs-title function_">create</span>(
+    <span class="hljs-string">`&lt;figure class=&quot;modal-figure&quot;&gt;
+      &lt;img src=&quot;<span class="hljs-subst">${src}</span>&quot; alt=&quot;<span class="hljs-subst">${description}</span>&quot; width=&quot;960&quot; height=&quot;640&quot;&gt;
+      &lt;figcaption&gt;<span class="hljs-subst">${description}</span>&lt;/figcaption&gt;
+    &lt;/figure&gt;`</span>,
+    {
+      <span class="hljs-comment">// Закриття клавішею Escape: слухач додається лише поки вікно відкрите</span>
+      <span class="hljs-attr">onShow</span>: <span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;keydown&#x27;</span>, onEscape),
+      <span class="hljs-attr">onClose</span>: <span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">removeEventListener</span>(<span class="hljs-string">&#x27;keydown&#x27;</span>, onEscape),
+    },
+  );
+
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">onEscape</span>(<span class="hljs-params">event</span>) {
+    <span class="hljs-keyword">if</span> (event.<span class="hljs-property">code</span> === <span class="hljs-string">&#x27;Escape&#x27;</span>) {
+      instance.<span class="hljs-title function_">close</span>();
+    }
+  }
+
+  instance.<span class="hljs-title function_">show</span>();
+}</code></pre>
+</details>
+<details class="code">
+<summary>GALLERY/CSS/style.css · 190 рядків</summary>
+<pre><code class="hljs language-css"><span class="hljs-comment">/* ЛР7: стилі галереї та форми зворотного зв&#x27;язку */</span>
+
+* {
+  <span class="hljs-attribute">box-sizing</span>: border-box;
+}
+
+<span class="hljs-selector-tag">body</span> {
+  <span class="hljs-attribute">max-width</span>: <span class="hljs-number">1200px</span>;
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span> auto;
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">24px</span> <span class="hljs-number">24px</span> <span class="hljs-number">40px</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#2e2f42</span>;
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#ffffff</span>;
+  <span class="hljs-attribute">font-family</span>: <span class="hljs-string">&quot;Segoe UI&quot;</span>, Arial, sans-serif;
+  <span class="hljs-attribute">line-height</span>: <span class="hljs-number">1.5</span>;
+}
+
+<span class="hljs-selector-tag">h1</span> {
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">16px</span> <span class="hljs-number">0</span> <span class="hljs-number">4px</span>;
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">28px</span>;
+}
+
+<span class="hljs-selector-class">.page-header</span> <span class="hljs-selector-tag">p</span> {
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span> <span class="hljs-number">0</span> <span class="hljs-number">24px</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#6c6c80</span>;
+}
+
+<span class="hljs-comment">/* Перемикач між завданнями */</span>
+<span class="hljs-selector-class">.tabs</span> {
+  <span class="hljs-attribute">display</span>: flex;
+  <span class="hljs-attribute">flex-wrap</span>: wrap;
+  <span class="hljs-attribute">gap</span>: <span class="hljs-number">8px</span>;
+}
+
+<span class="hljs-selector-class">.tab</span> {
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">6px</span> <span class="hljs-number">14px</span>;
+  <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid <span class="hljs-number">#c8cbe0</span>;
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">999px</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#2e2f42</span>;
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">14px</span>;
+  <span class="hljs-attribute">text-decoration</span>: none;
+}
+
+<span class="hljs-selector-class">.tab</span><span class="hljs-selector-pseudo">:hover</span>,
+<span class="hljs-selector-class">.tab</span><span class="hljs-selector-pseudo">:focus-visible</span> {
+  <span class="hljs-attribute">border-color</span>: <span class="hljs-number">#4e75ff</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#4e75ff</span>;
+}
+
+<span class="hljs-selector-class">.tab</span><span class="hljs-selector-class">.is-active</span> {
+  <span class="hljs-attribute">border-color</span>: <span class="hljs-number">#4e75ff</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#ffffff</span>;
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#4e75ff</span>;
+}
+
+<span class="hljs-comment">/* ---------- Галерея: 3 колонки на flex ---------- */</span>
+<span class="hljs-selector-class">.gallery</span> {
+  <span class="hljs-attribute">display</span>: flex;
+  <span class="hljs-attribute">flex-wrap</span>: wrap;
+  <span class="hljs-attribute">gap</span>: <span class="hljs-number">24px</span>;
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">list-style</span>: none;
+}
+
+<span class="hljs-selector-class">.gallery-item</span> {
+  <span class="hljs-attribute">flex</span>: <span class="hljs-number">0</span> <span class="hljs-number">0</span> <span class="hljs-built_in">calc</span>((<span class="hljs-number">100%</span> - <span class="hljs-number">48px</span>) / <span class="hljs-number">3</span>);
+  <span class="hljs-attribute">overflow</span>: hidden;
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">4px</span>;
+  <span class="hljs-attribute">box-shadow</span>: <span class="hljs-number">0</span> <span class="hljs-number">1px</span> <span class="hljs-number">6px</span> <span class="hljs-built_in">rgba</span>(<span class="hljs-number">46</span>, <span class="hljs-number">47</span>, <span class="hljs-number">66</span>, <span class="hljs-number">0.16</span>);
+}
+
+<span class="hljs-selector-class">.gallery-link</span> {
+  <span class="hljs-attribute">display</span>: block;
+}
+
+<span class="hljs-selector-class">.gallery-image</span> {
+  <span class="hljs-attribute">display</span>: block;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">100%</span>;
+  <span class="hljs-attribute">height</span>: auto;
+  <span class="hljs-attribute">aspect-ratio</span>: <span class="hljs-number">3</span> / <span class="hljs-number">2</span>;
+  <span class="hljs-attribute">object-fit</span>: cover;
+  <span class="hljs-attribute">transition</span>: transform <span class="hljs-number">250ms</span> <span class="hljs-built_in">cubic-bezier</span>(<span class="hljs-number">0.4</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0.2</span>, <span class="hljs-number">1</span>);
+}
+
+<span class="hljs-selector-class">.gallery-image</span><span class="hljs-selector-pseudo">:hover</span> {
+  <span class="hljs-attribute">cursor</span>: zoom-in;
+  <span class="hljs-attribute">transform</span>: <span class="hljs-built_in">scale</span>(<span class="hljs-number">1.04</span>);
+}
+
+<span class="hljs-comment">/* Велике зображення у вікні basicLightbox не виходить за межі екрана */</span>
+<span class="hljs-selector-class">.modal-figure</span> {
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">text-align</span>: center;
+}
+
+<span class="hljs-selector-class">.modal-figure</span> <span class="hljs-selector-tag">img</span> {
+  <span class="hljs-attribute">width</span>: auto;
+  <span class="hljs-attribute">max-width</span>: <span class="hljs-number">92vw</span>;
+  <span class="hljs-attribute">height</span>: auto;
+  <span class="hljs-attribute">max-height</span>: <span class="hljs-number">80vh</span>;
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">4px</span>;
+}
+
+<span class="hljs-selector-class">.modal-figure</span> <span class="hljs-selector-tag">figcaption</span> {
+  <span class="hljs-attribute">margin-top</span>: <span class="hljs-number">10px</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#ffffff</span>;
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">18px</span>;
+}
+
+<span class="hljs-keyword">@media</span> (<span class="hljs-attribute">max-width</span>: <span class="hljs-number">900px</span>) {
+  <span class="hljs-selector-class">.gallery-item</span> {
+    <span class="hljs-attribute">flex-basis</span>: <span class="hljs-built_in">calc</span>((<span class="hljs-number">100%</span> - <span class="hljs-number">24px</span>) / <span class="hljs-number">2</span>);
+  }
+}
+
+<span class="hljs-keyword">@media</span> (<span class="hljs-attribute">max-width</span>: <span class="hljs-number">560px</span>) {
+  <span class="hljs-selector-class">.gallery-item</span> {
+    <span class="hljs-attribute">flex-basis</span>: <span class="hljs-number">100%</span>;
+  }
+}
+
+<span class="hljs-comment">/* ---------- Форма ---------- */</span>
+<span class="hljs-selector-class">.feedback-form</span> {
+  <span class="hljs-attribute">display</span>: flex;
+  <span class="hljs-attribute">flex-direction</span>: column;
+  <span class="hljs-attribute">gap</span>: <span class="hljs-number">16px</span>;
+  <span class="hljs-attribute">max-width</span>: <span class="hljs-number">408px</span>;
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">24px</span>;
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">8px</span>;
+  <span class="hljs-attribute">box-shadow</span>: <span class="hljs-number">0</span> <span class="hljs-number">1px</span> <span class="hljs-number">6px</span> <span class="hljs-built_in">rgba</span>(<span class="hljs-number">46</span>, <span class="hljs-number">47</span>, <span class="hljs-number">66</span>, <span class="hljs-number">0.16</span>);
+}
+
+<span class="hljs-selector-class">.feedback-form</span> <span class="hljs-selector-tag">label</span> {
+  <span class="hljs-attribute">display</span>: flex;
+  <span class="hljs-attribute">flex-direction</span>: column;
+  <span class="hljs-attribute">gap</span>: <span class="hljs-number">8px</span>;
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">16px</span>;
+}
+
+<span class="hljs-selector-class">.feedback-form</span> <span class="hljs-selector-tag">input</span>,
+<span class="hljs-selector-class">.feedback-form</span> <span class="hljs-selector-tag">textarea</span> {
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">8px</span> <span class="hljs-number">16px</span>;
+  <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid <span class="hljs-number">#808080</span>;
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">4px</span>;
+  <span class="hljs-attribute">font</span>: inherit;
+}
+
+<span class="hljs-selector-class">.feedback-form</span> <span class="hljs-selector-tag">textarea</span> {
+  <span class="hljs-attribute">resize</span>: vertical;
+}
+
+<span class="hljs-selector-class">.feedback-form</span> <span class="hljs-selector-tag">input</span><span class="hljs-selector-pseudo">:focus</span>,
+<span class="hljs-selector-class">.feedback-form</span> <span class="hljs-selector-tag">textarea</span><span class="hljs-selector-pseudo">:focus</span> {
+  <span class="hljs-attribute">border-color</span>: <span class="hljs-number">#4e75ff</span>;
+  <span class="hljs-attribute">outline</span>: none;
+}
+
+<span class="hljs-selector-class">.feedback-form</span> <span class="hljs-selector-tag">button</span> {
+  <span class="hljs-attribute">align-self</span>: flex-start;
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">8px</span> <span class="hljs-number">16px</span>;
+  <span class="hljs-attribute">border</span>: <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">8px</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#ffffff</span>;
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#4e75ff</span>;
+  <span class="hljs-attribute">font</span>: inherit;
+  <span class="hljs-attribute">font-weight</span>: <span class="hljs-number">500</span>;
+  <span class="hljs-attribute">cursor</span>: pointer;
+}
+
+<span class="hljs-selector-class">.feedback-form</span> <span class="hljs-selector-tag">button</span><span class="hljs-selector-pseudo">:hover</span>,
+<span class="hljs-selector-class">.feedback-form</span> <span class="hljs-selector-tag">button</span><span class="hljs-selector-pseudo">:focus-visible</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#6c8cff</span>;
+}
+
+<span class="hljs-comment">/* ---------- Підвал ---------- */</span>
+<span class="hljs-selector-class">.page-footer</span> {
+  <span class="hljs-attribute">margin-top</span>: <span class="hljs-number">40px</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#6c6c80</span>;
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">13px</span>;
+}
+
+<span class="hljs-selector-class">.credits</span> {
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">padding-left</span>: <span class="hljs-number">18px</span>;
+}
+
+<span class="hljs-selector-class">.credits</span> <span class="hljs-selector-tag">a</span> {
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#4e75ff</span>;
+}</code></pre>
+</details>
+        </section>
+
+        <section class="report-section" id="form" aria-labelledby="form-title">
+          <h2 id="form-title">Завдання №2. Форма зворотного зв'язку</h2>
+<p>Файли <code>2-form.html</code> і <code>JS/2-form.js</code> у репозиторії галереї. Макет форми:</p>
+<figure class="shot " style="max-width:700px">
+<a href="images/figma/feedback-form.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/figma/feedback-form.png" alt="Макет форми зворотного зв'язку" width="1200" height="700" loading="lazy"></a>
+<figcaption>Макет форми зворотного зв'язку</figcaption>
+</figure>
+<figure class="shot ">
+<a href="images/lab7/form-restored.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab7/form-restored.png" alt="Після перезавантаження сторінки дані відновлено з localStorage" width="1200" height="800" loading="lazy"></a>
+<figcaption>Після перезавантаження сторінки дані відновлено з localStorage</figcaption>
+</figure>
+<figure class="shot ">
+<a href="images/lab7/form-console.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab7/form-console.png" alt="Console: об'єкт formData після успішного надсилання" width="1000" height="111" loading="lazy"></a>
+<figcaption>Console: об'єкт formData після успішного надсилання</figcaption>
+</figure>
+<table>
+  <thead><tr><th>Вимога методички</th><th>Як виконано</th></tr></thead>
+  <tbody>
+    <tr><td>Форма з двома полями і кнопкою submit</td><td>✔ розмітка з методички, <code>autocomplete="off"</code></td></tr>
+    <tr><td>Форма стилізована згідно з макетом</td><td>✔ flex-колонка 408px, синя кнопка Submit</td></tr>
+    <tr><td>Прослуховуються події input і submit</td><td>✔ обидва слухачі на формі (делегування)</td></tr>
+    <tr><td>Дані пишуться в localStorage під ключем "feedback-form-state" без пробілів по краях</td><td>✔ <code>value.trim()</code> перед записом</td></tr>
+    <tr><td>Введення в одне поле не стирає інше</td><td>✔ оновлюється лише властивість <code>formData[name]</code></td></tr>
+    <tr><td>Після оновлення дані підставляються без undefined</td><td>✔ значення за замовчуванням <code>?? ""</code>, пошкоджений JSON ігнорується</td></tr>
+    <tr><td>Під час сабміту перевіряються обидва поля</td><td>✔ alert «Fill please all fields»</td></tr>
+    <tr><td>Успішний сабміт: об'єкт у консоль, очищення сховища і полів</td><td>✔ <code>console.log(formData)</code>, <code>removeItem</code>, <code>reset()</code></td></tr>
+    <tr><td>Після сабміту в сховищі немає старих даних</td><td>✔ об'єкт <code>formData</code> створюється заново</td></tr>
+  </tbody>
+</table>
+<figure class="code"><figcaption><span class="file">GALLERY/2-form.html</span></figcaption><pre><code class="hljs language-xml"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">&quot;uk&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;UTF-8&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;viewport&quot;</span> <span class="hljs-attr">content</span>=<span class="hljs-string">&quot;width=device-width, initial-scale=1.0&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>Форма зворотного зв&#x27;язку | ЛР7<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;icon&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;images/favicon.svg&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;image/svg+xml&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;CSS/style.css&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">header</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;page-header&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">nav</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;tabs&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Завдання&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;tab&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;index.html&quot;</span>&gt;</span>Завдання 1. Галерея<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;tab is-active&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;2-form.html&quot;</span> <span class="hljs-attr">aria-current</span>=<span class="hljs-string">&quot;page&quot;</span>&gt;</span>Завдання 2. Форма<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">nav</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Форма зворотного зв&#x27;язку<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Введені дані зберігаються в локальному сховищі: оновіть сторінку, і вони залишаться у формі.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">header</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">main</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">form</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;feedback-form&quot;</span> <span class="hljs-attr">autocomplete</span>=<span class="hljs-string">&quot;off&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">label</span>&gt;</span>
+        Email
+        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;email&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;email&quot;</span> <span class="hljs-attr">autofocus</span> /&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">label</span>&gt;</span>
+        Message
+        <span class="hljs-tag">&lt;<span class="hljs-name">textarea</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;message&quot;</span> <span class="hljs-attr">rows</span>=<span class="hljs-string">&quot;8&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">textarea</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;submit&quot;</span>&gt;</span>Submit<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">form</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">main</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;JS/2-form.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></figure>
+<details class="code">
+<summary>GALLERY/JS/2-form.js · 70 рядків</summary>
+<pre><code class="hljs language-javascript"><span class="hljs-comment">// ЛР7, завдання 2. Форма зворотного зв&#x27;язку зі збереженням стану в localStorage.</span>
+
+<span class="hljs-keyword">const</span> <span class="hljs-variable constant_">STORAGE_KEY</span> = <span class="hljs-string">&#x27;feedback-form-state&#x27;</span>;
+
+<span class="hljs-comment">// Об&#x27;єкт з полями форми, оголошений поза функціями (глобально)</span>
+<span class="hljs-keyword">let</span> formData = {
+  <span class="hljs-attr">email</span>: <span class="hljs-string">&#x27;&#x27;</span>,
+  <span class="hljs-attr">message</span>: <span class="hljs-string">&#x27;&#x27;</span>,
+};
+
+<span class="hljs-keyword">const</span> form = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;.feedback-form&#x27;</span>);
+
+<span class="hljs-comment">// Під час завантаження сторінки відновлюємо дані зі сховища</span>
+<span class="hljs-title function_">restoreFormData</span>();
+
+<span class="hljs-comment">// Делегування: один слухач input на формі обробляє обидва поля</span>
+form.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;input&#x27;</span>, onFormInput);
+form.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;submit&#x27;</span>, onFormSubmit);
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">onFormInput</span>(<span class="hljs-params">event</span>) {
+  <span class="hljs-keyword">const</span> { name, value } = event.<span class="hljs-property">target</span>;
+
+  <span class="hljs-keyword">if</span> (!(name <span class="hljs-keyword">in</span> formData)) {
+    <span class="hljs-keyword">return</span>;
+  }
+
+  <span class="hljs-comment">// Зберігаємо значення без пробілів по краях</span>
+  formData[name] = value.<span class="hljs-title function_">trim</span>();
+  <span class="hljs-variable language_">localStorage</span>.<span class="hljs-title function_">setItem</span>(<span class="hljs-variable constant_">STORAGE_KEY</span>, <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(formData));
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">restoreFormData</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> savedData = <span class="hljs-variable language_">localStorage</span>.<span class="hljs-title function_">getItem</span>(<span class="hljs-variable constant_">STORAGE_KEY</span>);
+
+  <span class="hljs-keyword">if</span> (!savedData) {
+    <span class="hljs-keyword">return</span>;
+  }
+
+  <span class="hljs-keyword">try</span> {
+    <span class="hljs-keyword">const</span> parsedData = <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(savedData);
+    formData = {
+      <span class="hljs-attr">email</span>: parsedData.<span class="hljs-property">email</span> ?? <span class="hljs-string">&#x27;&#x27;</span>,
+      <span class="hljs-attr">message</span>: parsedData.<span class="hljs-property">message</span> ?? <span class="hljs-string">&#x27;&#x27;</span>,
+    };
+  } <span class="hljs-keyword">catch</span> (error) {
+    <span class="hljs-comment">// Пошкоджені дані у сховищі просто ігноруємо</span>
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">error</span>(<span class="hljs-string">&#x27;Не вдалося прочитати дані форми:&#x27;</span>, error.<span class="hljs-property">message</span>);
+    <span class="hljs-keyword">return</span>;
+  }
+
+  form.<span class="hljs-property">elements</span>.<span class="hljs-property">email</span>.<span class="hljs-property">value</span> = formData.<span class="hljs-property">email</span>;
+  form.<span class="hljs-property">elements</span>.<span class="hljs-property">message</span>.<span class="hljs-property">value</span> = formData.<span class="hljs-property">message</span>;
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">onFormSubmit</span>(<span class="hljs-params">event</span>) {
+  event.<span class="hljs-title function_">preventDefault</span>();
+
+  <span class="hljs-keyword">if</span> (formData.<span class="hljs-property">email</span> === <span class="hljs-string">&#x27;&#x27;</span> || formData.<span class="hljs-property">message</span> === <span class="hljs-string">&#x27;&#x27;</span>) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;Fill please all fields&#x27;</span>);
+    <span class="hljs-keyword">return</span>;
+  }
+
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(formData);
+
+  <span class="hljs-comment">// Очищаємо сховище, об&#x27;єкт formData і поля форми</span>
+  <span class="hljs-variable language_">localStorage</span>.<span class="hljs-title function_">removeItem</span>(<span class="hljs-variable constant_">STORAGE_KEY</span>);
+  formData = { <span class="hljs-attr">email</span>: <span class="hljs-string">&#x27;&#x27;</span>, <span class="hljs-attr">message</span>: <span class="hljs-string">&#x27;&#x27;</span> };
+  form.<span class="hljs-title function_">reset</span>();
+}</code></pre>
+</details>
+        </section>
+
+        <section class="report-section" id="conclusions" aria-labelledby="conclusions-title">
+          <h2 id="conclusions-title">Висновки</h2>
+<p>У власному застосунку я створив кошик як окремий модуль з класом, що виконує операції CRUD і зберігає стан у localStorage у форматі JSON, а також пагінацію каталогу по 6 карток з урахуванням фільтрів. Дані каталогу завантажуються асинхронно з JSON-файлу через <code>fetch</code> з <code>async/await</code> і обробкою помилок; код розділено на ES-модулі за відповідальністю.</p>
+<p>В окремому репозиторії зверстав галерею за власним макетом: розмітку генерує JavaScript з масиву об'єктів, клік опрацьовує один делегований слухач, а модальне вікно забезпечує бібліотека basicLightbox, підключена з CDN jsdelivr. Форма зворотного зв'язку зберігає введені дані у <code>localStorage</code> під час введення, відновлює їх після перезавантаження і очищає сховище після успішного надсилання.</p>
+        </section>
+      <nav class="pager" aria-label="Перехід між розділами" hidden>
+        <button type="button" data-step="-1">← Попередній розділ</button>
+        <button type="button" data-step="1">Наступний розділ →</button>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="report-footer">
+    <p>&copy; 2026 Сизоненко Артем, група ІО-45, ФІОТ, КПІ ім. Ігоря Сікорського</p>
+    <p><a href="https://github.com/IO45SizonenkoArtem/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026" target="_blank" rel="noopener">Репозиторій звіту</a> · <a href="https://io45sizonenkoartem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">WEB-застосунок</a> · <a href="https://io45sizonenkoartem.github.io/IO-45_INDEPENDENT-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">Самостійні роботи</a></p>
+  </footer>
+
+  <dialog class="zoom-dialog" id="zoom-dialog" aria-label="Зображення у повному розмірі">
+    <button type="button" class="zoom-close" aria-label="Закрити">×</button>
+    <img src="" alt="">
+  </dialog>
+</body>
+</html>

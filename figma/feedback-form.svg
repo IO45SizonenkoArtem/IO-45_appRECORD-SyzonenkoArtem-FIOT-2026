@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+<title>Форма зворотного зв'язку</title>
+<rect width="1200" height="700" fill="#fffdf7"/>
+<g id="Вкладки завдань">
+<rect x="24" y="24" width="170" height="34" rx="17" fill="#ffffff" stroke="#c8cbe0" stroke-width="1"/>
+<text x="109" y="46" font-family="Golos Text, Arial, sans-serif" font-size="13" font-weight="400" fill="#1d2433" text-anchor="middle">Завдання 1. Галерея</text>
+<rect x="204" y="24" width="160" height="34" rx="17" fill="#4e75ff" stroke="none" stroke-width="2"/>
+<text x="284" y="46" font-family="Golos Text, Arial, sans-serif" font-size="13" font-weight="400" fill="#ffffff" text-anchor="middle">Завдання 2. Форма</text>
+</g>
+<text x="24" y="100" font-family="Golos Text, Arial, sans-serif" font-size="28" font-weight="700" fill="#1d2433" text-anchor="start">Форма зворотного зв'язку</text>
+<g id="form.feedback-form (ширина 408px)">
+<rect x="24" y="150" width="408" height="400" rx="8" fill="#ffffff" stroke="#e3e5f0" stroke-width="1"/>
+<text x="48" y="190" font-family="Golos Text, Arial, sans-serif" font-size="16" font-weight="400" fill="#1d2433" text-anchor="start">Email</text>
+<rect x="48" y="200" width="360" height="40" rx="4" fill="#ffffff" stroke="#808080" stroke-width="1"/>
+<text x="48" y="276" font-family="Golos Text, Arial, sans-serif" font-size="16" font-weight="400" fill="#1d2433" text-anchor="start">Message</text>
+<rect x="48" y="286" width="360" height="180" rx="4" fill="#ffffff" stroke="#808080" stroke-width="1"/>
+<rect x="48" y="490" width="92" height="40" rx="8" fill="#4e75ff" stroke="none" stroke-width="2"/>
+<text x="94" y="515" font-family="Golos Text, Arial, sans-serif" font-size="16" font-weight="500" fill="#ffffff" text-anchor="middle">Submit</text>
+</g>
+</svg>

@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛР №4. Основи JavaScript. Масиви. Функції | Звіти Сизоненко А.О., ІО-45</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/report.css">
+  <link rel="stylesheet" href="css/media.css">
+  <script src="js/report.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#output">До змісту</a>
+
+  <header class="report-header">
+    <div class="report-title">
+      <h1>Звіти з лабораторних робіт</h1>
+      <p class="discipline">з дисципліни «WEB-орієнтовані технології. Frontend розробки»</p>
+      <p class="author"><span>Виконавець:</span> студент групи ІО-45 <b>Сизоненко Артем Олександрович</b></p>
+    </div>
+    <figure class="student-photo">
+      <img src="images/photo.svg" alt="Фото студента" width="110" height="130">
+      <figcaption>ФОТО студента</figcaption>
+    </figure>
+  </header>
+
+  <nav class="lab-tabs" aria-label="Лабораторні роботи">
+    <ul>
+          <li><a class="tab" href="index.html">Лабораторна робота №1</a></li>
+          <li><a class="tab" href="lab2.html">Лабораторна робота №2</a></li>
+          <li><a class="tab" href="lab3.html">Лабораторна робота №3</a></li>
+          <li><a class="tab" href="lab4.html" aria-current="page">Лабораторна робота №4</a></li>
+          <li><a class="tab" href="lab5.html">Лабораторна робота №5</a></li>
+          <li><a class="tab" href="lab6.html">Лабораторна робота №6</a></li>
+          <li><a class="tab" href="lab7.html">Лабораторна робота №7</a></li>
+          <li><span class="tab is-disabled" aria-disabled="true">Лабораторна робота №8</span></li>
+          <li><span class="tab is-disabled" aria-disabled="true">Лабораторна робота №9</span></li>
+    </ul>
+  </nav>
+
+  <div class="report-layout">
+    <nav class="section-menu" aria-label="Розділи лабораторної роботи №4">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="section-list">Розділи ЛР №4</button>
+      <ul id="section-list">
+          <li><a class="pill" href="#theme">Тема, мета, посилання</a></li>
+          <li><a class="pill" href="#task1">Завдання №1</a></li>
+          <li><a class="pill" href="#task2">Завдання №2</a></li>
+          <li><a class="pill" href="#task3">Завдання №3</a></li>
+          <li><a class="pill" href="#task4">Завдання №4</a></li>
+          <li><a class="pill" href="#task5">Завдання №5</a></li>
+          <li><a class="pill" href="#task6">Завдання №6</a></li>
+          <li><a class="pill" href="#task7">Завдання №7</a></li>
+          <li><a class="pill" href="#task8">Завдання №8</a></li>
+          <li><a class="pill" href="#task9">Завдання №9</a></li>
+          <li><a class="pill" href="#task10">Завдання №10</a></li>
+          <li><a class="pill" href="#conclusions">Висновки</a></li>
+          <li><a class="pill" href="#questions">Контрольні питання</a></li>
+      </ul>
+    </nav>
+
+    <main class="output" id="output" tabindex="-1">
+      <p class="lab-label">Лабораторна робота №4. Основи JavaScript. Масиви. Функції</p>
+
+        <section class="report-section" id="theme" aria-labelledby="theme-title">
+          <h2 id="theme-title">Лабораторна робота №4. Тема, мета, посилання</h2>
+<h3>Тема</h3>
+<p>Основи JavaScript у HTML-документі. Шаблонні рядки. Керування порядком обчислень. Масиви. Методи масивів. Функції.</p>
+<h3>Мета</h3>
+<p>Придбати практичні навички роботи з конструкціями мови JS, масивами та функціями у js-сценаріях. Реалізація програм засобами мови JavaScript.</p>
+<h3>Посилання</h3>
+<ul class="links">
+<li><a href="https://github.com/IO45SizonenkoArtem/IO-45_appWEB-SyzonenkoArtem-FIOT-2026" target="_blank" rel="noopener">Репозиторій власного WEB-застосунку</a><span class="url">https://github.com/IO45SizonenkoArtem/IO-45_appWEB-SyzonenkoArtem-FIOT-2026</span></li>
+<li><a href="https://io45sizonenkoartem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">Жива сторінка власного WEB-застосунку</a><span class="url">https://io45sizonenkoartem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/</span></li>
+<li><a href="https://github.com/IO45SizonenkoArtem/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026" target="_blank" rel="noopener">Репозиторій звітного HTML-документа</a><span class="url">https://github.com/IO45SizonenkoArtem/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026</span></li>
+<li><a href="https://io45sizonenkoartem.github.io/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">Жива сторінка звітного HTML-документа</a><span class="url">https://io45sizonenkoartem.github.io/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026/</span></li>
+<li><a href="https://github.com/IO45SizonenkoArtem/LR_IO-45_Syzonenko" target="_blank" rel="noopener">Репозиторій WEB-застосунку з завданнями (LR_IO-45_Syzonenko)</a><span class="url">https://github.com/IO45SizonenkoArtem/LR_IO-45_Syzonenko</span></li>
+<li><a href="https://io45sizonenkoartem.github.io/LR_IO-45_Syzonenko/" target="_blank" rel="noopener">Жива сторінка WEB-застосунку з завданнями</a><span class="url">https://io45sizonenkoartem.github.io/LR_IO-45_Syzonenko/</span></li>
+</ul>
+<h3>Підготовка: репозиторій із завданнями</h3>
+<p>Створено репозиторій <code>LR_IO-45_Syzonenko</code> зі структурою: <code>index.html</code>, <code>style.css</code>, папка <code>js/</code> з окремим файлом для кожної лабораторної (<code>lesson-4.js</code>, <code>lesson-5.js</code>). Номер у списку групи 15 — непарний, тому виконано завдання для непарних номерів; варіант завдань №7 і №9 — 5 (остання цифра номера).</p>
+<p>Кожне завдання — окрема функція з умовою в коментарі над нею. Функції запускаються кнопками на сторінці: один обробник на весь <code>main</code> читає назву функції з атрибута <code>data-task</code>.</p>
+<figure class="code"><figcaption><span class="file">LR_IO-45_Syzonenko/index.html</span> <span class="note">підключення скриптів</span></figcaption><pre><code class="hljs language-xml"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">&quot;uk&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;UTF-8&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;viewport&quot;</span> <span class="hljs-attr">content</span>=<span class="hljs-string">&quot;width=device-width, initial-scale=1.0&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>JS-завдання | Сизоненко Артем, ІО-45<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;icon&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;favicon.svg&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;image/svg+xml&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;style.css&quot;</span>&gt;</span>
+  <span class="hljs-comment">&lt;!-- Скрипти лабораторних робіт; defer: виконання після побудови DOM --&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;js/lesson-4.js&quot;</span> <span class="hljs-attr">defer</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;js/lesson-5.js&quot;</span> <span class="hljs-attr">defer</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;js/app.js&quot;</span> <span class="hljs-attr">defer</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></figure>
+<figure class="code"><figcaption><span class="file">LR_IO-45_Syzonenko/js/app.js</span></figcaption><pre><code class="hljs language-javascript"><span class="hljs-comment">// Запуск завдань кнопками. Делегування подій: один обробник на весь &lt;main&gt;.</span>
+<span class="hljs-comment">// Кнопка має атрибут data-task з назвою функції з lesson-4.js або lesson-5.js.</span>
+
+<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;main&#x27;</span>).<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;click&#x27;</span>, <span class="hljs-function">(<span class="hljs-params">event</span>) =&gt;</span> {
+  <span class="hljs-keyword">const</span> button = event.<span class="hljs-property">target</span>.<span class="hljs-title function_">closest</span>(<span class="hljs-string">&#x27;button[data-task]&#x27;</span>);
+  <span class="hljs-keyword">if</span> (!button) <span class="hljs-keyword">return</span>;
+
+  <span class="hljs-keyword">const</span> task = <span class="hljs-variable language_">window</span>[button.<span class="hljs-property">dataset</span>.<span class="hljs-property">task</span>];
+  <span class="hljs-keyword">if</span> (<span class="hljs-keyword">typeof</span> task === <span class="hljs-string">&#x27;function&#x27;</span>) {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`%c▶ <span class="hljs-subst">${button.textContent.trim()}</span>`</span>, <span class="hljs-string">&#x27;font-weight: bold; color: #0b57d0&#x27;</span>);
+    <span class="hljs-title function_">task</span>();
+  }
+});</code></pre></figure>
+<figure class="shot ">
+<a href="images/lab4/tasks-page.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab4/tasks-page.png" alt="Сторінка з завданнями: кнопки запуску" width="1100" height="900" loading="lazy"></a>
+<figcaption>Сторінка з завданнями: кнопки запуску</figcaption>
+</figure>
+        </section>
+
+        <section class="report-section" id="task1" aria-labelledby="task1-title">
+          <h2 id="task1-title">Завдання №1. Число: додатне, від'ємне чи нуль</h2>
+<p>Значення вводиться через <code>prompt()</code>, результат показує <code>alert()</code> і дублює консоль. Перевірено чотири введення: 80, −15, 0 і нечислове «abc».</p>
+<h3>Програмний код з умовою (js/lesson-4.js)</h3>
+<figure class="code"><figcaption><span class="file">LR_IO-45_Syzonenko/js/lesson-4.js</span> <span class="note">завдання 1</span></figcaption><pre><code class="hljs language-javascript"><span class="hljs-comment">/* ---------------------------------------------------------------------
+   ЗАВДАННЯ 1 (непарні номери)
+   Збережіть введене значення (використати метод prompt()) у змінну value.
+   Вивести це значення у Console, використовуючи шаблонний рядок.
+   Перевірити: введене значення від&#x27;ємне? Додатнє? Дорівнює нулю?
+   Відповідь вивести за допомогою alert().
+   Наприклад: при введенні 80 виведе «Число додатнє».
+   Підказка: при введенні значень не забудьте зробити ряд перевірок.
+   --------------------------------------------------------------------- */</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">lr4Task1</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> value = <span class="hljs-title function_">prompt</span>(<span class="hljs-string">&#x27;Завдання 1. Введіть число:&#x27;</span>);
+
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Завдання 1. Введене значення: <span class="hljs-subst">${value}</span>`</span>);
+
+  <span class="hljs-keyword">let</span> message;
+  <span class="hljs-keyword">if</span> (value === <span class="hljs-literal">null</span>) {
+    message = <span class="hljs-string">&#x27;Введення скасовано&#x27;</span>;
+  } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (value.<span class="hljs-title function_">trim</span>() === <span class="hljs-string">&#x27;&#x27;</span>) {
+    message = <span class="hljs-string">&#x27;Ви нічого не ввели&#x27;</span>;
+  } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (<span class="hljs-title class_">Number</span>.<span class="hljs-built_in">isNaN</span>(<span class="hljs-title class_">Number</span>(value))) {
+    message = <span class="hljs-string">`«<span class="hljs-subst">${value}</span>» не є числом`</span>;
+  } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (<span class="hljs-title class_">Number</span>(value) &gt; <span class="hljs-number">0</span>) {
+    message = <span class="hljs-string">&#x27;Число додатнє&#x27;</span>;
+  } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (<span class="hljs-title class_">Number</span>(value) &lt; <span class="hljs-number">0</span>) {
+    message = <span class="hljs-string">&quot;Число від&#x27;ємне&quot;</span>;
+  } <span class="hljs-keyword">else</span> {
+    message = <span class="hljs-string">&#x27;Число дорівнює нулю&#x27;</span>;
+  }
+
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Завдання 1. Результат: <span class="hljs-subst">${message}</span>`</span>);
+  <span class="hljs-title function_">alert</span>(message);
+}</code></pre></figure>
+<h3>Результат виконання (вкладка Console)</h3>
+<figure class="shot ">
+<a href="images/lab4/console-task1.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab4/console-task1.png" alt="Console: чотири запуски завдання 1" width="1000" height="353" loading="lazy"></a>
+<figcaption>Console: чотири запуски завдання 1</figcaption>
+</figure>
+        </section>
+
+        <section class="report-section" id="task2" aria-labelledby="task2-title">
+          <h2 id="task2-title">Завдання №2. Пора року (switch)</h2>
+<p>Номер пори року перетворюється на число і перевіряється конструкцією <code>switch</code>; для неправильного номера — повідомлення про помилку. Введено 1, 3 і 7.</p>
+<h3>Програмний код з умовою (js/lesson-4.js)</h3>
+<figure class="code"><figcaption><span class="file">LR_IO-45_Syzonenko/js/lesson-4.js</span> <span class="note">завдання 2</span></figcaption><pre><code class="hljs language-javascript"><span class="hljs-comment">/* ---------------------------------------------------------------------
+   ЗАВДАННЯ 2 (непарні номери)
+   Змінна number може набувати 4 значення: &#x27;1&#x27;, &#x27;2&#x27;, &#x27;3&#x27; або &#x27;4&#x27;
+   (запитуй це значення у користувача через prompt).
+   Якщо вона має значення &#x27;1&#x27;, то у змінну result запишіть &#x27;зима&#x27;,
+   якщо має значення &#x27;2&#x27; - &#x27;весна&#x27; і так далі.
+   Розв&#x27;яжіть завдання через switch-case.
+   Не забудьте про дефолтне значення, на випадок, якщо користувач
+   введе в prompt щось інше.
+   Значення змінної result виведіть в консоль.
+   --------------------------------------------------------------------- */</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">lr4Task2</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> number = <span class="hljs-title function_">prompt</span>(<span class="hljs-string">&#x27;Завдання 2. Введіть номер пори року (1, 2, 3 або 4):&#x27;</span>);
+  <span class="hljs-keyword">let</span> result;
+
+  <span class="hljs-keyword">switch</span> (number?.<span class="hljs-title function_">trim</span>()) {
+    <span class="hljs-keyword">case</span> <span class="hljs-string">&#x27;1&#x27;</span>:
+      result = <span class="hljs-string">&#x27;зима&#x27;</span>;
+      <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> <span class="hljs-string">&#x27;2&#x27;</span>:
+      result = <span class="hljs-string">&#x27;весна&#x27;</span>;
+      <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> <span class="hljs-string">&#x27;3&#x27;</span>:
+      result = <span class="hljs-string">&#x27;літо&#x27;</span>;
+      <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> <span class="hljs-string">&#x27;4&#x27;</span>:
+      result = <span class="hljs-string">&#x27;осінь&#x27;</span>;
+      <span class="hljs-keyword">break</span>;
+    <span class="hljs-attr">default</span>:
+      result = <span class="hljs-string">&#x27;такої пори року немає, введіть 1, 2, 3 або 4&#x27;</span>;
+  }
+
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Завдання 2. number = &#x27;<span class="hljs-subst">${number}</span>&#x27;, result = &#x27;<span class="hljs-subst">${result}</span>&#x27;`</span>);
+  <span class="hljs-title function_">alert</span>(result);
+}</code></pre></figure>
+<h3>Результат виконання (вкладка Console)</h3>
+<figure class="shot ">
+<a href="images/lab4/console-task2.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab4/console-task2.png" alt="Console: завдання 2" width="1000" height="221" loading="lazy"></a>
+<figcaption>Console: завдання 2</figcaption>
+</figure>
+        </section>
+
+        <section class="report-section" id="task3" aria-labelledby="task3-title">
+          <h2 id="task3-title">Завдання №3. Логін і пароль</h2>
+<p>Перевірено чотири сценарії: правильний пароль Admin, неправильний пароль User, невідомий логін, скасування вводу (Cancel).</p>
+<h3>Програмний код з умовою (js/lesson-4.js)</h3>
+<figure class="code"><figcaption><span class="file">LR_IO-45_Syzonenko/js/lesson-4.js</span> <span class="note">завдання 3</span></figcaption><pre><code class="hljs language-javascript"><span class="hljs-comment">/* ---------------------------------------------------------------------
+   ЗАВДАННЯ 3 (непарні номери)
+   Є Admin та User, з відповідними паролями. (Об&#x27;явити, проініціалізувати)
+   Написати програмний код, який запитуватиме у користувача логін
+   (використати prompt) і виводить результат в консоль браузера,
+   використовуючи шаблонний рядок.
+   Після цього додайте перевірку введеного користувачем значення:
+   - якщо відвідувач вводить &quot;Admin&quot;, то prompt запитує пароль.
+     У випадку вдалої ідентифікації в alert вивести «Hello, Admin»;
+   - якщо нічого не ввели або натиснули Cancel, то вивести в alert
+     рядок &quot;Cancelled&quot;;
+   - в іншому випадку вивести в alert рядок &quot;I don&#x27;t know you&quot;.
+   Те ж саме виконати з User.
+   --------------------------------------------------------------------- */</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">lr4Task3</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> <span class="hljs-variable constant_">ADMIN_LOGIN</span> = <span class="hljs-string">&#x27;Admin&#x27;</span>;
+  <span class="hljs-keyword">const</span> <span class="hljs-variable constant_">ADMIN_PASSWORD</span> = <span class="hljs-string">&#x27;admin123&#x27;</span>;
+  <span class="hljs-keyword">const</span> <span class="hljs-variable constant_">USER_LOGIN</span> = <span class="hljs-string">&#x27;User&#x27;</span>;
+  <span class="hljs-keyword">const</span> <span class="hljs-variable constant_">USER_PASSWORD</span> = <span class="hljs-string">&#x27;user123&#x27;</span>;
+
+  <span class="hljs-keyword">const</span> login = <span class="hljs-title function_">prompt</span>(<span class="hljs-string">&#x27;Завдання 3. Введіть логін:&#x27;</span>);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Завдання 3. Введений логін: <span class="hljs-subst">${login}</span>`</span>);
+
+  <span class="hljs-keyword">let</span> message;
+  <span class="hljs-keyword">if</span> (login === <span class="hljs-literal">null</span> || login.<span class="hljs-title function_">trim</span>() === <span class="hljs-string">&#x27;&#x27;</span>) {
+    message = <span class="hljs-string">&#x27;Cancelled&#x27;</span>;
+  } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (login === <span class="hljs-variable constant_">ADMIN_LOGIN</span> || login === <span class="hljs-variable constant_">USER_LOGIN</span>) {
+    <span class="hljs-keyword">const</span> password = <span class="hljs-title function_">prompt</span>(<span class="hljs-string">`Введіть пароль для <span class="hljs-subst">${login}</span>:`</span>);
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Завдання 3. Пароль введено: <span class="hljs-subst">${password === <span class="hljs-literal">null</span> ? <span class="hljs-string">&#x27;ні (Cancel)&#x27;</span> : <span class="hljs-string">&#x27;так&#x27;</span>}</span>`</span>);
+    <span class="hljs-keyword">const</span> correctPassword = login === <span class="hljs-variable constant_">ADMIN_LOGIN</span> ? <span class="hljs-variable constant_">ADMIN_PASSWORD</span> : <span class="hljs-variable constant_">USER_PASSWORD</span>;
+
+    <span class="hljs-keyword">if</span> (password === <span class="hljs-literal">null</span> || password === <span class="hljs-string">&#x27;&#x27;</span>) {
+      message = <span class="hljs-string">&#x27;Cancelled&#x27;</span>;
+    } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (password === correctPassword) {
+      message = <span class="hljs-string">`Hello, <span class="hljs-subst">${login}</span>`</span>;
+    } <span class="hljs-keyword">else</span> {
+      message = <span class="hljs-string">&#x27;Wrong password&#x27;</span>;
+    }
+  } <span class="hljs-keyword">else</span> {
+    message = <span class="hljs-string">&quot;I don&#x27;t know you&quot;</span>;
+  }
+
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Завдання 3. Результат: <span class="hljs-subst">${message}</span>`</span>);
+  <span class="hljs-title function_">alert</span>(message);
+}</code></pre></figure>
+<h3>Результат виконання (вкладка Console)</h3>
+<figure class="shot ">
+<a href="images/lab4/console-task3.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab4/console-task3.png" alt="Console: завдання 3" width="1000" height="397" loading="lazy"></a>
+<figcaption>Console: завдання 3</figcaption>
+</figure>
+        </section>
+
+        <section class="report-section" id="task4" aria-labelledby="task4-title">
+          <h2 id="task4-title">Завдання №4. makeTransaction</h2>
+<h3>Програмний код з умовою (js/lesson-4.js)</h3>
+<figure class="code"><figcaption><span class="file">LR_IO-45_Syzonenko/js/lesson-4.js</span> <span class="note">завдання 4</span></figcaption><pre><code class="hljs language-javascript"><span class="hljs-comment">/* ---------------------------------------------------------------------
+   ЗАВДАННЯ 4 (непарні номери)
+   Станція з продажу ремонтних дроїдів.
+   Оголоси функцію makeTransaction, яка очікує два параметри, значення
+   яких будуть задаватися під час її виклику:
+   • quantity — перший параметр, число, що містить кількість замовлених дроїдів
+   • pricePerDroid — другий параметр, число, що містить вартість одного дроїда
+   Напиши код функції так, щоб вона повертала рядок з повідомленням про
+   покупку ремонтних дроїдів: &quot;You ordered &lt;quantity&gt; droids worth
+   &lt;totalPrice&gt; credits!&quot;, де:
+   • &lt;quantity&gt; — це кількість замовлених дроїдів
+   • &lt;totalPrice&gt; — це загальна вартість замовлення, тобто вартість усіх
+     замовлених дроїдів
+   --------------------------------------------------------------------- */</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">makeTransaction</span>(<span class="hljs-params">quantity, pricePerDroid</span>) {
+  <span class="hljs-keyword">const</span> totalPrice = quantity * pricePerDroid;
+  <span class="hljs-keyword">return</span> <span class="hljs-string">`You ordered <span class="hljs-subst">${quantity}</span> droids worth <span class="hljs-subst">${totalPrice}</span> credits!`</span>;
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">lr4Task4</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;Завдання 4. makeTransaction&#x27;</span>);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">makeTransaction</span>(<span class="hljs-number">5</span>, <span class="hljs-number">3000</span>));  <span class="hljs-comment">// You ordered 5 droids worth 15000 credits!</span>
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">makeTransaction</span>(<span class="hljs-number">3</span>, <span class="hljs-number">1000</span>));  <span class="hljs-comment">// You ordered 3 droids worth 3000 credits!</span>
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">makeTransaction</span>(<span class="hljs-number">10</span>, <span class="hljs-number">500</span>));  <span class="hljs-comment">// You ordered 10 droids worth 5000 credits!</span>
+}</code></pre></figure>
+<h3>Результат виконання (вкладка Console)</h3>
+<figure class="shot ">
+<a href="images/lab4/console-task4.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab4/console-task4.png" alt="Console: завдання 4" width="1000" height="199" loading="lazy"></a>
+<figcaption>Console: завдання 4</figcaption>
+</figure>
+        </section>
+
+        <section class="report-section" id="task5" aria-labelledby="task5-title">
+          <h2 id="task5-title">Завдання №5. checkForSpam</h2>
+<h3>Програмний код з умовою (js/lesson-4.js)</h3>
+<figure class="code"><figcaption><span class="file">LR_IO-45_Syzonenko/js/lesson-4.js</span> <span class="note">завдання 5</span></figcaption><pre><code class="hljs language-javascript"><span class="hljs-comment">/* ---------------------------------------------------------------------
+   ЗАВДАННЯ 5 (непарні номери)
+   Функція checkForSpam(message) приймає рядок (параметр message),
+   перевіряє його на вміст заборонених слів spam і sale, і повертає
+   результат перевірки. Слова в рядку параметра message можуть бути в
+   довільному регістрі, наприклад SPAM або sAlE.
+   Доповни код функції таким чином, що:
+   • Якщо знайдено заборонене слово (spam або sale), то функція повертає буль true
+   • Якщо в рядку відсутні заборонені слова, функція повертає буль false
+   --------------------------------------------------------------------- */</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">checkForSpam</span>(<span class="hljs-params">message</span>) {
+  <span class="hljs-keyword">const</span> text = message.<span class="hljs-title function_">toLowerCase</span>();
+  <span class="hljs-keyword">return</span> text.<span class="hljs-title function_">includes</span>(<span class="hljs-string">&#x27;spam&#x27;</span>) || text.<span class="hljs-title function_">includes</span>(<span class="hljs-string">&#x27;sale&#x27;</span>);
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">lr4Task5</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;Завдання 5. checkForSpam&#x27;</span>);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">checkForSpam</span>(<span class="hljs-string">&#x27;Latest technology news&#x27;</span>));            <span class="hljs-comment">// false</span>
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">checkForSpam</span>(<span class="hljs-string">&#x27;JavaScript weekly newsletter&#x27;</span>));      <span class="hljs-comment">// false</span>
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">checkForSpam</span>(<span class="hljs-string">&#x27;Get best sale offers now!&#x27;</span>));         <span class="hljs-comment">// true</span>
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">checkForSpam</span>(<span class="hljs-string">&#x27;Amazing SalE, only tonight!&#x27;</span>));       <span class="hljs-comment">// true</span>
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">checkForSpam</span>(<span class="hljs-string">&#x27;Trust me, this is not a spam message&#x27;</span>)); <span class="hljs-comment">// true</span>
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">checkForSpam</span>(<span class="hljs-string">&#x27;[SPAM] How to earn fast money?&#x27;</span>));    <span class="hljs-comment">// true</span>
+}</code></pre></figure>
+<h3>Результат виконання (вкладка Console)</h3>
+<figure class="shot ">
+<a href="images/lab4/console-task5.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab4/console-task5.png" alt="Console: завдання 5" width="1000" height="260" loading="lazy"></a>
+<figcaption>Console: завдання 5</figcaption>
+</figure>
+        </section>
+
+        <section class="report-section" id="task6" aria-labelledby="task6-title">
+          <h2 id="task6-title">Завдання №6. filterArray</h2>
+<h3>Програмний код з умовою (js/lesson-4.js)</h3>
+<figure class="code"><figcaption><span class="file">LR_IO-45_Syzonenko/js/lesson-4.js</span> <span class="note">завдання 6</span></figcaption><pre><code class="hljs language-javascript"><span class="hljs-comment">/* ---------------------------------------------------------------------
+   ЗАВДАННЯ 6 (непарні номери)
+   Напиши функцію filterArray(numbers, value), яка приймає масив чисел
+   (numbers) та значення (value) як параметри. Функція повинна повертати
+   новий масив лише тих чисел із масиву numbers, які більші за значення value.
+   Усередині функції:
+   • Створи порожній масив, у який будеш додавати підходящі числа.
+   • Використай цикл для ітерації кожного елемента масиву numbers.
+   • Використовуй умовний оператор if усередині циклу для перевірки
+     кожного елемента и додавання до свого масиву.
+   Поверни свій новий масив з підходящими числами як результат.
+   --------------------------------------------------------------------- */</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">filterArray</span>(<span class="hljs-params">numbers, value</span>) {
+  <span class="hljs-keyword">const</span> result = [];
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; numbers.<span class="hljs-property">length</span>; i += <span class="hljs-number">1</span>) {
+    <span class="hljs-keyword">if</span> (numbers[i] &gt; value) {
+      result.<span class="hljs-title function_">push</span>(numbers[i]);
+    }
+  }
+  <span class="hljs-keyword">return</span> result;
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">lr4Task6</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;Завдання 6. filterArray&#x27;</span>);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">filterArray</span>([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>], <span class="hljs-number">3</span>));          <span class="hljs-comment">// [4, 5]</span>
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">filterArray</span>([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>], <span class="hljs-number">4</span>));          <span class="hljs-comment">// [5]</span>
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">filterArray</span>([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>], <span class="hljs-number">5</span>));          <span class="hljs-comment">// []</span>
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">filterArray</span>([<span class="hljs-number">12</span>, <span class="hljs-number">24</span>, <span class="hljs-number">8</span>, <span class="hljs-number">41</span>, <span class="hljs-number">76</span>], <span class="hljs-number">38</span>));     <span class="hljs-comment">// [41, 76]</span>
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">filterArray</span>([<span class="hljs-number">12</span>, <span class="hljs-number">24</span>, <span class="hljs-number">8</span>, <span class="hljs-number">41</span>, <span class="hljs-number">76</span>], <span class="hljs-number">20</span>));     <span class="hljs-comment">// [24, 41, 76]</span>
+}</code></pre></figure>
+<h3>Результат виконання (вкладка Console)</h3>
+<figure class="shot ">
+<a href="images/lab4/console-task6.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab4/console-task6.png" alt="Console: завдання 6" width="1000" height="238" loading="lazy"></a>
+<figcaption>Console: завдання 6</figcaption>
+</figure>
+        </section>
+
+        <section class="report-section" id="task7" aria-labelledby="task7-title">
+          <h2 id="task7-title">Завдання №7. Варіант 5: мінімум і максимум, сортування вибором</h2>
+<p>Довжину масиву вводить користувач (тут — 10), елементи — випадкові цілі від −50 до 50. Номер елемента = індекс + 1, тому перший елемент має непарний номер.</p>
+<h3>Програмний код з умовою (js/lesson-4.js)</h3>
+<details class="code">
+<summary>LR_IO-45_Syzonenko/js/lesson-4.js · 76 рядків · завдання 7</summary>
+<pre><code class="hljs language-javascript"><span class="hljs-comment">/* ---------------------------------------------------------------------
+   ЗАВДАННЯ 7, ВАРІАНТ 5
+   1. Створити одновимірний масив, кількість елементів якого задана
+      користувачем. Визначити максимальне та мінімальне значення серед
+      елементів із парними та непарними номерами. Застосувати функції.
+   2. Упорядкувати масив у порядку зменшення методом вибору.
+      Надрукувати вхідний та вихідний масив. Застосувати функції.
+
+   Номер елемента = індекс + 1 (перший елемент має номер 1, тобто непарний).
+   --------------------------------------------------------------------- */</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">readArrayLength</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> answer = <span class="hljs-title function_">prompt</span>(<span class="hljs-string">&#x27;Завдання 7. Скільки елементів у масиві? (від 2 до 30)&#x27;</span>, <span class="hljs-string">&#x27;10&#x27;</span>);
+  <span class="hljs-keyword">if</span> (answer === <span class="hljs-literal">null</span>) <span class="hljs-keyword">return</span> <span class="hljs-literal">null</span>;
+  <span class="hljs-keyword">const</span> length = <span class="hljs-title class_">Number</span>(answer);
+  <span class="hljs-keyword">if</span> (!<span class="hljs-title class_">Number</span>.<span class="hljs-title function_">isInteger</span>(length) || length &lt; <span class="hljs-number">2</span> || length &gt; <span class="hljs-number">30</span>) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;Потрібне ціле число від 2 до 30&#x27;</span>);
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">null</span>;
+  }
+  <span class="hljs-keyword">return</span> length;
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">createRandomArray</span>(<span class="hljs-params">length, min = -<span class="hljs-number">50</span>, max = <span class="hljs-number">50</span></span>) {
+  <span class="hljs-keyword">const</span> array = [];
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; length; i += <span class="hljs-number">1</span>) {
+    array.<span class="hljs-title function_">push</span>(<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">floor</span>(<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">random</span>() * (max - min + <span class="hljs-number">1</span>)) + min);
+  }
+  <span class="hljs-keyword">return</span> array;
+}
+
+<span class="hljs-comment">// Мінімум і максимум серед елементів, номер яких має задану парність</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">findMinMaxByNumber</span>(<span class="hljs-params">array, isEvenNumber</span>) {
+  <span class="hljs-keyword">let</span> min = <span class="hljs-title class_">Infinity</span>;
+  <span class="hljs-keyword">let</span> max = -<span class="hljs-title class_">Infinity</span>;
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; array.<span class="hljs-property">length</span>; i += <span class="hljs-number">1</span>) {
+    <span class="hljs-keyword">const</span> number = i + <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">if</span> ((number % <span class="hljs-number">2</span> === <span class="hljs-number">0</span>) === isEvenNumber) {
+      <span class="hljs-keyword">if</span> (array[i] &lt; min) min = array[i];
+      <span class="hljs-keyword">if</span> (array[i] &gt; max) max = array[i];
+    }
+  }
+  <span class="hljs-keyword">return</span> { min, max };
+}
+
+<span class="hljs-comment">// Сортування вибором за спаданням: на кожному кроці шукаємо найбільший</span>
+<span class="hljs-comment">// елемент у невпорядкованій частині і ставимо його на позицію i</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">selectionSortDesc</span>(<span class="hljs-params">source</span>) {
+  <span class="hljs-keyword">const</span> array = [...source];             <span class="hljs-comment">// вхідний масив не змінюємо</span>
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; array.<span class="hljs-property">length</span> - <span class="hljs-number">1</span>; i += <span class="hljs-number">1</span>) {
+    <span class="hljs-keyword">let</span> maxIndex = i;
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> j = i + <span class="hljs-number">1</span>; j &lt; array.<span class="hljs-property">length</span>; j += <span class="hljs-number">1</span>) {
+      <span class="hljs-keyword">if</span> (array[j] &gt; array[maxIndex]) maxIndex = j;
+    }
+    <span class="hljs-keyword">if</span> (maxIndex !== i) {
+      [array[i], array[maxIndex]] = [array[maxIndex], array[i]];
+    }
+  }
+  <span class="hljs-keyword">return</span> array;
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">lr4Task7</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> length = <span class="hljs-title function_">readArrayLength</span>();
+  <span class="hljs-keyword">if</span> (length === <span class="hljs-literal">null</span>) {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;Завдання 7. Введення скасовано&#x27;</span>);
+    <span class="hljs-keyword">return</span>;
+  }
+
+  <span class="hljs-keyword">const</span> array = <span class="hljs-title function_">createRandomArray</span>(length);
+  <span class="hljs-keyword">const</span> even = <span class="hljs-title function_">findMinMaxByNumber</span>(array, <span class="hljs-literal">true</span>);
+  <span class="hljs-keyword">const</span> odd = <span class="hljs-title function_">findMinMaxByNumber</span>(array, <span class="hljs-literal">false</span>);
+  <span class="hljs-keyword">const</span> sorted = <span class="hljs-title function_">selectionSortDesc</span>(array);
+
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Завдання 7. Вхідний масив (<span class="hljs-subst">${length}</span> ел.): [<span class="hljs-subst">${array.join(<span class="hljs-string">&#x27;, &#x27;</span>)}</span>]`</span>);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Елементи з непарними номерами: min = <span class="hljs-subst">${odd.min}</span>, max = <span class="hljs-subst">${odd.max}</span>`</span>);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Елементи з парними номерами:   min = <span class="hljs-subst">${even.min}</span>, max = <span class="hljs-subst">${even.max}</span>`</span>);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Після сортування вибором за спаданням: [<span class="hljs-subst">${sorted.join(<span class="hljs-string">&#x27;, &#x27;</span>)}</span>]`</span>);
+}</code></pre>
+</details>
+<h3>Результат виконання (вкладка Console)</h3>
+<figure class="shot ">
+<a href="images/lab4/console-task7.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab4/console-task7.png" alt="Console: завдання 7, варіант 5" width="1000" height="194" loading="lazy"></a>
+<figcaption>Console: завдання 7, варіант 5</figcaption>
+</figure>
+        </section>
+
+        <section class="report-section" id="task8" aria-labelledby="task8-title">
+          <h2 id="task8-title">Завдання №8. Двовимірний масив</h2>
+<p>Від'ємне число для заміни вводиться через <code>prompt()</code> (тут — −7).</p>
+<h3>Програмний код з умовою (js/lesson-4.js)</h3>
+<figure class="code"><figcaption><span class="file">LR_IO-45_Syzonenko/js/lesson-4.js</span> <span class="note">завдання 8</span></figcaption><pre><code class="hljs language-javascript"><span class="hljs-comment">/* ---------------------------------------------------------------------
+   ЗАВДАННЯ 8 (непарні номери)
+   Є двовимірний масив додатніх і від&#x27;ємних чисел. (об&#x27;явити,
+   проініціалізувати генератором випадкових чисел). Вивести у Console браузера.
+   Створити два масива: масив додатніх чисел і масив від&#x27;ємних чисел.
+   Третій елемент у додатньому масиві заміни на від&#x27;ємне значення, яке
+   буде введено за допомогою prompt.
+   Вивести у Console браузера.
+   --------------------------------------------------------------------- */</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">createMatrix</span>(<span class="hljs-params">rows, cols</span>) {
+  <span class="hljs-keyword">const</span> matrix = [];
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> r = <span class="hljs-number">0</span>; r &lt; rows; r += <span class="hljs-number">1</span>) {
+    <span class="hljs-keyword">const</span> row = [];
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> c = <span class="hljs-number">0</span>; c &lt; cols; c += <span class="hljs-number">1</span>) {
+      <span class="hljs-keyword">let</span> value = <span class="hljs-number">0</span>;
+      <span class="hljs-keyword">while</span> (value === <span class="hljs-number">0</span>) value = <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">floor</span>(<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">random</span>() * <span class="hljs-number">41</span>) - <span class="hljs-number">20</span>;  <span class="hljs-comment">// від -20 до 20, без нуля</span>
+      row.<span class="hljs-title function_">push</span>(value);
+    }
+    matrix.<span class="hljs-title function_">push</span>(row);
+  }
+  <span class="hljs-keyword">return</span> matrix;
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">lr4Task8</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> matrix = <span class="hljs-title function_">createMatrix</span>(<span class="hljs-number">4</span>, <span class="hljs-number">5</span>);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;Завдання 8. Двовимірний масив 4×5:&#x27;</span>);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">table</span>(matrix);
+
+  <span class="hljs-keyword">const</span> positive = [];
+  <span class="hljs-keyword">const</span> negative = [];
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> row <span class="hljs-keyword">of</span> matrix) {
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> value <span class="hljs-keyword">of</span> row) {
+      <span class="hljs-keyword">if</span> (value &gt; <span class="hljs-number">0</span>) positive.<span class="hljs-title function_">push</span>(value);
+      <span class="hljs-keyword">else</span> negative.<span class="hljs-title function_">push</span>(value);
+    }
+  }
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Додатні: [<span class="hljs-subst">${positive.join(<span class="hljs-string">&#x27;, &#x27;</span>)}</span>]`</span>);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Від&#x27;ємні: [<span class="hljs-subst">${negative.join(<span class="hljs-string">&#x27;, &#x27;</span>)}</span>]`</span>);
+
+  <span class="hljs-keyword">if</span> (positive.<span class="hljs-property">length</span> &lt; <span class="hljs-number">3</span>) {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;У додатньому масиві менше трьох елементів, заміна неможлива&#x27;</span>);
+    <span class="hljs-keyword">return</span>;
+  }
+
+  <span class="hljs-keyword">const</span> answer = <span class="hljs-title function_">prompt</span>(<span class="hljs-string">&quot;Завдання 8. Введіть від&#x27;ємне число для заміни третього додатного елемента:&quot;</span>, <span class="hljs-string">&#x27;-7&#x27;</span>);
+  <span class="hljs-keyword">const</span> newValue = <span class="hljs-title class_">Number</span>(answer);
+  <span class="hljs-keyword">if</span> (answer === <span class="hljs-literal">null</span> || answer.<span class="hljs-title function_">trim</span>() === <span class="hljs-string">&#x27;&#x27;</span> || <span class="hljs-title class_">Number</span>.<span class="hljs-built_in">isNaN</span>(newValue) || newValue &gt;= <span class="hljs-number">0</span>) {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Завдання 8. «<span class="hljs-subst">${answer}</span>» не є від&#x27;ємним числом, заміну не виконано`</span>);
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Потрібно ввести від&#x27;ємне число&quot;</span>);
+    <span class="hljs-keyword">return</span>;
+  }
+
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Третій елемент <span class="hljs-subst">${positive[<span class="hljs-number">2</span>]}</span> замінено на <span class="hljs-subst">${newValue}</span>`</span>);
+  positive[<span class="hljs-number">2</span>] = newValue;
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Додатній масив після заміни: [<span class="hljs-subst">${positive.join(<span class="hljs-string">&#x27;, &#x27;</span>)}</span>]`</span>);
+}</code></pre></figure>
+<h3>Результат виконання (вкладка Console)</h3>
+<figure class="shot ">
+<a href="images/lab4/console-task8.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab4/console-task8.png" alt="Console: завдання 8" width="1000" height="361" loading="lazy"></a>
+<figcaption>Console: завдання 8</figcaption>
+</figure>
+        </section>
+
+        <section class="report-section" id="task9" aria-labelledby="task9-title">
+          <h2 id="task9-title">Завдання №9. Варіант 5: слайд-шоу</h2>
+<p>Слайд-шоу з фото міст: кнопки «Назад», «Старт/Пауза», «Далі», налаштування розміру зображення (30–100%), інтервалу автопрогравання (1–10 с) і циклічного перегляду. Без циклу показ зупиняється на останньому слайді, а кнопки на краях вимикаються. Кнопки працюють через делегування на контейнері <code>#slideshow</code>.</p>
+<p><a href="https://io45sizonenkoartem.github.io/LR_IO-45_Syzonenko/" target="_blank" rel="noopener">Відкрити сторінку з завданнями</a></p>
+<div class="grid-2">
+<figure class="shot ">
+<a href="images/lab4/slideshow.jpg" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab4/slideshow.jpg" alt="Слайд-шоу: ручне перемикання (слайд 3 з 6)" width="870" height="776" loading="lazy"></a>
+<figcaption>Слайд-шоу: ручне перемикання (слайд 3 з 6)</figcaption>
+</figure>
+<figure class="shot ">
+<a href="images/lab4/slideshow-small.jpg" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab4/slideshow-small.jpg" alt="Розмір 60%, інтервал 1 с, автопрогравання: через 2 с показано слайд 5" width="870" height="552" loading="lazy"></a>
+<figcaption>Розмір 60%, інтервал 1 с, автопрогравання: через 2 с показано слайд 5</figcaption>
+</figure>
+</div>
+<h3>HTML-розмітка</h3>
+<figure class="code"><figcaption><span class="file">LR_IO-45_Syzonenko/index.html</span></figcaption><pre><code class="hljs language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;slideshow&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;slideshow&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">figure</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;slide-frame&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;slide-image&quot;</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;images/kyiv-sofia.jpg&quot;</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">&quot;&quot;</span> <span class="hljs-attr">width</span>=<span class="hljs-string">&quot;960&quot;</span> <span class="hljs-attr">height</span>=<span class="hljs-string">&quot;640&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">figcaption</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;slide-caption&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span> <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;slide-counter&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">figcaption</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">figure</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;slide-buttons&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">data-action</span>=<span class="hljs-string">&quot;prev&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Попередній слайд&quot;</span>&gt;</span>‹ Назад<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">data-action</span>=<span class="hljs-string">&quot;play&quot;</span>&gt;</span>Старт<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">data-action</span>=<span class="hljs-string">&quot;next&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Наступний слайд&quot;</span>&gt;</span>Далі ›<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">form</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;slide-settings&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">label</span>&gt;</span>Розмір зображення: <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;size-value&quot;</span>&gt;</span>100%<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;range&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;size&quot;</span> <span class="hljs-attr">min</span>=<span class="hljs-string">&quot;30&quot;</span> <span class="hljs-attr">max</span>=<span class="hljs-string">&quot;100&quot;</span> <span class="hljs-attr">step</span>=<span class="hljs-string">&quot;5&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;100&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">label</span>&gt;</span>Інтервал: <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;interval-value&quot;</span>&gt;</span>3 с<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;range&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;interval&quot;</span> <span class="hljs-attr">min</span>=<span class="hljs-string">&quot;1&quot;</span> <span class="hljs-attr">max</span>=<span class="hljs-string">&quot;10&quot;</span> <span class="hljs-attr">step</span>=<span class="hljs-string">&quot;1&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;3&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;checkbox&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;checkbox&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;loop&quot;</span> <span class="hljs-attr">checked</span>&gt;</span> Циклічний перегляд<span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">form</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code></pre></figure>
+<h3>Програмний код з умовою</h3>
+<details class="code">
+<summary>LR_IO-45_Syzonenko/js/lesson-4.js · 83 рядків · завдання 9</summary>
+<pre><code class="hljs language-javascript"><span class="hljs-comment">/* ---------------------------------------------------------------------
+   ЗАВДАННЯ 9, ВАРІАНТ 5. Слайд-шоу
+   Реалізувати можливість перегляду зображень за таймером, врахувати
+   можливість налаштування розміру зображень, циклічність перегляду, а
+   також часу між переключеннями.
+
+   Розмітка слайд-шоу знаходиться в index.html (секція #slideshow).
+   --------------------------------------------------------------------- */</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">setupSlideshow</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> root = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;#slideshow&#x27;</span>);
+  <span class="hljs-keyword">if</span> (!root) <span class="hljs-keyword">return</span>;
+
+  <span class="hljs-keyword">const</span> slides = [
+    { <span class="hljs-attr">src</span>: <span class="hljs-string">&#x27;images/kyiv-sofia.jpg&#x27;</span>, <span class="hljs-attr">caption</span>: <span class="hljs-string">&#x27;Київ. Софійський собор&#x27;</span> },
+    { <span class="hljs-attr">src</span>: <span class="hljs-string">&#x27;images/lviv-opera.jpg&#x27;</span>, <span class="hljs-attr">caption</span>: <span class="hljs-string">&#x27;Львів. Оперний театр&#x27;</span> },
+    { <span class="hljs-attr">src</span>: <span class="hljs-string">&#x27;images/odesa-stairs.jpg&#x27;</span>, <span class="hljs-attr">caption</span>: <span class="hljs-string">&#x27;Одеса. Потьомкінські сходи&#x27;</span> },
+    { <span class="hljs-attr">src</span>: <span class="hljs-string">&#x27;images/kharkiv-sobor.jpg&#x27;</span>, <span class="hljs-attr">caption</span>: <span class="hljs-string">&#x27;Харків. Благовіщенський собор&#x27;</span> },
+    { <span class="hljs-attr">src</span>: <span class="hljs-string">&#x27;images/chernivtsi-residence.jpg&#x27;</span>, <span class="hljs-attr">caption</span>: <span class="hljs-string">&#x27;Чернівці. Резиденція митрополитів&#x27;</span> },
+    { <span class="hljs-attr">src</span>: <span class="hljs-string">&#x27;images/kamianets-fortress.jpg&#x27;</span>, <span class="hljs-attr">caption</span>: <span class="hljs-string">&quot;Кам&#x27;янець-Подільський. Стара фортеця&quot;</span> },
+  ];
+
+  <span class="hljs-keyword">const</span> image = root.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;.slide-image&#x27;</span>);
+  <span class="hljs-keyword">const</span> caption = root.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;.slide-caption&#x27;</span>);
+  <span class="hljs-keyword">const</span> counter = root.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;.slide-counter&#x27;</span>);
+  <span class="hljs-keyword">const</span> frame = root.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;.slide-frame&#x27;</span>);
+  <span class="hljs-keyword">const</span> playButton = root.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;[data-action=&quot;play&quot;]&#x27;</span>);
+  <span class="hljs-keyword">const</span> form = root.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;.slide-settings&#x27;</span>);
+
+  <span class="hljs-keyword">let</span> index = <span class="hljs-number">0</span>;
+  <span class="hljs-keyword">let</span> timerId = <span class="hljs-literal">null</span>;
+
+  <span class="hljs-keyword">const</span> <span class="hljs-title function_">show</span> = (<span class="hljs-params">newIndex</span>) =&gt; {
+    <span class="hljs-keyword">const</span> loop = form.<span class="hljs-property">loop</span>.<span class="hljs-property">checked</span>;
+    <span class="hljs-keyword">if</span> (newIndex &gt;= slides.<span class="hljs-property">length</span>) newIndex = loop ? <span class="hljs-number">0</span> : slides.<span class="hljs-property">length</span> - <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">if</span> (newIndex &lt; <span class="hljs-number">0</span>) newIndex = loop ? slides.<span class="hljs-property">length</span> - <span class="hljs-number">1</span> : <span class="hljs-number">0</span>;
+    index = newIndex;
+
+    image.<span class="hljs-property">src</span> = slides[index].<span class="hljs-property">src</span>;
+    image.<span class="hljs-property">alt</span> = slides[index].<span class="hljs-property">caption</span>;
+    caption.<span class="hljs-property">textContent</span> = slides[index].<span class="hljs-property">caption</span>;
+    counter.<span class="hljs-property">textContent</span> = <span class="hljs-string">`<span class="hljs-subst">${index + <span class="hljs-number">1</span>}</span> / <span class="hljs-subst">${slides.length}</span>`</span>;
+
+    <span class="hljs-comment">// без циклічності показ зупиняється на останньому слайді</span>
+    <span class="hljs-keyword">if</span> (!loop &amp;&amp; index === slides.<span class="hljs-property">length</span> - <span class="hljs-number">1</span>) <span class="hljs-title function_">stop</span>();
+  };
+
+  <span class="hljs-keyword">const</span> <span class="hljs-title function_">start</span> = (<span class="hljs-params"></span>) =&gt; {
+    <span class="hljs-title function_">stop</span>();
+    timerId = <span class="hljs-built_in">setInterval</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">show</span>(index + <span class="hljs-number">1</span>), <span class="hljs-title class_">Number</span>(form.<span class="hljs-property">interval</span>.<span class="hljs-property">value</span>) * <span class="hljs-number">1000</span>);
+    playButton.<span class="hljs-property">textContent</span> = <span class="hljs-string">&#x27;Пауза&#x27;</span>;
+  };
+
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">stop</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-built_in">clearInterval</span>(timerId);
+    timerId = <span class="hljs-literal">null</span>;
+    playButton.<span class="hljs-property">textContent</span> = <span class="hljs-string">&#x27;Старт&#x27;</span>;
+  }
+
+  root.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;click&#x27;</span>, <span class="hljs-function">(<span class="hljs-params">event</span>) =&gt;</span> {
+    <span class="hljs-keyword">const</span> action = event.<span class="hljs-property">target</span>.<span class="hljs-title function_">closest</span>(<span class="hljs-string">&#x27;[data-action]&#x27;</span>)?.<span class="hljs-property">dataset</span>.<span class="hljs-property">action</span>;
+    <span class="hljs-keyword">if</span> (action === <span class="hljs-string">&#x27;next&#x27;</span>) <span class="hljs-title function_">show</span>(index + <span class="hljs-number">1</span>);
+    <span class="hljs-keyword">if</span> (action === <span class="hljs-string">&#x27;prev&#x27;</span>) <span class="hljs-title function_">show</span>(index - <span class="hljs-number">1</span>);
+    <span class="hljs-keyword">if</span> (action === <span class="hljs-string">&#x27;play&#x27;</span>) {
+      <span class="hljs-keyword">if</span> (timerId) {
+        <span class="hljs-title function_">stop</span>();
+      } <span class="hljs-keyword">else</span> {
+        <span class="hljs-keyword">if</span> (!form.<span class="hljs-property">loop</span>.<span class="hljs-property">checked</span> &amp;&amp; index === slides.<span class="hljs-property">length</span> - <span class="hljs-number">1</span>) <span class="hljs-title function_">show</span>(<span class="hljs-number">0</span>);
+        <span class="hljs-title function_">start</span>();
+      }
+    }
+  });
+
+  form.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;input&#x27;</span>, <span class="hljs-function">() =&gt;</span> {
+    frame.<span class="hljs-property">style</span>.<span class="hljs-property">width</span> = <span class="hljs-string">`<span class="hljs-subst">${form.size.value}</span>%`</span>;
+    root.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;.size-value&#x27;</span>).<span class="hljs-property">textContent</span> = <span class="hljs-string">`<span class="hljs-subst">${form.size.value}</span>%`</span>;
+    root.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;.interval-value&#x27;</span>).<span class="hljs-property">textContent</span> = <span class="hljs-string">`<span class="hljs-subst">${form.interval.value}</span> с`</span>;
+    <span class="hljs-keyword">if</span> (timerId) <span class="hljs-title function_">start</span>();                 <span class="hljs-comment">// новий інтервал застосовуємо одразу</span>
+  });
+
+  <span class="hljs-title function_">show</span>(<span class="hljs-number">0</span>);
+}
+
+<span class="hljs-title function_">setupSlideshow</span>();</code></pre>
+</details>
+        </section>
+
+        <section class="report-section" id="task10" aria-labelledby="task10-title">
+          <h2 id="task10-title">Завдання №10. Вікно авторизації з перевіркою даних</h2>
+<p>У WEB-застосунку «Мандри Україною» кнопка «Увійти» відкриває модальне вікно <code>&lt;dialog&gt;</code> з вкладками «Вхід» і «Реєстрація». Перевірка виконується JavaScript під час надсилання форми (атрибут <code>novalidate</code> вимикає вбудовані підказки браузера):</p>
+<ul>
+  <li>ім'я — 2–40 літер (українські або латинські), без цифр;</li>
+  <li>email — формат <code>name@example.com</code>;</li>
+  <li>пароль — щонайменше 8 символів, хоча б одна літера і одна цифра; повтор пароля має збігатися;</li>
+  <li>під час реєстрації email не може повторюватися; під час входу перевіряється пара email + пароль.</li>
+</ul>
+<p>Помилки показуються під кожним полем, поле отримує <code>aria-invalid="true"</code>, фокус переходить на перше неправильне поле. Користувачі зберігаються в localStorage, пароль — у вигляді хешу SHA-256 (Web Crypto API), а не відкритим текстом. Після входу кнопка в шапці показує «Вийти (ім'я)».</p>
+<div class="grid-2">
+<figure class="shot ">
+<a href="images/lab4/app-auth-errors.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab4/app-auth-errors.png" alt="Помилки перевірки під полями форми реєстрації" width="1280" height="900" loading="lazy"></a>
+<figcaption>Помилки перевірки під полями форми реєстрації</figcaption>
+</figure>
+<figure class="shot ">
+<a href="images/lab4/app-auth-done.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab4/app-auth-done.png" alt="Після успішної реєстрації: «Вийти (Артем)» у шапці" width="1280" height="110" loading="lazy"></a>
+<figcaption>Після успішної реєстрації: «Вийти (Артем)» у шапці</figcaption>
+</figure>
+</div>
+<figure class="code"><figcaption><span class="file">appWEB/index.html</span></figcaption><pre><code class="hljs language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">dialog</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;modal auth-modal&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;auth-modal&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Авторизація&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;modal-close&quot;</span> <span class="hljs-attr">data-close</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Закрити&quot;</span>&gt;</span><span class="hljs-symbol">&amp;times;</span><span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;tabs&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;tab active&quot;</span> <span class="hljs-attr">data-tab</span>=<span class="hljs-string">&quot;login&quot;</span>&gt;</span>Вхід<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;tab&quot;</span> <span class="hljs-attr">data-tab</span>=<span class="hljs-string">&quot;register&quot;</span>&gt;</span>Реєстрація<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">form</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;auth-form&quot;</span> <span class="hljs-attr">novalidate</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">data-register</span> <span class="hljs-attr">hidden</span>&gt;</span>Ім&#x27;я
+      <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;text&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;name&quot;</span> <span class="hljs-attr">autocomplete</span>=<span class="hljs-string">&quot;name&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;error&quot;</span> <span class="hljs-attr">data-error</span>=<span class="hljs-string">&quot;name&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">label</span>&gt;</span>Електронна пошта
+      <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;email&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;email&quot;</span> <span class="hljs-attr">autocomplete</span>=<span class="hljs-string">&quot;email&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;error&quot;</span> <span class="hljs-attr">data-error</span>=<span class="hljs-string">&quot;email&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">label</span>&gt;</span>Пароль
+      <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;password&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;password&quot;</span> <span class="hljs-attr">autocomplete</span>=<span class="hljs-string">&quot;current-password&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;error&quot;</span> <span class="hljs-attr">data-error</span>=<span class="hljs-string">&quot;password&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">data-register</span> <span class="hljs-attr">hidden</span>&gt;</span>Повторіть пароль
+      <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;password&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;confirm&quot;</span> <span class="hljs-attr">autocomplete</span>=<span class="hljs-string">&quot;new-password&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;error&quot;</span> <span class="hljs-attr">data-error</span>=<span class="hljs-string">&quot;confirm&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;submit&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-primary&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;auth-submit&quot;</span>&gt;</span>Увійти<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">form</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">dialog</span>&gt;</span></code></pre></figure>
+<figure class="code"><figcaption><span class="file">appWEB/js/validation.js</span></figcaption><pre><code class="hljs language-javascript"><span class="hljs-comment">// Перевірка даних форм. Кожна функція повертає текст помилки або порожній рядок.</span>
+
+<span class="hljs-keyword">const</span> <span class="hljs-variable constant_">EMAIL_PATTERN</span> = <span class="hljs-regexp">/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/</span>;
+<span class="hljs-keyword">const</span> <span class="hljs-variable constant_">NAME_PATTERN</span> = <span class="hljs-regexp">/^[A-Za-zА-Яа-яІіЇїЄєҐґ&#x27; -]{2,40}$/</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> rules = {
+  <span class="hljs-attr">name</span>: <span class="hljs-function">(<span class="hljs-params">value</span>) =&gt;</span> {
+    <span class="hljs-keyword">if</span> (!value) <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;Вкажіть ім&#x27;я&quot;</span>;
+    <span class="hljs-keyword">if</span> (!<span class="hljs-variable constant_">NAME_PATTERN</span>.<span class="hljs-title function_">test</span>(value)) <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;Від 2 до 40 літер, без цифр&quot;</span>;
+    <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;&#x27;</span>;
+  },
+  <span class="hljs-attr">email</span>: <span class="hljs-function">(<span class="hljs-params">value</span>) =&gt;</span> {
+    <span class="hljs-keyword">if</span> (!value) <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;Вкажіть електронну пошту&#x27;</span>;
+    <span class="hljs-keyword">if</span> (!<span class="hljs-variable constant_">EMAIL_PATTERN</span>.<span class="hljs-title function_">test</span>(value)) <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;Формат: name@example.com&#x27;</span>;
+    <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;&#x27;</span>;
+  },
+  <span class="hljs-attr">password</span>: <span class="hljs-function">(<span class="hljs-params">value</span>) =&gt;</span> {
+    <span class="hljs-keyword">if</span> (!value) <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;Вкажіть пароль&#x27;</span>;
+    <span class="hljs-keyword">if</span> (value.<span class="hljs-property">length</span> &lt; <span class="hljs-number">8</span>) <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;Щонайменше 8 символів&#x27;</span>;
+    <span class="hljs-keyword">if</span> (!<span class="hljs-regexp">/\d/</span>.<span class="hljs-title function_">test</span>(value) || !<span class="hljs-regexp">/[A-Za-zА-Яа-яІіЇїЄєҐґ]/</span>.<span class="hljs-title function_">test</span>(value)) <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;Потрібні і літери, і цифри&#x27;</span>;
+    <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;&#x27;</span>;
+  },
+};
+
+<span class="hljs-comment">// Показує помилки під полями форми; повертає true, якщо помилок немає</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">showErrors</span>(<span class="hljs-params">form, errors</span>) {
+  <span class="hljs-keyword">let</span> isValid = <span class="hljs-literal">true</span>;
+  form.<span class="hljs-title function_">querySelectorAll</span>(<span class="hljs-string">&#x27;[data-error]&#x27;</span>).<span class="hljs-title function_">forEach</span>(<span class="hljs-function">(<span class="hljs-params">span</span>) =&gt;</span> {
+    <span class="hljs-keyword">const</span> message = errors[span.<span class="hljs-property">dataset</span>.<span class="hljs-property">error</span>] || <span class="hljs-string">&#x27;&#x27;</span>;
+    <span class="hljs-keyword">const</span> input = form.<span class="hljs-property">elements</span>[span.<span class="hljs-property">dataset</span>.<span class="hljs-property">error</span>];
+    span.<span class="hljs-property">textContent</span> = message;
+    input.<span class="hljs-property">classList</span>.<span class="hljs-title function_">toggle</span>(<span class="hljs-string">&#x27;invalid&#x27;</span>, <span class="hljs-title class_">Boolean</span>(message));
+    input.<span class="hljs-title function_">setAttribute</span>(<span class="hljs-string">&#x27;aria-invalid&#x27;</span>, <span class="hljs-title class_">String</span>(<span class="hljs-title class_">Boolean</span>(message)));
+    <span class="hljs-keyword">if</span> (message &amp;&amp; isValid) {
+      input.<span class="hljs-title function_">focus</span>();
+      isValid = <span class="hljs-literal">false</span>;
+    }
+  });
+  <span class="hljs-keyword">return</span> isValid;
+}</code></pre></figure>
+<details class="code">
+<summary>appWEB/js/auth.js · 126 рядків</summary>
+<pre><code class="hljs language-javascript"><span class="hljs-comment">// Вікно авторизації: вхід і реєстрація з перевіркою даних.</span>
+<span class="hljs-comment">// Сервера немає, тому користувачі зберігаються в localStorage.</span>
+<span class="hljs-comment">// Пароль не зберігається у відкритому вигляді: лише його SHA-256 хеш.</span>
+
+<span class="hljs-keyword">import</span> { load, save, remove } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./storage.js&#x27;</span>;
+<span class="hljs-keyword">import</span> { rules, showErrors } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./validation.js&#x27;</span>;
+
+<span class="hljs-keyword">const</span> <span class="hljs-variable constant_">USERS_KEY</span> = <span class="hljs-string">&#x27;mandry-users&#x27;</span>;
+<span class="hljs-keyword">const</span> <span class="hljs-variable constant_">SESSION_KEY</span> = <span class="hljs-string">&#x27;mandry-session&#x27;</span>;
+
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">hashPassword</span>(<span class="hljs-params">email, password</span>) {
+  <span class="hljs-keyword">const</span> bytes = <span class="hljs-keyword">new</span> <span class="hljs-title class_">TextEncoder</span>().<span class="hljs-title function_">encode</span>(<span class="hljs-string">`<span class="hljs-subst">${email}</span>:<span class="hljs-subst">${password}</span>`</span>);
+  <span class="hljs-keyword">const</span> digest = <span class="hljs-keyword">await</span> crypto.<span class="hljs-property">subtle</span>.<span class="hljs-title function_">digest</span>(<span class="hljs-string">&#x27;SHA-256&#x27;</span>, bytes);
+  <span class="hljs-keyword">return</span> [...<span class="hljs-keyword">new</span> <span class="hljs-title class_">Uint8Array</span>(digest)].<span class="hljs-title function_">map</span>(<span class="hljs-function">(<span class="hljs-params">byte</span>) =&gt;</span> byte.<span class="hljs-title function_">toString</span>(<span class="hljs-number">16</span>).<span class="hljs-title function_">padStart</span>(<span class="hljs-number">2</span>, <span class="hljs-string">&#x27;0&#x27;</span>)).<span class="hljs-title function_">join</span>(<span class="hljs-string">&#x27;&#x27;</span>);
+}
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">setupAuth</span>(<span class="hljs-params">{ showToast }</span>) {
+  <span class="hljs-keyword">const</span> dialog = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;#auth-modal&#x27;</span>);
+  <span class="hljs-keyword">const</span> form = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;#auth-form&#x27;</span>);
+  <span class="hljs-keyword">const</span> openButton = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;#auth-open&#x27;</span>);
+  <span class="hljs-keyword">const</span> submitButton = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;#auth-submit&#x27;</span>);
+  <span class="hljs-keyword">let</span> mode = <span class="hljs-string">&#x27;login&#x27;</span>;
+
+  <span class="hljs-keyword">const</span> <span class="hljs-title function_">getUser</span> = (<span class="hljs-params"></span>) =&gt; <span class="hljs-title function_">load</span>(<span class="hljs-variable constant_">SESSION_KEY</span>, <span class="hljs-literal">null</span>);
+
+  <span class="hljs-keyword">const</span> <span class="hljs-title function_">updateHeader</span> = (<span class="hljs-params"></span>) =&gt; {
+    <span class="hljs-keyword">const</span> user = <span class="hljs-title function_">getUser</span>();
+    openButton.<span class="hljs-property">textContent</span> = user ? <span class="hljs-string">`Вийти (<span class="hljs-subst">${user.name}</span>)`</span> : <span class="hljs-string">&#x27;Увійти&#x27;</span>;
+  };
+
+  <span class="hljs-keyword">const</span> <span class="hljs-title function_">setMode</span> = (<span class="hljs-params">newMode</span>) =&gt; {
+    mode = newMode;
+    dialog.<span class="hljs-title function_">querySelectorAll</span>(<span class="hljs-string">&#x27;.tab&#x27;</span>).<span class="hljs-title function_">forEach</span>(<span class="hljs-function">(<span class="hljs-params">tab</span>) =&gt;</span> {
+      tab.<span class="hljs-property">classList</span>.<span class="hljs-title function_">toggle</span>(<span class="hljs-string">&#x27;active&#x27;</span>, tab.<span class="hljs-property">dataset</span>.<span class="hljs-property">tab</span> === mode);
+    });
+    form.<span class="hljs-title function_">querySelectorAll</span>(<span class="hljs-string">&#x27;[data-register]&#x27;</span>).<span class="hljs-title function_">forEach</span>(<span class="hljs-function">(<span class="hljs-params">field</span>) =&gt;</span> {
+      field.<span class="hljs-property">hidden</span> = mode === <span class="hljs-string">&#x27;login&#x27;</span>;
+    });
+    form.<span class="hljs-property">password</span>.<span class="hljs-property">autocomplete</span> = mode === <span class="hljs-string">&#x27;login&#x27;</span> ? <span class="hljs-string">&#x27;current-password&#x27;</span> : <span class="hljs-string">&#x27;new-password&#x27;</span>;
+    submitButton.<span class="hljs-property">textContent</span> = mode === <span class="hljs-string">&#x27;login&#x27;</span> ? <span class="hljs-string">&#x27;Увійти&#x27;</span> : <span class="hljs-string">&#x27;Зареєструватися&#x27;</span>;
+    <span class="hljs-title function_">showErrors</span>(form, {});
+  };
+
+  <span class="hljs-keyword">const</span> <span class="hljs-title function_">open</span> = (<span class="hljs-params">message</span>) =&gt; {
+    form.<span class="hljs-title function_">reset</span>();
+    <span class="hljs-title function_">setMode</span>(<span class="hljs-string">&#x27;login&#x27;</span>);
+    dialog.<span class="hljs-title function_">showModal</span>();
+    <span class="hljs-keyword">if</span> (message) <span class="hljs-title function_">showToast</span>(message);
+  };
+
+  <span class="hljs-keyword">const</span> <span class="hljs-title function_">validate</span> = (<span class="hljs-params"></span>) =&gt; {
+    <span class="hljs-keyword">const</span> values = <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">fromEntries</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">FormData</span>(form));
+    <span class="hljs-keyword">const</span> email = values.<span class="hljs-property">email</span>.<span class="hljs-title function_">trim</span>().<span class="hljs-title function_">toLowerCase</span>();
+    <span class="hljs-keyword">const</span> errors = {
+      <span class="hljs-attr">email</span>: rules.<span class="hljs-title function_">email</span>(email),
+      <span class="hljs-attr">password</span>: rules.<span class="hljs-title function_">password</span>(values.<span class="hljs-property">password</span>),
+    };
+    <span class="hljs-keyword">if</span> (mode === <span class="hljs-string">&#x27;register&#x27;</span>) {
+      errors.<span class="hljs-property">name</span> = rules.<span class="hljs-title function_">name</span>(values.<span class="hljs-property">name</span>.<span class="hljs-title function_">trim</span>());
+      <span class="hljs-keyword">if</span> (values.<span class="hljs-property">confirm</span> !== values.<span class="hljs-property">password</span>) errors.<span class="hljs-property">confirm</span> = <span class="hljs-string">&#x27;Паролі не збігаються&#x27;</span>;
+    }
+    <span class="hljs-keyword">return</span> { <span class="hljs-attr">values</span>: { ...values, email, <span class="hljs-attr">name</span>: values.<span class="hljs-property">name</span>.<span class="hljs-title function_">trim</span>() }, errors };
+  };
+
+  form.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;submit&#x27;</span>, <span class="hljs-title function_">async</span> (event) =&gt; {
+    event.<span class="hljs-title function_">preventDefault</span>();
+    <span class="hljs-keyword">const</span> { values, errors } = <span class="hljs-title function_">validate</span>();
+    <span class="hljs-keyword">if</span> (!<span class="hljs-title function_">showErrors</span>(form, errors)) <span class="hljs-keyword">return</span>;
+
+    <span class="hljs-keyword">const</span> users = <span class="hljs-title function_">load</span>(<span class="hljs-variable constant_">USERS_KEY</span>, []);
+    <span class="hljs-keyword">const</span> user = users.<span class="hljs-title function_">find</span>(<span class="hljs-function">(<span class="hljs-params">entry</span>) =&gt;</span> entry.<span class="hljs-property">email</span> === values.<span class="hljs-property">email</span>);
+    <span class="hljs-keyword">const</span> hash = <span class="hljs-keyword">await</span> <span class="hljs-title function_">hashPassword</span>(values.<span class="hljs-property">email</span>, values.<span class="hljs-property">password</span>);
+
+    <span class="hljs-keyword">if</span> (mode === <span class="hljs-string">&#x27;register&#x27;</span>) {
+      <span class="hljs-keyword">if</span> (user) {
+        <span class="hljs-title function_">showErrors</span>(form, { <span class="hljs-attr">email</span>: <span class="hljs-string">&#x27;Цю пошту вже зареєстровано&#x27;</span> });
+        <span class="hljs-keyword">return</span>;
+      }
+      users.<span class="hljs-title function_">push</span>({ <span class="hljs-attr">name</span>: values.<span class="hljs-property">name</span>, <span class="hljs-attr">email</span>: values.<span class="hljs-property">email</span>, hash });
+      <span class="hljs-title function_">save</span>(<span class="hljs-variable constant_">USERS_KEY</span>, users);
+      <span class="hljs-title function_">save</span>(<span class="hljs-variable constant_">SESSION_KEY</span>, { <span class="hljs-attr">name</span>: values.<span class="hljs-property">name</span>, <span class="hljs-attr">email</span>: values.<span class="hljs-property">email</span> });
+      <span class="hljs-title function_">showToast</span>(<span class="hljs-string">`Вітаємо, <span class="hljs-subst">${values.name}</span>! Обліковий запис створено.`</span>);
+    } <span class="hljs-keyword">else</span> {
+      <span class="hljs-keyword">if</span> (!user || user.<span class="hljs-property">hash</span> !== hash) {
+        <span class="hljs-title function_">showErrors</span>(form, { <span class="hljs-attr">password</span>: <span class="hljs-string">&#x27;Неправильна пошта або пароль&#x27;</span> });
+        <span class="hljs-keyword">return</span>;
+      }
+      <span class="hljs-title function_">save</span>(<span class="hljs-variable constant_">SESSION_KEY</span>, { <span class="hljs-attr">name</span>: user.<span class="hljs-property">name</span>, <span class="hljs-attr">email</span>: user.<span class="hljs-property">email</span> });
+      <span class="hljs-title function_">showToast</span>(<span class="hljs-string">`З поверненням, <span class="hljs-subst">${user.name}</span>!`</span>);
+    }
+
+    dialog.<span class="hljs-title function_">close</span>();
+    <span class="hljs-title function_">updateHeader</span>();
+  });
+
+  <span class="hljs-comment">// перевірка поля одразу після виходу з нього</span>
+  form.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;focusout&#x27;</span>, <span class="hljs-function">(<span class="hljs-params">event</span>) =&gt;</span> {
+    <span class="hljs-keyword">const</span> field = event.<span class="hljs-property">target</span>.<span class="hljs-property">name</span>;
+    <span class="hljs-keyword">if</span> (!field || !event.<span class="hljs-property">target</span>.<span class="hljs-property">value</span>) <span class="hljs-keyword">return</span>;
+    <span class="hljs-keyword">const</span> { errors } = <span class="hljs-title function_">validate</span>();
+    <span class="hljs-keyword">const</span> span = form.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">`[data-error=&quot;<span class="hljs-subst">${field}</span>&quot;]`</span>);
+    <span class="hljs-keyword">if</span> (span) {
+      span.<span class="hljs-property">textContent</span> = errors[field] || <span class="hljs-string">&#x27;&#x27;</span>;
+      event.<span class="hljs-property">target</span>.<span class="hljs-property">classList</span>.<span class="hljs-title function_">toggle</span>(<span class="hljs-string">&#x27;invalid&#x27;</span>, <span class="hljs-title class_">Boolean</span>(errors[field]));
+    }
+  });
+
+  dialog.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;.tabs&#x27;</span>).<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;click&#x27;</span>, <span class="hljs-function">(<span class="hljs-params">event</span>) =&gt;</span> {
+    <span class="hljs-keyword">const</span> tab = event.<span class="hljs-property">target</span>.<span class="hljs-title function_">closest</span>(<span class="hljs-string">&#x27;.tab&#x27;</span>);
+    <span class="hljs-keyword">if</span> (tab) <span class="hljs-title function_">setMode</span>(tab.<span class="hljs-property">dataset</span>.<span class="hljs-property">tab</span>);
+  });
+
+  openButton.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;click&#x27;</span>, <span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-keyword">if</span> (<span class="hljs-title function_">getUser</span>()) {
+      <span class="hljs-title function_">remove</span>(<span class="hljs-variable constant_">SESSION_KEY</span>);
+      <span class="hljs-title function_">updateHeader</span>();
+      <span class="hljs-title function_">showToast</span>(<span class="hljs-string">&#x27;Ви вийшли з облікового запису&#x27;</span>);
+    } <span class="hljs-keyword">else</span> {
+      <span class="hljs-title function_">open</span>();
+    }
+  });
+
+  <span class="hljs-title function_">updateHeader</span>();
+  <span class="hljs-keyword">return</span> { <span class="hljs-attr">isLoggedIn</span>: <span class="hljs-function">() =&gt;</span> <span class="hljs-title class_">Boolean</span>(<span class="hljs-title function_">getUser</span>()), <span class="hljs-attr">requestLogin</span>: open };
+}</code></pre>
+</details>
+        </section>
+
+        <section class="report-section" id="conclusions" aria-labelledby="conclusions-title">
+          <h2 id="conclusions-title">Висновки</h2>
+<p>Під час лабораторної роботи я створив окремий репозиторій для JS-завдань і підключив файл сценарію до HTML-документа тегом <code>&lt;script&gt;</code>. Виконав завдання на введення даних (<code>prompt</code>), виведення (<code>alert</code>, <code>console.log</code>), розгалуження (<code>if…else</code>, <code>switch</code>, тернарний оператор) і шаблонні рядки.</p>
+<p>Написав функції з параметрами і поверненням результату (<code>makeTransaction</code>, <code>checkForSpam</code>, <code>filterArray</code>), опрацював одновимірні та двовимірні масиви: пошук мінімуму і максимуму серед елементів з парними й непарними номерами, сортування методом вибору за спаданням, заміну елементів.</p>
+<p>Зробив слайд-шоу з налаштуваннями (варіант 5): робота з DOM, таймерами <code>setInterval</code>/<code>clearInterval</code> і делегуванням подій. У власному застосунку реалізував вікно авторизації з перевіркою введених даних, повідомленнями про помилки і безпечним збереженням пароля у вигляді хешу.</p>
+        </section>
+
+        <section class="report-section" id="questions" aria-labelledby="questions-title">
+          <h2 id="questions-title">Контрольні питання</h2>
+<dl class="answers">
+  <dt>1. Основні способи підключення JavaScript до HTML-документа?</dt>
+  <dd>Вбудований код у тезі <code>&lt;script&gt;…&lt;/script&gt;</code>; зовнішній файл <code>&lt;script src="js/lesson-4.js"&gt;</code> (з атрибутами <code>defer</code>, <code>async</code> або <code>type="module"</code>); обробники в атрибутах подій (<code>onclick</code>) — застарілий спосіб.</dd>
+  <dt>2. Для чого використовується тег &lt;script&gt;?</dt>
+  <dd>Він вбудовує або підключає сценарій, який браузер виконує. <code>defer</code> відкладає виконання до побудови DOM, <code>type="module"</code> вмикає модулі <code>import</code>/<code>export</code>.</dd>
+  <dt>3. Які типи даних підтримує JavaScript?</dt>
+  <dd>Примітиви: <code>number</code>, <code>bigint</code>, <code>string</code>, <code>boolean</code>, <code>undefined</code>, <code>null</code>, <code>symbol</code>; складний тип — <code>object</code> (масиви, функції, дати теж об'єкти).</dd>
+  <dt>4. Що таке змінна і які ключові слова використовуються для її оголошення?</dt>
+  <dd>Змінна — іменоване сховище значення. Оголошення: <code>const</code> (не можна перепризначити), <code>let</code> (можна), <code>var</code> (застарілий, функціональна область видимості).</dd>
+  <dt>5. Що таке шаблонні рядки і як вони створюються?</dt>
+  <dd>Рядки у зворотних лапках <code>&#96;…&#96;</code>, які підтримують підстановку виразів <code>${…}</code> і перенесення рядків.</dd>
+  <dt>6. Для чого використовуються зворотні лапки?</dt>
+  <dd>Щоб створити шаблонний рядок: вставляти значення без конкатенації і писати багаторядковий текст (наприклад, HTML-розмітку карток).</dd>
+  <dt>7. Як підставляються значення змінних і виразів?</dt>
+  <dd>Конструкцією <code>${вираз}</code>: <code>&#96;Разом: ${price * qty} грн&#96;</code>. Вираз обчислюється і перетворюється на рядок.</dd>
+  <dt>8. Що таке оператори і які їх категорії?</dt>
+  <dd>Символи дій над операндами: арифметичні (<code>+ - * / % **</code>), присвоєння (<code>= += -=</code>), порівняння (<code>=== !== &lt; &gt;</code>), логічні (<code>&amp;&amp; || !</code>, <code>??</code>), тернарний (<code>?:</code>), рядкова конкатенація, <code>typeof</code>, інкремент/декремент.</dd>
+  <dt>9. Пріоритет арифметичних операторів?</dt>
+  <dd>Спочатку дужки, потім унарні оператори, піднесення до степеня <code>**</code>, далі <code>* / %</code>, потім <code>+ -</code>; оператори одного пріоритету виконуються зліва направо (крім <code>**</code> — справа наліво).</dd>
+  <dt>10. Для чого круглі дужки у виразах?</dt>
+  <dd>Вони змінюють порядок обчислень: вираз у дужках обчислюється першим, <code>(2 + 3) * 4 = 20</code>, а <code>2 + 3 * 4 = 14</code>. Також покращують читабельність.</dd>
+  <dt>11. Що таке масив і як його оголосити?</dt>
+  <dd>Впорядкована колекція значень з індексами: <code>const cities = ['Київ', 'Львів'];</code> або <code>new Array(5)</code>.</dd>
+  <dt>12. Як отримати елемент за індексом?</dt>
+  <dd><code>cities[0]</code>; останній — <code>cities[cities.length - 1]</code> або <code>cities.at(-1)</code>.</dd>
+  <dt>13. З якого числа починається індексація?</dt>
+  <dd>З нуля.</dd>
+  <dt>14. Як визначити кількість елементів?</dt>
+  <dd>Властивістю <code>length</code>.</dd>
+  <dt>15. Способи додавання і видалення елементів?</dt>
+  <dd><code>push</code>/<code>pop</code> (кінець), <code>unshift</code>/<code>shift</code> (початок), <code>splice</code> (будь-де), присвоєння за індексом, оператор розпилення <code>[...arr, x]</code>, <code>filter</code> для видалення з новим масивом.</dd>
+  <dt>16. Для чого push() і pop()?</dt>
+  <dd><code>push()</code> додає елементи в кінець і повертає нову довжину; <code>pop()</code> видаляє останній елемент і повертає його.</dd>
+  <dt>17. Відмінність shift() і unshift()?</dt>
+  <dd><code>shift()</code> видаляє перший елемент і повертає його; <code>unshift()</code> додає елементи на початок і повертає нову довжину.</dd>
+  <dt>18. Призначення slice() і splice()?</dt>
+  <dd><code>slice(start, end)</code> повертає копію частини масиву, не змінюючи оригінал; <code>splice(start, count, ...items)</code> змінює сам масив: видаляє, замінює або вставляє елементи.</dd>
+  <dt>19. Для чого indexOf() і includes()?</dt>
+  <dd><code>indexOf()</code> повертає індекс першого входження або −1; <code>includes()</code> повертає <code>true</code>/<code>false</code> — чи є елемент у масиві.</dd>
+  <dt>20. Що таке функція і її призначення?</dt>
+  <dd>Іменований блок коду, який можна викликати багато разів з різними аргументами. Функції усувають повторення і розбивають програму на зрозумілі частини.</dd>
+  <dt>21. Способи оголошення функцій?</dt>
+  <dd>Function Declaration <code>function f() {}</code>, Function Expression <code>const f = function () {}</code>, стрілкова функція <code>const f = () =&gt; {}</code>, методи об'єктів і класів.</dd>
+  <dt>22. Параметри та аргументи?</dt>
+  <dd>Параметри — імена в оголошенні функції (<code>quantity</code>, <code>pricePerDroid</code>); аргументи — конкретні значення, передані під час виклику (<code>makeTransaction(5, 3000)</code>).</dd>
+  <dt>23. Для чого оператор return?</dt>
+  <dd>Він завершує функцію і повертає значення в місце виклику; без нього функція повертає <code>undefined</code>.</dd>
+  <dt>24. Стрілкова функція і особливості синтаксису?</dt>
+  <dd><code>(a, b) =&gt; a + b</code>: коротший запис, неявне повернення без фігурних дужок, немає власного <code>this</code> і <code>arguments</code>, не може бути конструктором.</dd>
+  <dt>25. Область видимості змінних?</dt>
+  <dd>Частина коду, де змінна доступна: глобальна, функціональна, блокова (для <code>let</code>/<code>const</code> — усередині <code>{}</code>). Внутрішні області бачать зовнішні, але не навпаки.</dd>
+  <dt>26. Різниця між Function Expression і Function Declaration?</dt>
+  <dd>Declaration піднімається (hoisting) і доступна до місця оголошення; Expression створюється лише тоді, коли виконання доходить до рядка присвоєння.</dd>
+  <dt>27. Що таке callback-функція?</dt>
+  <dd>Функція, яку передають як аргумент іншій функції, щоб та викликала її пізніше: обробники подій, <code>setTimeout</code>, методи <code>forEach</code>/<code>filter</code>.</dd>
+  <dt>28. Переваги функцій і методів масивів?</dt>
+  <dd>Код коротший і зрозуміліший, менше помилок з індексами, легко повторно використовувати і тестувати, методи не змінюють вихідний масив (<code>map</code>, <code>filter</code>, <code>slice</code>).</dd>
+</dl>
+        </section>
+      <nav class="pager" aria-label="Перехід між розділами" hidden>
+        <button type="button" data-step="-1">← Попередній розділ</button>
+        <button type="button" data-step="1">Наступний розділ →</button>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="report-footer">
+    <p>&copy; 2026 Сизоненко Артем, група ІО-45, ФІОТ, КПІ ім. Ігоря Сікорського</p>
+    <p><a href="https://github.com/IO45SizonenkoArtem/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026" target="_blank" rel="noopener">Репозиторій звіту</a> · <a href="https://io45sizonenkoartem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">WEB-застосунок</a> · <a href="https://io45sizonenkoartem.github.io/IO-45_INDEPENDENT-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">Самостійні роботи</a></p>
+  </footer>
+
+  <dialog class="zoom-dialog" id="zoom-dialog" aria-label="Зображення у повному розмірі">
+    <button type="button" class="zoom-close" aria-label="Закрити">×</button>
+    <img src="" alt="">
+  </dialog>
+</body>
+</html>

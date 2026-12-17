@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+<title>Галерея — сітка</title>
+<rect width="1200" height="900" fill="#fffdf7"/>
+<g id="Вкладки завдань">
+<rect x="24" y="24" width="170" height="34" rx="17" fill="#4e75ff" stroke="none" stroke-width="2"/>
+<text x="109" y="46" font-family="Golos Text, Arial, sans-serif" font-size="13" font-weight="400" fill="#ffffff" text-anchor="middle">Завдання 1. Галерея</text>
+<rect x="204" y="24" width="160" height="34" rx="17" fill="#ffffff" stroke="#c8cbe0" stroke-width="1"/>
+<text x="284" y="46" font-family="Golos Text, Arial, sans-serif" font-size="13" font-weight="400" fill="#1d2433" text-anchor="middle">Завдання 2. Форма</text>
+</g>
+<text x="24" y="100" font-family="Golos Text, Arial, sans-serif" font-size="28" font-weight="700" fill="#1d2433" text-anchor="start">Галерея: міста України</text>
+<text x="24" y="128" font-family="Golos Text, Arial, sans-serif" font-size="15" font-weight="400" fill="#6c6c80" text-anchor="start">Натисніть на фото, щоб відкрити велике зображення</text>
+<g id="ul.gallery (3 колонки, проміжок 24px)">
+<g id="gallery-item 1">
+<rect x="24" y="156" width="368" height="245.33333333333334" rx="6" fill="#c9d6e8" stroke="none" stroke-width="2"/>
+<path d="M24 401.33333333333337L152.79999999999998 266.4L244.79999999999998 340L300 303.2L392 401.33333333333337Z" fill="#aebfd8"/>
+<circle cx="300" cy="229.6" r="19.62666666666667" fill="#e9eef6"/>
+</g>
+<g id="gallery-item 2">
+<rect x="416" y="156" width="368" height="245.33333333333334" rx="6" fill="#c9d6e8" stroke="none" stroke-width="2"/>
+<path d="M416 401.33333333333337L544.8 266.4L636.8 340L692 303.2L784 401.33333333333337Z" fill="#aebfd8"/>
+<circle cx="692" cy="229.6" r="19.62666666666667" fill="#e9eef6"/>
+</g>
+<g id="gallery-item 3">
+<rect x="808" y="156" width="368" height="245.33333333333334" rx="6" fill="#c9d6e8" stroke="none" stroke-width="2"/>
+<path d="M808 401.33333333333337L936.8 266.4L1028.8 340L1084 303.2L1176 401.33333333333337Z" fill="#aebfd8"/>
+<circle cx="1084" cy="229.6" r="19.62666666666667" fill="#e9eef6"/>
+</g>
+<g id="gallery-item 4">
+<rect x="24" y="425.33333333333337" width="368" height="245.33333333333334" rx="6" fill="#c9d6e8" stroke="none" stroke-width="2"/>
+<path d="M24 670.6666666666667L152.79999999999998 535.7333333333333L244.79999999999998 609.3333333333334L300 572.5333333333333L392 670.6666666666667Z" fill="#aebfd8"/>
+<circle cx="300" cy="498.9333333333334" r="19.62666666666667" fill="#e9eef6"/>
+</g>
+<g id="gallery-item 5">
+<rect x="416" y="425.33333333333337" width="368" height="245.33333333333334" rx="6" fill="#c9d6e8" stroke="none" stroke-width="2"/>
+<path d="M416 670.6666666666667L544.8 535.7333333333333L636.8 609.3333333333334L692 572.5333333333333L784 670.6666666666667Z" fill="#aebfd8"/>
+<circle cx="692" cy="498.9333333333334" r="19.62666666666667" fill="#e9eef6"/>
+</g>
+<g id="gallery-item 6">
+<rect x="808" y="425.33333333333337" width="368" height="245.33333333333334" rx="6" fill="#c9d6e8" stroke="none" stroke-width="2"/>
+<path d="M808 670.6666666666667L936.8 535.7333333333333L1028.8 609.3333333333334L1084 572.5333333333333L1176 670.6666666666667Z" fill="#aebfd8"/>
+<circle cx="1084" cy="498.9333333333334" r="19.62666666666667" fill="#e9eef6"/>
+</g>
+</g>
+</svg>

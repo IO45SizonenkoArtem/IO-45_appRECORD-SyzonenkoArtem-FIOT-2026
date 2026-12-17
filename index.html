@@ -3,92 +3,88 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Звіти з лабораторних робіт | Syzonenko Artem, ІО-45</title>
+  <title>ЛР №1. HTML-документ. GitHub. Бізнес-логіка. Теги | Звіти Сизоненко А.О., ІО-45</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/report.css">
+  <link rel="stylesheet" href="css/media.css">
+  <script src="js/report.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#output">До змісту</a>
 
-  <header>
-    <table width="100%" cellpadding="6">
-      <tr>
-        <td align="center">
-          <h1>ЗВІТИ З ЛАБОРАТОРНИХ РОБІТ</h1>
-          <h2>з дисципліни «WEB-орієнтовані технології. Frontend розробки»</h2>
-          <p><b>Виконавець:</b> студент групи ІО-45 Сизоненко Артем Олександрович</p>
-        </td>
-        <td width="130" align="center">
-          <img src="images/photo.svg" alt="Фото студента" width="110" height="130">
-        </td>
-      </tr>
-    </table>
-
-    <nav>
-      <table border="1" cellpadding="6" cellspacing="4" width="100%">
-        <tr>
-          <td align="center" bgcolor="#ffe680"><a href="index.html"><b>Лабораторна робота №1</b></a></td>
-          <td align="center">Лабораторна робота №2</td>
-          <td align="center">Лабораторна робота №3</td>
-          <td align="center">Лабораторна робота №4</td>
-          <td align="center">Лабораторна робота №5</td>
-          <td align="center">Лабораторна робота №6</td>
-          <td align="center">Лабораторна робота №7</td>
-          <td align="center">Лабораторна робота №8</td>
-          <td align="center">Лабораторна робота №9</td>
-        </tr>
-      </table>
-    </nav>
+  <header class="report-header">
+    <div class="report-title">
+      <h1>Звіти з лабораторних робіт</h1>
+      <p class="discipline">з дисципліни «WEB-орієнтовані технології. Frontend розробки»</p>
+      <p class="author"><span>Виконавець:</span> студент групи ІО-45 <b>Сизоненко Артем Олександрович</b></p>
+    </div>
+    <figure class="student-photo">
+      <img src="images/photo.svg" alt="Фото студента" width="110" height="130">
+      <figcaption>ФОТО студента</figcaption>
+    </figure>
   </header>
 
-  <table width="100%" cellpadding="10">
-    <tr>
-      <!-- Ліве меню розділів -->
-      <td width="260" valign="top">
-        <nav>
-          <ul>
-            <li><a href="#theme">Тема, мета, місце розташування сайту і звіту</a></li>
-            <li><a href="#domain">Опис предметного середовища. Опис бізнес-логіки</a></li>
-            <li><a href="#structure">Структура документа</a>
-              <ul>
-                <li><a href="#code-table">HTML-код таблиці</a></li>
-                <li><a href="#code-image">HTML-код зображення</a></li>
-                <li><a href="#code-form">HTML-код форми</a></li>
-                <li><a href="#code-lists">HTML-код списків</a></li>
-              </ul>
-            </li>
-            <li><a href="#main-page">Головна сторінка WEB-застосунку</a></li>
-            <li><a href="#main-code">Код головної сторінки WEB-застосунку</a></li>
-            <li><a href="#conclusions">Висновки</a></li>
-            <li><a href="#questions">Контрольні питання</a></li>
-            <li><a href="#literature">Список літератури</a></li>
-          </ul>
-        </nav>
-      </td>
+  <nav class="lab-tabs" aria-label="Лабораторні роботи">
+    <ul>
+          <li><a class="tab" href="index.html" aria-current="page">Лабораторна робота №1</a></li>
+          <li><a class="tab" href="lab2.html">Лабораторна робота №2</a></li>
+          <li><a class="tab" href="lab3.html">Лабораторна робота №3</a></li>
+          <li><a class="tab" href="lab4.html">Лабораторна робота №4</a></li>
+          <li><a class="tab" href="lab5.html">Лабораторна робота №5</a></li>
+          <li><a class="tab" href="lab6.html">Лабораторна робота №6</a></li>
+          <li><a class="tab" href="lab7.html">Лабораторна робота №7</a></li>
+          <li><span class="tab is-disabled" aria-disabled="true">Лабораторна робота №8</span></li>
+          <li><span class="tab is-disabled" aria-disabled="true">Лабораторна робота №9</span></li>
+    </ul>
+  </nav>
 
-      <!-- Місце виведення інформації -->
-      <td valign="top">
-        <main>
+  <div class="report-layout">
+    <nav class="section-menu" aria-label="Розділи лабораторної роботи №1">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="section-list">Розділи ЛР №1</button>
+      <ul id="section-list">
+          <li><a class="pill" href="#theme">Тема, мета, місце розташування</a></li>
+          <li><a class="pill" href="#domain">Предметне середовище, бізнес-логіка</a></li>
+          <li><a class="pill" href="#structure">Структура документа</a></li>
+          <li><a class="pill pill-sub" href="#code-table">HTML-код таблиці</a></li>
+          <li><a class="pill pill-sub" href="#code-image">HTML-код зображення</a></li>
+          <li><a class="pill pill-sub" href="#code-form">HTML-код форми</a></li>
+          <li><a class="pill pill-sub" href="#code-lists">HTML-код списків</a></li>
+          <li><a class="pill" href="#main-page">Головна сторінка</a></li>
+          <li><a class="pill" href="#main-code">Код головної сторінки</a></li>
+          <li><a class="pill" href="#conclusions">Висновки</a></li>
+          <li><a class="pill" href="#questions">Контрольні питання</a></li>
+          <li><a class="pill" href="#literature">Список літератури</a></li>
+      </ul>
+    </nav>
 
-          <section id="theme">
-            <h2>Лабораторна робота №1.1</h2>
-            <h3>Тема</h3>
+    <main class="output" id="output" tabindex="-1">
+      <p class="lab-label">Лабораторна робота №1. HTML-документ. GitHub. Бізнес-логіка. Теги</p>
+
+        <section class="report-section" id="theme" aria-labelledby="theme-title">
+          <h2 id="theme-title">Лабораторна робота №1. Тема, мета, місце розташування</h2>
+<h3>Тема</h3>
             <p>Теги та атрибути HTML-документа. Структурна розмітка. Git. GitHub. Робота з репозиторіями. Опис логіки власного WEB-застосунку.</p>
             <h3>Мета</h3>
             <p>Придбати практичні навички роботи з GitHub, репозиторіями, HTML-документом, таблицями, зображеннями, посиланнями, списками, формами. Створити шаблон звітного HTML-документа для відображення результатів роботи всіх лабораторних робіт.</p>
             <h3>Місце розташування</h3>
             <ul>
-              <li>Посилання на <a href="https://github.com/IO45SizonenkoArtem/IO-45_appWEB-SyzonenkoArtem-FIOT-2026" target="_blank"><b>репозиторій власного WEB-застосунку</b></a></li>
-              <li>Посилання на <a href="https://IO45SizonenkoArtem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/" target="_blank"><b>живу сторінку власного WEB-застосунку</b></a></li>
-              <li>Посилання на <a href="https://github.com/IO45SizonenkoArtem/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026" target="_blank"><b>репозиторій звітного HTML-документа</b></a></li>
-              <li>Посилання на <a href="https://IO45SizonenkoArtem.github.io/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026/" target="_blank"><b>живу сторінку звітного HTML-документа</b></a></li>
-              <li>Посилання на <a href="https://github.com/IO45SizonenkoArtem/IO-45_INDEPENDENT-SyzonenkoArtem-FIOT-2026" target="_blank"><b>репозиторій з самостійними роботами</b></a></li>
-              <li>Посилання на <a href="https://IO45SizonenkoArtem.github.io/IO-45_INDEPENDENT-SyzonenkoArtem-FIOT-2026/" target="_blank"><b>живу сторінку з самостійними роботами</b></a></li>
+              <li>Посилання на <a href="https://github.com/IO45SizonenkoArtem/IO-45_appWEB-SyzonenkoArtem-FIOT-2026" target="_blank" rel="noopener"><b>репозиторій власного WEB-застосунку</b></a></li>
+              <li>Посилання на <a href="https://IO45SizonenkoArtem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener"><b>живу сторінку власного WEB-застосунку</b></a></li>
+              <li>Посилання на <a href="https://github.com/IO45SizonenkoArtem/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026" target="_blank" rel="noopener"><b>репозиторій звітного HTML-документа</b></a></li>
+              <li>Посилання на <a href="https://IO45SizonenkoArtem.github.io/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener"><b>живу сторінку звітного HTML-документа</b></a></li>
+              <li>Посилання на <a href="https://github.com/IO45SizonenkoArtem/IO-45_INDEPENDENT-SyzonenkoArtem-FIOT-2026" target="_blank" rel="noopener"><b>репозиторій з самостійними роботами</b></a></li>
+              <li>Посилання на <a href="https://IO45SizonenkoArtem.github.io/IO-45_INDEPENDENT-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener"><b>живу сторінку з самостійними роботами</b></a></li>
             </ul>
-          </section>
+          
+<p class="note">ЛР №1 виконувалась як перший етап: чиста HTML-розмітка без CSS. Стилі застосунку і звіту додано в ЛР №2, верстку та адаптивність — у ЛР №3 (див. наступні вкладки).</p>
+        </section>
 
-          <hr>
-
-          <section id="domain">
-            <h2>Опис предметного середовища</h2>
-            <p>Предметна область — <b>внутрішній туризм в Україні</b>. Веб-застосунок «Мандри Україною» є онлайн-путівником по містах України: каталог міст і пам'яток, готові пішохідні маршрути, конструктор власного маршруту, відгуки мандрівників і заявка на індивідуальний маршрут.</p>
+        <section class="report-section" id="domain" aria-labelledby="domain-title">
+          <h2 id="domain-title">Предметне середовище, бізнес-логіка</h2>
+<p>Предметна область — <b>внутрішній туризм в Україні</b>. Веб-застосунок «Мандри Україною» є онлайн-путівником по містах України: каталог міст і пам'яток, готові пішохідні маршрути, конструктор власного маршруту, відгуки мандрівників і заявка на індивідуальний маршрут.</p>
             <p>Користувачі: гість (перегляд), зареєстрований мандрівник («Обране», власні маршрути, відгуки, заявки), адміністратор (керування контентом, модерація, обробка заявок).</p>
             <p>Основні сутності: місто, пам'ятка, маршрут, користувач, відгук, заявка.</p>
 
@@ -123,14 +119,12 @@
               <li>Безпека: HTTPS, хешовані паролі.</li>
               <li>Українська мова інтерфейсу, хостинг на GitHub Pages.</li>
             </ul>
-            <p>Повний опис: <a href="https://IO45SizonenkoArtem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/about.html" target="_blank">сторінка опису предметної області у WEB-застосунку</a>.</p>
-          </section>
+            <p>Повний опис: <a href="https://IO45SizonenkoArtem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/about.html" target="_blank" rel="noopener">сторінка опису предметної області у WEB-застосунку</a>.</p>
+        </section>
 
-          <hr>
-
-          <section id="structure">
-            <h2>Структура документа</h2>
-            <p>Головна сторінка WEB-застосунку складається з шапки (логотип, заголовок, навігація), основної частини з п'ятьма розділами та підвалу:</p>
+        <section class="report-section" id="structure" aria-labelledby="structure-title">
+          <h2 id="structure-title">Структура документа</h2>
+<p>Головна сторінка WEB-застосунку складається з шапки (логотип, заголовок, навігація), основної частини з п'ятьма розділами та підвалу:</p>
 <pre><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="uk"&gt;
 &lt;head&gt;
@@ -153,10 +147,10 @@
   &lt;footer&gt; ... &lt;/footer&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-          </section>
+        </section>
 
-          <section id="code-table">
-            <h3>HTML-код таблиці</h3>
+        <section class="report-section" id="code-table" aria-labelledby="code-table-title">
+          <h2 id="code-table-title">HTML-код таблиці</h2>
 <pre><code>&lt;table border="1" cellpadding="6" cellspacing="0"&gt;
   &lt;caption&gt;Таблиця 1. Основні відомості про міста&lt;/caption&gt;
   &lt;thead&gt;
@@ -235,10 +229,10 @@
                 <tr><td><code>&lt;colgroup&gt;</code>, <code>&lt;col&gt;</code></td><td>задають властивості для групи стовпців</td></tr>
               </tbody>
             </table>
-          </section>
+        </section>
 
-          <section id="code-image">
-            <h3>HTML-код зображення</h3>
+        <section class="report-section" id="code-image" aria-labelledby="code-image-title">
+          <h2 id="code-image-title">HTML-код зображення</h2>
 <pre><code>&lt;figure&gt;
   &lt;img src="images/kyiv.svg" alt="Київ: Софійський собор" title="Київ" width="400" height="260"&gt;
   &lt;figcaption&gt;&lt;b&gt;Київ&lt;/b&gt; — столиця з тисячолітньою історією, Софія Київська та Лавра.&lt;/figcaption&gt;
@@ -255,10 +249,10 @@
               <dt><code>srcset</code>, <code>sizes</code></dt><dd>набір файлів різного розміру для різних екранів.</dd>
             </dl>
             <p>Теги <code>&lt;figure&gt;</code> і <code>&lt;figcaption&gt;</code> групують зображення з його підписом.</p>
-          </section>
+        </section>
 
-          <section id="code-form">
-            <h3>HTML-код форми</h3>
+        <section class="report-section" id="code-form" aria-labelledby="code-form-title">
+          <h2 id="code-form-title">HTML-код форми</h2>
 <pre><code>&lt;form action="#" method="post"&gt;
   &lt;fieldset&gt;
     &lt;legend&gt;Контактні дані&lt;/legend&gt;
@@ -333,10 +327,10 @@
               <li><code>&lt;textarea rows cols&gt;</code> — багаторядкове поле.</li>
               <li><code>&lt;button type="submit|reset"&gt;</code> — надсилання та очищення форми.</li>
             </ul>
-          </section>
+        </section>
 
-          <section id="code-lists">
-            <h3>HTML-код списків</h3>
+        <section class="report-section" id="code-lists" aria-labelledby="code-lists-title">
+          <h2 id="code-lists-title">HTML-код списків</h2>
 <pre><code>&lt;h3&gt;Покроковий план&lt;/h3&gt;
 &lt;ol&gt;
   &lt;li&gt;Оберіть місто або кілька міст у каталозі.&lt;/li&gt;
@@ -375,21 +369,17 @@
               <li>Списки можна вкладати один в одного: новий <code>&lt;ul&gt;</code> або <code>&lt;ol&gt;</code> розміщується всередині <code>&lt;li&gt;</code>.</li>
               <li><code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code>, <code>&lt;dd&gt;</code> — список визначень (термін і його опис).</li>
             </ul>
-          </section>
+        </section>
 
-          <hr>
-
-          <section id="main-page">
-            <h2>Головна сторінка WEB-застосунку</h2>
-            <p>Жива сторінка: <a href="https://IO45SizonenkoArtem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/" target="_blank">Мандри Україною</a></p>
+        <section class="report-section" id="main-page" aria-labelledby="main-page-title">
+          <h2 id="main-page-title">Головна сторінка</h2>
+<p>Жива сторінка: <a href="https://IO45SizonenkoArtem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">Мандри Україною</a></p>
             <p><img src="images/main-page.png" alt="Скріншот головної сторінки WEB-застосунку" width="700"></p>
-          </section>
+        </section>
 
-          <hr>
-
-          <section id="main-code">
-            <h2>Код головної сторінки WEB-застосунку</h2>
-            <details>
+        <section class="report-section" id="main-code" aria-labelledby="main-code-title">
+          <h2 id="main-code-title">Код головної сторінки</h2>
+<details>
               <summary>Показати повний код index.html</summary>
 <pre><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="uk"&gt;
@@ -634,22 +624,18 @@
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
             </details>
-          </section>
+        </section>
 
-          <hr>
-
-          <section id="conclusions">
-            <h2>Висновки</h2>
-            <p>У ході лабораторної роботи я обрав предметну область «внутрішній туризм в Україні» і описав майбутній WEB-застосунок «Мандри Україною»: його користувачів, сутності, бізнес-логіку у вигляді сценарію, функціональні та нефункціональні вимоги.</p>
+        <section class="report-section" id="conclusions" aria-labelledby="conclusions-title">
+          <h2 id="conclusions-title">Висновки</h2>
+<p>У ході лабораторної роботи я обрав предметну область «внутрішній туризм в Україні» і описав майбутній WEB-застосунок «Мандри Україною»: його користувачів, сутності, бізнес-логіку у вигляді сценарію, функціональні та нефункціональні вимоги.</p>
             <p>Я створив репозиторії на GitHub для WEB-застосунку, самостійних робіт і звітного документа та налаштував для них GitHub Pages. На головній сторінці застосунку використав заголовки різних рівнів, зображення з підписами, таблицю з об'єднаними комірками (<code>colspan</code>, <code>rowspan</code>), нумеровані, марковані та вкладені списки, форму з різними типами полів і посилання на сторінку опису предметної області.</p>
             <p>Також створив шаблон звітного HTML-документа, який буде доповнюватися результатами наступних лабораторних робіт.</p>
-          </section>
+        </section>
 
-          <hr>
-
-          <section id="questions">
-            <h2>Контрольні питання</h2>
-            <ol>
+        <section class="report-section" id="questions" aria-labelledby="questions-title">
+          <h2 id="questions-title">Контрольні питання</h2>
+<ol>
               <li><b>Яка структура HTML-документа?</b> <code>&lt;!DOCTYPE html&gt;</code>, кореневий <code>&lt;html&gt;</code>, у ньому <code>&lt;head&gt;</code> (службова інформація: <code>&lt;meta&gt;</code>, <code>&lt;title&gt;</code>, підключення стилів) та <code>&lt;body&gt;</code> (вміст сторінки, що бачить користувач).</li>
               <li><b>Дати визначення тега.</b> Тег — це елемент розмітки в кутових дужках, який вказує браузеру, як інтерпретувати вміст. Більшість тегів парні (<code>&lt;p&gt;...&lt;/p&gt;</code>), деякі одиночні (<code>&lt;img&gt;</code>, <code>&lt;br&gt;</code>). Тег може мати атрибути, що уточнюють його властивості.</li>
               <li><b>Які теги використовуються при роботі з таблицями?</b> <code>table</code>, <code>caption</code>, <code>thead</code>, <code>tbody</code>, <code>tfoot</code>, <code>tr</code>, <code>th</code>, <code>td</code>, <code>colgroup</code>, <code>col</code>.</li>
@@ -657,30 +643,33 @@
               <li><b>Які теги використовуються при роботі зі списками?</b> <code>ol</code>, <code>ul</code>, <code>li</code>, а для списків визначень <code>dl</code>, <code>dt</code>, <code>dd</code>.</li>
               <li><b>Перерахувати засоби опису таблиць в HTML.</b> Структурні теги (<code>table</code>, <code>tr</code>, <code>th</code>, <code>td</code>), групування рядків (<code>thead</code>, <code>tbody</code>, <code>tfoot</code>) і стовпців (<code>colgroup</code>, <code>col</code>), підпис <code>caption</code>, об'єднання комірок <code>colspan</code>/<code>rowspan</code>, атрибути оформлення <code>border</code>, <code>cellpadding</code>, <code>cellspacing</code>, <code>width</code>, <code>align</code> (оформлення сьогодні роблять через CSS).</li>
             </ol>
-          </section>
+        </section>
 
-          <hr>
-
-          <section id="literature">
-            <h2>Список літератури</h2>
-            <ol>
-              <li>HTML Підручник. w3schools.com українською. <a href="https://w3schoolsua.github.io/html/index.html" target="_blank">https://w3schoolsua.github.io/html/index.html</a></li>
-              <li>HTML Довідник тегів. <a href="https://w3schoolsua.github.io/tags/index.html" target="_blank">https://w3schoolsua.github.io/tags/index.html</a></li>
-              <li>Український веб-довідник. <a href="https://css.in.ua/" target="_blank">https://css.in.ua/</a></li>
-              <li>Довідник по HTML тегам. <a href="https://css.in.ua/html/tags" target="_blank">https://css.in.ua/html/tags</a></li>
-              <li>Learn to Code. W3Schools. <a href="https://www.w3schools.com/" target="_blank">https://www.w3schools.com/</a></li>
+        <section class="report-section" id="literature" aria-labelledby="literature-title">
+          <h2 id="literature-title">Список літератури</h2>
+<ol>
+              <li>HTML Підручник. w3schools.com українською. <a href="https://w3schoolsua.github.io/html/index.html" target="_blank" rel="noopener">https://w3schoolsua.github.io/html/index.html</a></li>
+              <li>HTML Довідник тегів. <a href="https://w3schoolsua.github.io/tags/index.html" target="_blank" rel="noopener">https://w3schoolsua.github.io/tags/index.html</a></li>
+              <li>Український веб-довідник. <a href="https://css.in.ua/" target="_blank" rel="noopener">https://css.in.ua/</a></li>
+              <li>Довідник по HTML тегам. <a href="https://css.in.ua/html/tags" target="_blank" rel="noopener">https://css.in.ua/html/tags</a></li>
+              <li>Learn to Code. W3Schools. <a href="https://www.w3schools.com/" target="_blank" rel="noopener">https://www.w3schools.com/</a></li>
             </ol>
-          </section>
+        </section>
+      <nav class="pager" aria-label="Перехід між розділами" hidden>
+        <button type="button" data-step="-1">← Попередній розділ</button>
+        <button type="button" data-step="1">Наступний розділ →</button>
+      </nav>
+    </main>
+  </div>
 
-        </main>
-      </td>
-    </tr>
-  </table>
-
-  <hr>
-  <footer>
-    <p>&copy; 2026 Сизоненко Артем, група ІО-45, ФІОТ, КПІ ім. Ігоря Сікорського. <a href="#theme">Нагору</a></p>
+  <footer class="report-footer">
+    <p>&copy; 2026 Сизоненко Артем, група ІО-45, ФІОТ, КПІ ім. Ігоря Сікорського</p>
+    <p><a href="https://github.com/IO45SizonenkoArtem/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026" target="_blank" rel="noopener">Репозиторій звіту</a> · <a href="https://io45sizonenkoartem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">WEB-застосунок</a> · <a href="https://io45sizonenkoartem.github.io/IO-45_INDEPENDENT-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">Самостійні роботи</a></p>
   </footer>
 
+  <dialog class="zoom-dialog" id="zoom-dialog" aria-label="Зображення у повному розмірі">
+    <button type="button" class="zoom-close" aria-label="Закрити">×</button>
+    <img src="" alt="">
+  </dialog>
 </body>
 </html>

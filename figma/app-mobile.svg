@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="1500" viewBox="0 0 390 1500">
+<title>Мандри Україною — mobile</title>
+<rect width="390" height="1500" fill="#fffdf7"/>
+<g id="header#site-header">
+<rect x="0" y="0" width="390" height="72" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<rect x="0" y="71" width="390" height="1" rx="0" fill="#d9dee8" stroke="none" stroke-width="2"/>
+<circle cx="36" cy="36" r="20" fill="#0057b7"/>
+<text x="68" y="42" font-family="Unbounded, Arial, sans-serif" font-size="17" font-weight="700" fill="#0a2f66" text-anchor="start">Мандри Україною</text>
+<g id="Бургер">
+<rect x="330" y="14" width="44" height="44" rx="10" fill="#ffffff" stroke="#0a2f66" stroke-width="2"/><rect x="340" y="25" width="24" height="3" rx="1" fill="#0a2f66" stroke="none" stroke-width="2"/><rect x="340" y="35" width="24" height="3" rx="1" fill="#0a2f66" stroke="none" stroke-width="2"/><rect x="340" y="45" width="24" height="3" rx="1" fill="#0a2f66" stroke="none" stroke-width="2"/>
+</g>
+<rect x="270" y="14" width="50" height="44" rx="10" fill="#ffd500" stroke="none" stroke-width="2"/>
+</g>
+<g id="section.hero (карта маршрутів)">
+<rect x="0" y="72" width="390" height="520" rx="0" fill="#0a2f66" stroke="none" stroke-width="2"/>
+<text x="16" y="140" font-family="Unbounded, Arial, sans-serif" font-size="34" font-weight="700" fill="#ffffff" text-anchor="start">Шість міст</text>
+<text x="16" y="184" font-family="Unbounded, Arial, sans-serif" font-size="34" font-weight="700" fill="#ffffff" text-anchor="start">на одній схемі</text>
+<rect x="16" y="212" width="358" height="6" rx="3" fill="#5b7bb0" stroke="none" stroke-width="2"/>
+<rect x="16" y="230" width="214.79999999999998" height="6" rx="3" fill="#5b7bb0" stroke="none" stroke-width="2"/>
+<rect x="16" y="262" width="160" height="48" rx="10" fill="#ffd500" stroke="none" stroke-width="2"/>
+<text x="96" y="292" font-family="Golos Text, Arial, sans-serif" font-size="15" font-weight="700" fill="#1d2433" text-anchor="middle">Усі екскурсії</text>
+<path d="M60 380 H220 L300 440 M140 380 V540" stroke="#ffd500" stroke-width="8" fill="none" stroke-linecap="round"/>
+<circle cx="60" cy="380" r="14" fill="#ffffff" stroke="#0a2f66" stroke-width="5"/>
+<circle cx="220" cy="380" r="14" fill="#ffffff" stroke="#0a2f66" stroke-width="5"/>
+<circle cx="300" cy="440" r="14" fill="#ffffff" stroke="#0a2f66" stroke-width="5"/>
+<circle cx="140" cy="540" r="14" fill="#ffffff" stroke="#0a2f66" stroke-width="5"/>
+</g>
+<text x="16" y="660" font-family="Unbounded, Arial, sans-serif" font-size="30" font-weight="700" fill="#0a2f66" text-anchor="start">Екскурсії</text>
+<g id="form.filters">
+<rect x="16" y="690" width="358" height="44" rx="8" fill="#ffffff" stroke="#d9dee8" stroke-width="2"/>
+<rect x="16" y="744" width="358" height="44" rx="8" fill="#ffffff" stroke="#d9dee8" stroke-width="2"/>
+<rect x="16" y="798" width="358" height="44" rx="8" fill="#ffffff" stroke="#d9dee8" stroke-width="2"/>
+</g>
+<g id="ul.tour-list (flex-сітка)">
+<g id="li.tour-card 1">
+<rect x="16" y="870" width="358" height="420" rx="12" fill="#ffffff" stroke="#d9dee8" stroke-width="2"/>
+<g id="Фото екскурсії">
+<rect x="16" y="870" width="358" height="238.66666666666666" rx="6" fill="#c9d6e8" stroke="none" stroke-width="2"/>
+<path d="M16 1108.6666666666667L141.3 977.4L230.79999999999998 1049L284.5 1013.2L374 1108.6666666666667Z" fill="#aebfd8"/>
+<circle cx="284.5" cy="941.6" r="19.093333333333334" fill="#e9eef6"/>
+</g>
+<text x="36" y="1150" font-family="Golos Text, Arial, sans-serif" font-size="13" font-weight="600" fill="#0057b7" text-anchor="start">Київ · Історія</text>
+<text x="36" y="1176" font-family="Golos Text, Arial, sans-serif" font-size="18" font-weight="700" fill="#0a2f66" text-anchor="start">Назва екскурсії</text>
+<rect x="36" y="1192" width="318" height="6" rx="3" fill="#d9dee8" stroke="none" stroke-width="2"/>
+<rect x="36" y="1206" width="190.79999999999998" height="6" rx="3" fill="#d9dee8" stroke="none" stroke-width="2"/>
+<rect x="36" y="1230" width="318" height="1" rx="0" fill="#d9dee8" stroke="#d9dee8" stroke-width="1" stroke-dasharray="6 6"/>
+<text x="36" y="1266" font-family="Golos Text, Arial, sans-serif" font-size="18" font-weight="700" fill="#1d2433" text-anchor="start">350 грн</text>
+<rect x="248" y="1242" width="106" height="40" rx="8" fill="#0057b7" stroke="none" stroke-width="2"/>
+<text x="301" y="1268" font-family="Golos Text, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">У кошик</text>
+</g>
+</g>
+</svg>

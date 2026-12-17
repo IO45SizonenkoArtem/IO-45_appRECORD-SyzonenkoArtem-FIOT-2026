@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" font-family="Arial, sans-serif">
+  <rect width="400" height="480" fill="#0b4ea2"/>
+  <g fill="#ffffff">
+    <rect x="110" y="110" width="180" height="56" rx="6"/>
+    <rect x="110" y="180" width="180" height="56" rx="6"/>
+    <rect x="110" y="250" width="180" height="56" rx="6"/>
+  </g>
+  <g fill="#0b4ea2">
+    <circle cx="135" cy="138" r="8"/><circle cx="135" cy="208" r="8"/><circle cx="135" cy="278" r="8"/>
+    <rect x="200" y="132" width="70" height="10" rx="5"/><rect x="200" y="202" width="70" height="10" rx="5"/><rect x="200" y="272" width="70" height="10" rx="5"/>
+  </g>
+  <path d="M200 306v40M140 360h120" stroke="#ffd500" stroke-width="8"/>
+  <text x="200" y="420" font-size="34" font-weight="bold" text-anchor="middle" fill="#fff">Windows Server</text>
+</svg>

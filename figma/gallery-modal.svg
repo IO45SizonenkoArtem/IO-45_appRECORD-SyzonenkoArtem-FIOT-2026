@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<title>Галерея — модальне вікно</title>
+<rect width="1200" height="800" fill="#fffdf7"/>
+<rect x="0" y="0" width="1200" height="800" rx="0" fill="rgba(0,0,0,0.8)" stroke="none" stroke-width="2"/>
+<g id="Велике зображення (original)">
+<rect x="120" y="80" width="960" height="600" rx="6" fill="#c9d6e8" stroke="none" stroke-width="2"/>
+<path d="M120 680L456 350L696 530L840 440L1080 680Z" fill="#aebfd8"/>
+<circle cx="840" cy="260" r="48" fill="#e9eef6"/>
+</g>
+<text x="600" y="720" font-family="Golos Text, Arial, sans-serif" font-size="18" font-weight="400" fill="#ffffff" text-anchor="middle">Підпис: description</text>
+</svg>
