@@ -22,7 +22,7 @@
       <p class="author"><span>Виконавець:</span> студент групи ІО-45 <b>Сизоненко Артем Олександрович</b></p>
     </div>
     <figure class="student-photo">
-      <img src="images/photo.svg" alt="Фото студента" width="110" height="130">
+      <img src="images/photo.jpg" alt="Фото студента: Сизоненко Артем Олександрович" width="110" height="130">
       <figcaption>ФОТО студента</figcaption>
     </figure>
   </header>
@@ -797,7 +797,7 @@
 
     <span class="hljs-comment">&lt;!-- Бічна колонка: фото, контакти, навички --&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">aside</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;sidebar&quot;</span>&gt;</span>
-      <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;photo&quot;</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;img&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Місце для фото&quot;</span>&gt;</span>СА<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;photo&quot;</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;photo.jpg&quot;</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">&quot;Сизоненко Артем Олександрович&quot;</span> <span class="hljs-attr">width</span>=<span class="hljs-string">&quot;160&quot;</span> <span class="hljs-attr">height</span>=<span class="hljs-string">&quot;160&quot;</span>&gt;</span>
 
       <span class="hljs-tag">&lt;<span class="hljs-name">section</span>&gt;</span>
         <span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Контакти<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
@@ -878,7 +878,7 @@
 <span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre>
 </details>
 <details class="code">
-<summary>INDEPENDENT/resume/style.css · 255 рядків</summary>
+<summary>INDEPENDENT/resume/style.css · 253 рядків</summary>
 <pre><code class="hljs language-css"><span class="hljs-comment">/* Резюме: двоколонковий макет (бічна панель + основний вміст) */</span>
 
 <span class="hljs-selector-pseudo">:root</span> {
@@ -958,16 +958,14 @@
 }
 
 <span class="hljs-selector-class">.photo</span> {
-  <span class="hljs-attribute">display</span>: grid;
-  <span class="hljs-attribute">place-items</span>: center;
+  <span class="hljs-attribute">display</span>: block;
   <span class="hljs-attribute">width</span>: <span class="hljs-number">160px</span>;
   <span class="hljs-attribute">height</span>: <span class="hljs-number">160px</span>;
   <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span> auto;
   <span class="hljs-attribute">border</span>: <span class="hljs-number">4px</span> solid <span class="hljs-built_in">var</span>(--yellow);
   <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">50%</span>;
-  <span class="hljs-attribute">background</span>: <span class="hljs-built_in">linear-gradient</span>(<span class="hljs-number">135deg</span>, <span class="hljs-built_in">var</span>(--blue), <span class="hljs-number">#1b7be0</span>);
-  <span class="hljs-attribute">font-family</span>: <span class="hljs-string">&quot;Unbounded&quot;</span>, sans-serif;
-  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">44px</span>;
+  <span class="hljs-attribute">object-fit</span>: cover;
+  <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--blue);
 }
 
 <span class="hljs-selector-class">.contacts</span> <span class="hljs-selector-tag">li</span> {
