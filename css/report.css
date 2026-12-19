@@ -669,3 +669,26 @@ a.tab:hover {
   font-family: var(--font-code);
   font-size: 0.8rem;
 }
+
+/* Схема послідовності блоків (ЛР №8) */
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.8rem 0 1.2rem;
+}
+
+.flow-node {
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--navy);
+  background: #eef3fa;
+  font-weight: 600;
+}
+
+.flow-arrow {
+  color: var(--muted);
+  font-weight: 700;
+}

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛР №8. Командний проєкт HotelBooking | Звіти Сизоненко А.О., ІО-45</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/report.css">
+  <link rel="stylesheet" href="css/media.css">
+  <script src="js/report.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#output">До змісту</a>
+
+  <header class="report-header">
+    <div class="report-title">
+      <h1>Звіти з лабораторних робіт</h1>
+      <p class="discipline">з дисципліни «WEB-орієнтовані технології. Frontend розробки»</p>
+      <p class="author"><span>Виконавець:</span> студент групи ІО-45 <b>Сизоненко Артем Олександрович</b></p>
+    </div>
+    <figure class="student-photo">
+      <img src="images/photo.jpg" alt="Фото студента: Сизоненко Артем Олександрович" width="110" height="130">
+      <figcaption>ФОТО студента</figcaption>
+    </figure>
+  </header>
+
+  <nav class="lab-tabs" aria-label="Лабораторні роботи">
+    <ul>
+          <li><a class="tab" href="index.html">Лабораторна робота №1</a></li>
+          <li><a class="tab" href="lab2.html">Лабораторна робота №2</a></li>
+          <li><a class="tab" href="lab3.html">Лабораторна робота №3</a></li>
+          <li><a class="tab" href="lab4.html">Лабораторна робота №4</a></li>
+          <li><a class="tab" href="lab5.html">Лабораторна робота №5</a></li>
+          <li><a class="tab" href="lab6.html">Лабораторна робота №6</a></li>
+          <li><a class="tab" href="lab7.html">Лабораторна робота №7</a></li>
+          <li><a class="tab" href="lab8.html" aria-current="page">Лабораторна робота №8</a></li>
+          <li><span class="tab is-disabled" aria-disabled="true">Лабораторна робота №9</span></li>
+    </ul>
+  </nav>
+
+  <div class="report-layout">
+    <nav class="section-menu" aria-label="Розділи лабораторної роботи №8">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="section-list">Розділи ЛР №8</button>
+      <ul id="section-list">
+          <li><a class="pill" href="#team">Назва команди</a></li>
+          <li><a class="pill" href="#topic">Тема та посилання</a></li>
+          <li><a class="pill" href="#stack">Стек технологій</a></li>
+          <li><a class="pill" href="#members">Склад команди</a></li>
+          <li><a class="pill" href="#roles">Ролі учасників</a></li>
+          <li><a class="pill" href="#business">Бізнес-логіка</a></li>
+          <li><a class="pill" href="#usecase">Use-case діаграма</a></li>
+          <li><a class="pill" href="#requirements">Вимоги</a></li>
+          <li><a class="pill" href="#structure">Файлова структура</a></li>
+          <li><a class="pill" href="#modules">Модулі кодової бази</a></li>
+          <li><a class="pill" href="#conclusions">Висновки</a></li>
+      </ul>
+    </nav>
+
+    <main class="output" id="output" tabindex="-1">
+      <p class="lab-label">Лабораторна робота №8. Командний проєкт HotelBooking</p>
+
+        <section class="report-section" id="team" aria-labelledby="team-title">
+          <h2 id="team-title">1. Назва команди</h2>
+<p><strong>HotelBooking Team</strong> (робоча назва команди).</p>
+        </section>
+
+        <section class="report-section" id="topic" aria-labelledby="topic-title">
+          <h2 id="topic-title">2. Тема, мета та посилання</h2>
+<h3>Тема</h3>
+<p>Розроблення клієнтської частини вебзастосунку для бронювання готелів HotelBooking.</p>
+<h3>Мета</h3>
+<p>Створення інтерфейсу для пошуку житла, бронювання номерів та керування заявками з використанням React.</p>
+<h3>Посилання</h3>
+<ul class="links">
+<li><a href="https://github.com/AntonUniatitskyi/Hotel_Booking" target="_blank" rel="noopener">Репозиторій командного проєкту Hotel_Booking</a><span class="url">https://github.com/AntonUniatitskyi/Hotel_Booking</span></li>
+<li><a href="https://github.com/IO45SizonenkoArtem/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026" target="_blank" rel="noopener">Репозиторій звітного HTML-документа</a><span class="url">https://github.com/IO45SizonenkoArtem/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026</span></li>
+<li><a href="https://io45sizonenkoartem.github.io/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">Жива сторінка звітного HTML-документа</a><span class="url">https://io45sizonenkoartem.github.io/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026/</span></li>
+</ul>
+<p class="note"><strong>Жива сторінка застосунку:</strong> посилання на розгорнутий застосунок необхідно додати.</p>
+        </section>
+
+        <section class="report-section" id="stack" aria-labelledby="stack-title">
+          <h2 id="stack-title">3. Стек технологій</h2>
+<div class="table-scroll">
+<table>
+<thead><tr><th>Технологія</th><th>Призначення</th></tr></thead>
+<tbody>
+<tr><td>React.js</td><td>Побудова компонентного користувацького інтерфейсу.</td></tr>
+<tr><td>React Router DOM</td><td>Маршрутизація між сторінками SPA.</td></tr>
+<tr><td>Material UI v5 + Emotion</td><td>UI-компоненти та стилізація.</td></tr>
+<tr><td>Material Icons</td><td>Іконки інтерфейсу.</td></tr>
+<tr><td>Axios</td><td>HTTP-запити до REST API; підтримка інтерсепторів.</td></tr>
+<tr><td>Vite</td><td>Середовище розробки та збірка Frontend.</td></tr>
+<tr><td>Django + DRF, PostgreSQL</td><td>Серверна бізнес-логіка та збереження даних.</td></tr>
+<tr><td>SimpleJWT, Django Channels, Redis</td><td>Автентифікація та доставка сповіщень через WebSocket.</td></tr>
+<tr><td>Docker Compose</td><td>Розгортання серверних сервісів.</td></tr>
+</tbody>
+</table>
+</div>
+        </section>
+
+        <section class="report-section" id="members" aria-labelledby="members-title">
+          <h2 id="members-title">4. Склад команди</h2>
+<p>Студенти групи ІО-45:</p>
+<ul>
+<li>Карпець М. А.</li>
+<li>Сизоненко А. О.</li>
+<li>Унятицький А. Д.</li>
+</ul>
+        </section>
+
+        <section class="report-section" id="roles" aria-labelledby="roles-title">
+          <h2 id="roles-title">5. Ролі учасників</h2>
+<p>Нижче наведено функціональні напрями роботи. Персональний розподіл необхідно узгодити з командою.</p>
+<h3>5.1. Frontend-розробка</h3>
+<p>Компоненти React, сторінки, форми, маршрутизація та інтеграція з API.</p>
+<h3>5.2. Backend-розробка</h3>
+<p>REST API, моделі даних, автентифікація, бронювання та сповіщення.</p>
+<h3>5.3. UI/UX, тестування та документація</h3>
+<p>Оформлення інтерфейсу, перевірка сценаріїв і підготовка звіту.</p>
+        </section>
+
+        <section class="report-section" id="business" aria-labelledby="business-title">
+          <h2 id="business-title">6. Опис бізнес-логіки</h2>
+<p>Система об’єднує клієнтів, які шукають житло, та адміністраторів готелів, які керують номерним фондом і заявками. До публічного каталогу потрапляють активні об’єкти розміщення.</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th>Бізнес-логіка</th><th>Функціональні вимоги і сценарії</th></tr></thead>
+<tbody>
+<tr><td>Пошук житла</td><td>Перегляд каталогу, інформації про готель і доступності номерів на обрані дати.</td></tr>
+<tr><td>Бронювання</td><td>Клієнт обирає номер і період проживання; сервер перевіряє дані та створює заявку.</td></tr>
+<tr><td>Обробка заявки</td><td>Адміністратор переглядає заявки та змінює статус. Статуси: очікує рішення, підтверджено, відхилено.</td></tr>
+<tr><td>Зворотний зв’язок</td><td>Клієнт залишає коментар та оцінку готелю.</td></tr>
+<tr><td>Керування номерним фондом</td><td>Адміністратор додає та редагує готелі й номери.</td></tr>
+<tr><td>Сповіщення</td><td>Користувач отримує повідомлення про події та може позначити їх прочитаними.</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Основний сценарій бронювання</h3>
+<p class="flow"><span class="flow-node">Вибір готелю</span> <span class="flow-arrow" aria-hidden="true">→</span> <span class="flow-node">Вибір номера та дат</span> <span class="flow-arrow" aria-hidden="true">→</span> <span class="flow-node">Заявка</span> <span class="flow-arrow" aria-hidden="true">→</span> <span class="flow-node">Рішення адміністратора</span></p>
+        </section>
+
+        <section class="report-section" id="usecase" aria-labelledby="usecase-title">
+          <h2 id="usecase-title">7. Use-case діаграма</h2>
+<p>Клієнт шукає готелі та номери, бронює номер і залишає коментарі. Адміністратор керує номерним фондом та підтверджує бронювання.</p>
+<figure class="shot">
+<a href="images/lab8/usecase.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab8/usecase.png" alt="Діаграма прецедентів системи HotelBooking" width="1192" height="304" loading="lazy"></a>
+<figcaption>Рис. 1. Діаграма прецедентів з технічної записки</figcaption>
+</figure>
+        </section>
+
+        <section class="report-section" id="requirements" aria-labelledby="requirements-title">
+          <h2 id="requirements-title">8. Функціональні та нефункціональні вимоги</h2>
+<h3>8.1. Функціональні вимоги</h3>
+<div class="table-scroll">
+<table>
+<thead><tr><th>ID</th><th>Роль</th><th>Вимога</th></tr></thead>
+<tbody>
+<tr><td>FR-01</td><td>Відвідувач</td><td>Перегляд каталогу та деталей готелю.</td></tr>
+<tr><td>FR-02</td><td>Відвідувач</td><td>Реєстрація та вхід до системи.</td></tr>
+<tr><td>FR-03</td><td>Клієнт</td><td>Перевірка доступності номерів за датами.</td></tr>
+<tr><td>FR-04</td><td>Клієнт</td><td>Створення та перегляд власних бронювань.</td></tr>
+<tr><td>FR-05</td><td>Клієнт</td><td>Перегляд і редагування особистих даних.</td></tr>
+<tr><td>FR-06</td><td>Клієнт</td><td>Додавання коментарів та оцінок.</td></tr>
+<tr><td>FR-07</td><td>Адміністратор</td><td>Вхід до адміністративного інтерфейсу.</td></tr>
+<tr><td>FR-08</td><td>Адміністратор</td><td>Керування готелями та номерами.</td></tr>
+<tr><td>FR-09</td><td>Адміністратор</td><td>Перегляд, фільтрація та обробка заявок.</td></tr>
+<tr><td>FR-10</td><td>Авторизований користувач</td><td>Перегляд сповіщень та позначення їх прочитаними.</td></tr>
+<tr><td>FR-11</td><td>Клієнт</td><td>Завантаження рахунку PDF (передбачено API; наявність кнопки в UI не підтверджена).</td></tr>
+</tbody>
+</table>
+</div>
+<h3>8.2. Нефункціональні вимоги</h3>
+<div class="table-scroll">
+<table>
+<thead><tr><th>Категорія</th><th>Вимога</th></tr></thead>
+<tbody>
+<tr><td>Зручність</td><td>Зрозуміла навігація, послідовне оформлення форм і повідомлень.</td></tr>
+<tr><td>Безпека</td><td>JWT-автентифікація та розмежування доступу на сервері відповідно до ролей.</td></tr>
+<tr><td>Продуктивність</td><td>Оновлення даних через API без повного перезавантаження сторінки.</td></tr>
+<tr><td>Супроводжуваність</td><td>Розділення клієнтської та серверної логіки, компонентний підхід React.</td></tr>
+<tr><td>Надійність</td><td>Обробка помилок запитів і некоректних даних форм як вимога до інтерфейсу.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Вимоги сформульовано на основі опису системи; окремі метрики продуктивності та результати перевірки безпеки не наведені.</p>
+        </section>
+
+        <section class="report-section" id="structure" aria-labelledby="structure-title">
+          <h2 id="structure-title">9. Файлова структура</h2>
+<p>У технічній записці підтверджено такі серверні модулі. Точне дерево клієнтської частини необхідно звірити з репозиторієм.</p>
+<figure class="code"><figcaption><span class="file">Backend (Django)</span></figcaption><pre><code>core/       # налаштування та маршрутизація Django
+booking/    # предметна логіка бронювання</code></pre></figure>
+<p>Логічна структура Frontend (не буквальне дерево файлів):</p>
+<figure class="code"><figcaption><span class="file">Frontend (React + Vite)</span></figcaption><pre><code>Frontend (React + Vite)
+├── Сторінки та маршрути
+├── Компоненти інтерфейсу
+├── Форми автентифікації
+├── Каталог і бронювання
+├── Особистий кабінет
+├── Панель адміністратора
+└── Взаємодія з API та сповіщеннями</code></pre></figure>
+        </section>
+
+        <section class="report-section" id="modules" aria-labelledby="modules-title">
+          <h2 id="modules-title">10. Опис модулів кодової бази</h2>
+<p>Клієнтська частина звертається до серверної через REST API з обміном даними у форматі JSON. React відповідає за відображення даних і взаємодію з користувачем; перевірка доступності та збереження бронювань виконуються сервером.</p>
+<p class="flow"><span class="flow-node">React / MUI</span> <span class="flow-arrow" aria-hidden="true">↔</span> <span class="flow-node">Axios / REST API</span> <span class="flow-arrow" aria-hidden="true">↔</span> <span class="flow-node">Django / DRF</span> <span class="flow-arrow" aria-hidden="true">↔</span> <span class="flow-node">PostgreSQL</span></p>
+<div class="table-scroll">
+<table>
+<thead><tr><th>Запит</th><th>Призначення</th></tr></thead>
+<tbody>
+<tr><td><code>POST /api/register/client/</code></td><td>Реєстрація</td></tr>
+<tr><td><code>POST /api/login/client/</code></td><td>Вхід клієнта</td></tr>
+<tr><td><code>POST /api/login/admin/</code></td><td>Вхід адміністратора</td></tr>
+<tr><td><code>POST /api/token/refresh/</code></td><td>Оновлення токена</td></tr>
+<tr><td><code>GET /api/hostels/</code></td><td>Каталог готелів</td></tr>
+<tr><td><code>GET /api/hostels/{id}/availability/</code></td><td>Доступність номерів</td></tr>
+<tr><td><code>GET, POST /api/bookings/</code></td><td>Перегляд і створення бронювань</td></tr>
+<tr><td><code>PATCH /api/bookings/{id}/</code></td><td>Оновлення статусу</td></tr>
+<tr><td><code>GET /api/notifications/</code></td><td>Історія сповіщень</td></tr>
+<tr><td><code>POST /api/notifications/{id}/read/</code></td><td>Позначення прочитаним</td></tr>
+<tr><td><code>WS /ws/notifications/</code></td><td>Сповіщення в реальному часі</td></tr>
+</tbody>
+</table>
+</div>
+<p>WebSocket-з’єднання потребує JWT-автентифікації. Повідомлення містить ідентифікатор, заголовок, текст та час створення.</p>
+<h3>10.1. Модулі інтерфейсу</h3>
+<h4>10.1.1. Вхід до системи</h4>
+<p>Форма введення логіна та пароля.</p>
+<figure class="shot">
+<a href="images/lab8/login.jpg" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab8/login.jpg" alt="Форма входу до системи" width="1338" height="699" loading="lazy"></a>
+<figcaption>Рис. 2. Вхід до системи (з технічної записки)</figcaption>
+</figure>
+<h4>10.1.2. Реєстрація</h4>
+<p>Форма створення облікового запису клієнта.</p>
+<figure class="shot">
+<a href="images/lab8/register.jpg" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab8/register.jpg" alt="Форма реєстрації клієнта" width="1338" height="703" loading="lazy"></a>
+<figcaption>Рис. 3. Реєстрація (з технічної записки)</figcaption>
+</figure>
+<h4>10.1.3. Каталог готелів</h4>
+<p>Картки готелів із фотографіями, адресами та діями перегляду і бронювання.</p>
+<figure class="shot">
+<a href="images/lab8/catalog.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab8/catalog.png" alt="Каталог готелів з картками" width="1338" height="701" loading="lazy"></a>
+<figcaption>Рис. 4. Каталог готелів (з технічної записки)</figcaption>
+</figure>
+<h4>10.1.4. Деталі готелю та відгуки</h4>
+<p>Інформація про готель, оцінка та форма відгуку.</p>
+<figure class="shot">
+<a href="images/lab8/hotel-details.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab8/hotel-details.png" alt="Сторінка готелю з оцінкою та відгуками" width="1338" height="703" loading="lazy"></a>
+<figcaption>Рис. 5. Деталі готелю та відгуки (з технічної записки)</figcaption>
+</figure>
+<h4>10.1.5. Особистий кабінет</h4>
+<p>Вкладки профілю, бронювань і сповіщень.</p>
+<figure class="shot">
+<a href="images/lab8/profile.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab8/profile.png" alt="Особистий кабінет клієнта" width="1164" height="614" loading="lazy"></a>
+<figcaption>Рис. 6. Особистий кабінет (з технічної записки)</figcaption>
+</figure>
+<h4>10.1.6. Панель адміністратора</h4>
+<p>Показники, фільтри заявок, таблиця бронювань і керування номерним фондом.</p>
+<figure class="shot">
+<a href="images/lab8/admin.png" class="zoom" title="Відкрити у повному розмірі"><img src="images/lab8/admin.png" alt="Панель адміністратора з таблицею бронювань" width="1338" height="707" loading="lazy"></a>
+<figcaption>Рис. 7. Панель адміністратора (з технічної записки)</figcaption>
+</figure>
+<h3>10.2. Перевірка функціоналу</h3>
+<p>У технічній записці описано перевірку основних функцій клієнта та адміністратора. Нижче наведено сценарії для демонстрації під час захисту; детальний протокол проходження тестів відсутній.</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th>Сценарій</th><th>Очікуваний результат</th></tr></thead>
+<tbody>
+<tr><td>Вхід та реєстрація</td><td>Користувач може створити обліковий запис і увійти.</td></tr>
+<tr><td>Перегляд каталогу</td><td>Відображаються картки доступних готелів.</td></tr>
+<tr><td>Бронювання</td><td>Коректна заявка створюється після перевірки доступності.</td></tr>
+<tr><td>Відгук</td><td>Коментар та оцінка відображаються на сторінці готелю.</td></tr>
+<tr><td>Особистий кабінет</td><td>Доступні дані профілю, бронювання та сповіщення.</td></tr>
+<tr><td>Панель адміністратора</td><td>Доступні заявки, фільтри та керування статусами.</td></tr>
+<tr><td>Сповіщення</td><td>Нове повідомлення надходить без перезавантаження сторінки.</td></tr>
+</tbody>
+</table>
+</div>
+        </section>
+
+        <section class="report-section" id="conclusions" aria-labelledby="conclusions-title">
+          <h2 id="conclusions-title">11. Висновки</h2>
+<p>У межах проєкту створено вебінтерфейс системи бронювання готелів із використанням React та Material UI. Клієнтська частина забезпечує взаємодію з REST API, підтримує сценарії роботи клієнта й адміністратора та інтеграцію зі сповіщеннями в реальному часі. Проєкт демонструє застосування компонентного підходу, маршрутизації та клієнт-серверної взаємодії.</p>
+<p><strong>Репозиторій:</strong> <a href="https://github.com/AntonUniatitskyi/Hotel_Booking" target="_blank" rel="noopener">github.com/AntonUniatitskyi/Hotel_Booking</a></p>
+        </section>
+      <nav class="pager" aria-label="Перехід між розділами" hidden>
+        <button type="button" data-step="-1">← Попередній розділ</button>
+        <button type="button" data-step="1">Наступний розділ →</button>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="report-footer">
+    <p>&copy; 2026 Сизоненко Артем, група ІО-45, ФІОТ, КПІ ім. Ігоря Сікорського</p>
+    <p><a href="https://github.com/IO45SizonenkoArtem/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026" target="_blank" rel="noopener">Репозиторій звіту</a> · <a href="https://io45sizonenkoartem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">WEB-застосунок</a> · <a href="https://io45sizonenkoartem.github.io/IO-45_INDEPENDENT-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">Самостійні роботи</a></p>
+  </footer>
+
+  <dialog class="zoom-dialog" id="zoom-dialog" aria-label="Зображення у повному розмірі">
+    <button type="button" class="zoom-close" aria-label="Закрити">×</button>
+    <img src="" alt="">
+  </dialog>
+</body>
+</html>
