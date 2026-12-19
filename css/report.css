@@ -163,12 +163,6 @@ code {
   border-radius: 6px;
 }
 
-.student-photo figcaption {
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 0.75rem;
-}
-
 /* ---------- 4. Вкладки лабораторних робіт ---------- */
 .lab-tabs {
   max-width: 1400px;
@@ -692,3 +686,8 @@ a.tab:hover {
   color: var(--muted);
   font-weight: 700;
 }
+
+/* Ряд вузьких скриншотів (індивідуальний проєкт) */
+.shot-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1rem; }
+.shot-row .shot { flex: 1 1 200px; margin: 0.4rem 0 1rem; }
+.shot-narrow img { max-height: 560px; width: auto; }

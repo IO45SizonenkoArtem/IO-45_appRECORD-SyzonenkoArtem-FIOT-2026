@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Індивідуальний заліковий проєкт «Мандри Україною» | Звіти Сизоненко А.О., ІО-45</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/report.css">
+  <link rel="stylesheet" href="css/media.css">
+  <script src="js/report.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#output">До змісту</a>
+
+  <header class="report-header">
+    <div class="report-title">
+      <h1>Звіти з лабораторних робіт</h1>
+      <p class="discipline">з дисципліни «WEB-орієнтовані технології. Frontend розробки»</p>
+      <p class="author"><span>Виконавець:</span> студент групи ІО-45 <b>Сизоненко Артем Олександрович</b></p>
+    </div>
+    <figure class="student-photo">
+      <img src="images/photo.jpg" alt="Фото студента: Сизоненко Артем Олександрович" width="110" height="130">
+    </figure>
+  </header>
+
+  <nav class="lab-tabs" aria-label="Лабораторні роботи">
+    <ul>
+          <li><a class="tab" href="index.html">Лабораторна робота №1</a></li>
+          <li><a class="tab" href="lab2.html">Лабораторна робота №2</a></li>
+          <li><a class="tab" href="lab3.html">Лабораторна робота №3</a></li>
+          <li><a class="tab" href="lab4.html">Лабораторна робота №4</a></li>
+          <li><a class="tab" href="lab5.html">Лабораторна робота №5</a></li>
+          <li><a class="tab" href="lab6.html">Лабораторна робота №6</a></li>
+          <li><a class="tab" href="lab7.html">Лабораторна робота №7</a></li>
+          <li><a class="tab" href="lab8.html">Командний проєкт</a></li>
+          <li><a class="tab" href="project.html" aria-current="page">Індивідуальний проєкт</a></li>
+    </ul>
+  </nav>
+
+  <div class="report-layout">
+    <nav class="section-menu" aria-label="Розділи індивідуального проєкту">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="section-list">Розділи проєкту</button>
+      <ul id="section-list">
+          <li><a class="pill" href="#topic">Тема та посилання</a></li>
+          <li><a class="pill" href="#domain">Предметна область</a></li>
+          <li><a class="pill" href="#business">Бізнес-логіка</a></li>
+          <li><a class="pill" href="#requirements">Вимоги</a></li>
+          <li><a class="pill" href="#stack">Технології</a></li>
+          <li><a class="pill" href="#structure">Файлова структура</a></li>
+          <li><a class="pill" href="#modules">Модулі JS</a></li>
+          <li><a class="pill" href="#data">Дані та сховище</a></li>
+          <li><a class="pill" href="#ui">Інтерфейс</a></li>
+          <li><a class="pill" href="#labs">Зв'язок з ЛР</a></li>
+          <li><a class="pill" href="#conclusions">Висновки</a></li>
+      </ul>
+    </nav>
+
+    <main class="output" id="output" tabindex="-1">
+      <p class="lab-label">Індивідуальний заліковий проєкт (HTML + CSS + JS). Вебзастосунок «Мандри Україною»</p>
+
+        <section class="report-section" id="topic" aria-labelledby="topic-title">
+          <h2 id="topic-title">1. Тема, мета та посилання</h2>
+<h3>Тема</h3>
+<p>Розроблення клієнтського вебзастосунку «Мандри Україною»: туристичного путівника містами України з каталогом екскурсій, кошиком, авторизацією користувачів і формою заявки на індивідуальний маршрут. Застосунок написано на чистих HTML, CSS та JavaScript без фреймворків і бібліотек.</p>
+<h3>Мета</h3>
+<p>Поєднати в одному застосунку все, що було опрацьовано в лабораторних роботах №1–№7: семантичну HTML-розмітку, CSS-оформлення та адаптивну верстку, роботу з DOM, обробку подій і делегування, перевірку даних форм, ES-модулі, завантаження даних через Fetch API та збереження стану у Web Storage. Описати предметну область і бізнес-логіку застосунку та реалізувати її на стороні клієнта.</p>
+<h3>Виконавець</h3>
+<p>Сизоненко Артем Олександрович, група ІО-45, ФІОТ, КПІ ім. Ігоря Сікорського.</p>
+<h3>Посилання</h3>
+<ul class="links">
+<li><a href="https://io45sizonenkoartem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">Жива сторінка застосунку (GitHub Pages)</a><span class="url">https://io45sizonenkoartem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/</span></li>
+<li><a href="https://github.com/IO45SizonenkoArtem/IO-45_appWEB-SyzonenkoArtem-FIOT-2026" target="_blank" rel="noopener">Репозиторій застосунку</a><span class="url">https://github.com/IO45SizonenkoArtem/IO-45_appWEB-SyzonenkoArtem-FIOT-2026</span></li>
+<li><a href="https://io45sizonenkoartem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/about.html" target="_blank" rel="noopener">Сторінка «Про проєкт»: предметна область і бізнес-логіка</a><span class="url">https://io45sizonenkoartem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/about.html</span></li>
+<li><a href="https://io45sizonenkoartem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/credits.html" target="_blank" rel="noopener">Сторінка «Автори фотографій»</a><span class="url">https://io45sizonenkoartem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/credits.html</span></li>
+<li><a href="https://io45sizonenkoartem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/data/guide.json" target="_blank" rel="noopener">Дані каталогу (JSON)</a><span class="url">https://io45sizonenkoartem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/data/guide.json</span></li>
+<li><a href="https://github.com/IO45SizonenkoArtem/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026" target="_blank" rel="noopener">Репозиторій звітного HTML-документа</a><span class="url">https://github.com/IO45SizonenkoArtem/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026</span></li>
+<li><a href="https://io45sizonenkoartem.github.io/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">Жива сторінка звітного HTML-документа</a><span class="url">https://io45sizonenkoartem.github.io/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026/</span></li>
+</ul>
+<figure class="shot">
+<a href="images/project/home.jpg" class="zoom" title="Відкрити у повному розмірі"><img src="images/project/home.jpg" alt="Головна сторінка застосунку зі схемою міст" width="1400" height="900" loading="lazy"></a>
+<figcaption>Рис. 1. Головна сторінка «Мандри Україною»</figcaption>
+</figure>
+        </section>
+
+        <section class="report-section" id="domain" aria-labelledby="domain-title">
+          <h2 id="domain-title">2. Опис предметної області</h2>
+<p>Предметна область застосунку: <strong>внутрішній туризм в Україні</strong>, а саме інформаційна підтримка мандрівника, який планує поїздку до одного або кількох міст. Путівник зводить в одному місці те, що зазвичай шукають на різних сайтах: що подивитися в місті, скільки це триває і коштує, скільки днів закласти на поїздку.</p>
+<p>У путівнику шість міст: Київ, Львів, Одеса, Харків, Чернівці та Кам'янець-Подільський. Для кожного міста є по три екскурсії, усього 18 екскурсій у трьох-чотирьох темах (історія, архітектура, прогулянка, природа).</p>
+<h3>2.1. Користувачі</h3>
+<div class="table-scroll">
+<table>
+<caption>Таблиця 1. Ролі користувачів</caption>
+<thead><tr><th>Роль</th><th>Можливості</th></tr></thead>
+<tbody>
+<tr><td>Гість</td><td>Переглядає схему міст, каталог і описи екскурсій, порівняльну таблицю міст; фільтрує каталог; додає екскурсії до кошика; надсилає заявку на маршрут.</td></tr>
+<tr><td>Зареєстрований мандрівник</td><td>Усе, що доступно гостю, а також оформлення замовлення з кошика. Ім'я користувача показується в шапці.</td></tr>
+<tr><td>Адміністратор</td><td>Роль описана в предметній області (керування каталогом, обробка заявок). У клієнтському застосунку не реалізована, бо немає серверної частини: заявки накопичуються у сховищі зі статусом «Нова».</td></tr>
+</tbody>
+</table>
+</div>
+<h3>2.2. Сутності</h3>
+<div class="table-scroll">
+<table>
+<caption>Таблиця 2. Сутності предметної області</caption>
+<thead><tr><th>Сутність</th><th>Атрибути</th><th>Де зберігається</th></tr></thead>
+<tbody>
+<tr><td>Місто</td><td><code>id</code>, назва, опис, рекомендована кількість днів</td><td><code>data/guide.json</code></td></tr>
+<tr><td>Екскурсія</td><td><code>id</code>, місто, назва, тема, тривалість, ціна за особу, фото, короткий і повний опис</td><td><code>data/guide.json</code></td></tr>
+<tr><td>Користувач</td><td>ім'я, e-mail, SHA-256 хеш пароля</td><td><code>localStorage</code>: <code>mandry-users</code></td></tr>
+<tr><td>Сесія</td><td>ім'я та e-mail користувача, що увійшов</td><td><code>localStorage</code>: <code>mandry-session</code></td></tr>
+<tr><td>Позиція кошика</td><td><code>id</code> екскурсії, кількість учасників</td><td><code>localStorage</code>: <code>mandry-cart</code></td></tr>
+<tr><td>Заявка на маршрут</td><td>ім'я, e-mail, місто, дата, кількість людей, транспорт, інтереси, побажання, статус, час створення</td><td><code>localStorage</code>: <code>mandry-requests</code></td></tr>
+<tr><td>Чернетка заявки</td><td>незбережені значення полів форми</td><td><code>localStorage</code>: <code>mandry-request-draft</code></td></tr>
+</tbody>
+</table>
+</div>
+        </section>
+
+        <section class="report-section" id="business" aria-labelledby="business-title">
+          <h2 id="business-title">3. Опис бізнес-логіки</h2>
+<p>Бізнес-логіка застосунку описує, як мандрівник переходить від вибору міста до оформленого замовлення або заявки, і які правила при цьому перевіряє система. Усі правила виконуються в браузері, а дані зберігаються у <code>localStorage</code>.</p>
+<h3>3.1. Основний сценарій «Мандрівник замовляє екскурсії»</h3>
+<p class="flow"><span class="flow-node">Вибір міста на схемі</span> <span class="flow-arrow" aria-hidden="true">→</span> <span class="flow-node">Каталог з фільтрами</span> <span class="flow-arrow" aria-hidden="true">→</span> <span class="flow-node">Опис екскурсії</span> <span class="flow-arrow" aria-hidden="true">→</span> <span class="flow-node">Кошик</span> <span class="flow-arrow" aria-hidden="true">→</span> <span class="flow-node">Вхід / реєстрація</span> <span class="flow-arrow" aria-hidden="true">→</span> <span class="flow-node">Замовлення</span></p><ol>
+<li>Користувач відкриває головну сторінку і бачить схему з шести міст.</li>
+<li>Натискає на станцію міста: каталог фільтрується за цим містом, станція підсвічується, над каталогом з'являється довідка про місто з рекомендованою кількістю днів. Повторне натискання знімає фільтр.</li>
+<li>Уточнює вибір фільтрами «Пошук», «Місто» і «Тема». Каталог показує по 6 карток на сторінку з пагінацією.</li>
+<li>Відкриває картку: у модальному вікні з'являється фото, повний опис, тривалість і ціна за особу.</li>
+<li>Додає екскурсію до кошика з картки або з модального вікна. Повторне додавання збільшує кількість учасників на 1.</li>
+<li>У кошику змінює кількість учасників кнопками «−» / «+», видаляє позиції або очищає кошик. Сума перераховується одразу.</li>
+<li>Натискає «Оформити замовлення».
+<ol type="a">
+<li>Якщо користувач не увійшов, кошик закривається, відкривається вікно входу з повідомленням «Увійдіть, щоб оформити замовлення». Вміст кошика зберігається.</li>
+<li>Якщо користувач увійшов, замовлення приймається, кошик очищується, показується повідомлення з сумою.</li>
+</ol></li>
+</ol>
+<h3>3.2. Додатковий сценарій «Заявка на індивідуальний маршрут»</h3>
+<p class="flow"><span class="flow-node">Заповнення форми</span> <span class="flow-arrow" aria-hidden="true">→</span> <span class="flow-node">Автозбереження чернетки</span> <span class="flow-arrow" aria-hidden="true">→</span> <span class="flow-node">Перевірка полів</span> <span class="flow-arrow" aria-hidden="true">→</span> <span class="flow-node">Заявка зі статусом «Нова»</span></p><ol>
+<li>Користувач заповнює контактні дані, місто, дату початку, кількість людей, транспорт, інтереси та побажання.</li>
+<li>Під час введення система зберігає чернетку. Після перезавантаження сторінки введені дані відновлюються.</li>
+<li>Після натискання «Надіслати заявку» система перевіряє поля і показує помилки під кожним полем, фокус переходить на перше хибне поле.</li>
+<li>Коректна заявка зберігається з номером, статусом «Нова» і часом створення. Чернетка видаляється, форма очищується.</li>
+</ol>
+<h3>3.3. Сценарій «Реєстрація та вхід»</h3>
+<ol>
+<li>Гість натискає «Увійти» і обирає вкладку «Вхід» або «Реєстрація».</li>
+<li>Поля перевіряються після виходу з поля і під час надсилання форми.</li>
+<li>Під час реєстрації система перевіряє, що e-mail ще не зареєстровано, і зберігає користувача з хешем пароля. Користувач одразу входить у систему.</li>
+<li>Під час входу система порівнює хеш введеного пароля зі збереженим. Помилка не уточнює, що саме неправильно: пошта чи пароль.</li>
+<li>У шапці замість «Увійти» з'являється «Вийти (Ім'я)». Натискання завершує сесію.</li>
+</ol>
+<h3>3.4. Бізнес-правила</h3>
+<div class="table-scroll">
+<table>
+<caption>Таблиця 3. Бізнес-правила застосунку</caption>
+<thead><tr><th>№</th><th>Правило</th><th>Де реалізовано</th></tr></thead>
+<tbody>
+<tr><td>БП-1</td><td>Оформити замовлення може лише користувач, який увійшов. Гість може наповнювати кошик.</td><td><code>cart.js</code>, <code>auth.js</code></td></tr>
+<tr><td>БП-2</td><td>Кількість учасників однієї екскурсії від 1 до 20. Зменшення нижче 1 видаляє позицію.</td><td><code>Cart.setQuantity()</code></td></tr>
+<tr><td>БП-3</td><td>Вартість позиції = ціна за особу × кількість учасників; сума кошика = сума позицій.</td><td><code>Cart.total</code></td></tr>
+<tr><td>БП-4</td><td>Кошик зберігається між відвідуваннями. Позиції з неіснуючими екскурсіями відкидаються під час завантаження.</td><td><code>Cart</code>, <code>storage.js</code></td></tr>
+<tr><td>БП-5</td><td>Один e-mail можна зареєструвати лише один раз. E-mail приводиться до нижнього регістру.</td><td><code>auth.js</code></td></tr>
+<tr><td>БП-6</td><td>Пароль: не менше 8 символів, обов'язково і літери, і цифри. Зберігається лише SHA-256 хеш від «e-mail:пароль».</td><td><code>validation.js</code>, <code>auth.js</code></td></tr>
+<tr><td>БП-7</td><td>Ім'я: від 2 до 40 літер (українські або латинські), апостроф, дефіс, пробіл; без цифр.</td><td><code>validation.js</code></td></tr>
+<tr><td>БП-8</td><td>Дата поїздки в заявці не може бути в минулому; кількість людей від 1 до 20.</td><td><code>request-form.js</code></td></tr>
+<tr><td>БП-9</td><td>Нова заявка отримує статус «Нова», порядковий номер і час створення.</td><td><code>request-form.js</code></td></tr>
+<tr><td>БП-10</td><td>Фільтри каталогу поєднуються через «І»; пошук іде за назвою та коротким описом без урахування регістру. Зміна фільтра повертає на першу сторінку.</td><td><code>catalog.js</code></td></tr>
+</tbody>
+</table>
+</div>
+        </section>
+
+        <section class="report-section" id="requirements" aria-labelledby="requirements-title">
+          <h2 id="requirements-title">4. Функціональні та нефункціональні вимоги</h2>
+<h3>4.1. Функціональні вимоги</h3>
+<div class="table-scroll">
+<table>
+<caption>Таблиця 4. Функціональні вимоги</caption>
+<thead><tr><th>ID</th><th>Вимога</th><th>Стан</th></tr></thead>
+<tbody>
+<tr><td>FR-01</td><td>Показ інтерактивної схеми міст; вибір міста фільтрує каталог (миша та клавіатура).</td><td>реалізовано</td></tr>
+<tr><td>FR-02</td><td>Каталог екскурсій з фото, містом, темою, тривалістю та ціною.</td><td>реалізовано</td></tr>
+<tr><td>FR-03</td><td>Пошук і фільтрація за містом та темою; повідомлення, якщо нічого не знайдено.</td><td>реалізовано</td></tr>
+<tr><td>FR-04</td><td>Пагінація каталогу, 6 карток на сторінку.</td><td>реалізовано</td></tr>
+<tr><td>FR-05</td><td>Модальне вікно з повним описом екскурсії та кнопкою «Додати до кошика».</td><td>реалізовано</td></tr>
+<tr><td>FR-06</td><td>Кошик: додавання, зміна кількості, видалення, очищення, підрахунок суми, лічильник у шапці.</td><td>реалізовано</td></tr>
+<tr><td>FR-07</td><td>Реєстрація, вхід і вихід з перевіркою даних.</td><td>реалізовано</td></tr>
+<tr><td>FR-08</td><td>Оформлення замовлення лише після входу.</td><td>реалізовано</td></tr>
+<tr><td>FR-09</td><td>Форма заявки на маршрут з перевіркою полів, чернеткою та збереженням заявки.</td><td>реалізовано</td></tr>
+<tr><td>FR-10</td><td>Порівняльна таблиця міст і покроковий план подорожі.</td><td>реалізовано</td></tr>
+<tr><td>FR-11</td><td>Сторінки «Про проєкт» (предметна область) та «Автори фотографій» (ліцензії).</td><td>реалізовано</td></tr>
+<tr><td>FR-12</td><td>Обробка заявок адміністратором і зміна статусу.</td><td>потребує серверної частини</td></tr>
+</tbody>
+</table>
+</div>
+<h3>4.2. Нефункціональні вимоги</h3>
+<div class="table-scroll">
+<table>
+<caption>Таблиця 5. Нефункціональні вимоги</caption>
+<thead><tr><th>Категорія</th><th>Вимога та її виконання</th></tr></thead>
+<tbody>
+<tr><td>Адаптивність</td><td>Коректне відображення від 320 px. Три діапазони: до 640 px, 641–1024 px, від 1025 px; бургер-меню на планшетах і смартфонах.</td></tr>
+<tr><td>Доступність</td><td>Семантичні теги, <code>alt</code> у зображень, підписи <code>&lt;label&gt;</code> у полів, <code>aria-*</code> атрибути, керування схемою з клавіатури, видимий фокус, <code>prefers-reduced-motion</code>.</td></tr>
+<tr><td>Безпека</td><td>Паролі не зберігаються у відкритому вигляді (Web Crypto, SHA-256). Сайт працює через HTTPS на GitHub Pages.</td></tr>
+<tr><td>Надійність</td><td>Помилка завантаження каталогу показується користувачеві; пошкоджені дані у сховищі не ламають застосунок (<code>try…catch</code> у <code>storage.js</code>).</td></tr>
+<tr><td>Швидкодія</td><td>Немає бібліотек; для карток використовуються зменшені копії фото, <code>loading="lazy"</code>, шрифти з <code>preconnect</code>.</td></tr>
+<tr><td>Супроводжуваність</td><td>Код розбито на 12 ES-модулів з однією відповідальністю кожен; дані каталогу винесено в JSON.</td></tr>
+<tr><td>Сумісність</td><td>Актуальні Chrome, Firefox, Edge, Safari; без збирання проєкту.</td></tr>
+<tr><td>Мова</td><td>Інтерфейс українською мовою.</td></tr>
+</tbody>
+</table>
+</div>
+        </section>
+
+        <section class="report-section" id="stack" aria-labelledby="stack-title">
+          <h2 id="stack-title">5. Технології</h2>
+<div class="table-scroll">
+<table>
+<caption>Таблиця 6. Стек технологій</caption>
+<thead><tr><th>Технологія</th><th>Застосування в проєкті</th></tr></thead>
+<tbody>
+<tr><td>HTML5</td><td>Семантична розмітка (<code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>footer</code>), таблиця з <code>rowspan</code>/<code>colspan</code>, форми з <code>fieldset</code>, елемент <code>&lt;dialog&gt;</code>, вбудований SVG.</td></tr>
+<tr><td>CSS3</td><td>Власні властивості (змінні), Flexbox і Grid, переходи, стилі станів <code>:hover</code>/<code>:focus-visible</code>, медіазапити в окремому <code>media.css</code>.</td></tr>
+<tr><td>JavaScript (ES2022)</td><td>ES-модулі, класи з приватними полями <code>#items</code>, деструктуризація, шаблонні рядки, <code>async</code>/<code>await</code>, top-level <code>await</code>.</td></tr>
+<tr><td>DOM API та події</td><td>Генерація карток, делегування подій, <code>CustomEvent</code> <code>cart:change</code> для оновлення інтерфейсу кошика.</td></tr>
+<tr><td>Fetch API</td><td>Завантаження міст і екскурсій з <code>data/guide.json</code>.</td></tr>
+<tr><td>Web Storage API</td><td>Кошик, користувачі, сесія, заявки та чернетка форми в <code>localStorage</code>.</td></tr>
+<tr><td>Web Crypto API</td><td><code>crypto.subtle.digest('SHA-256')</code> для хешування пароля.</td></tr>
+<tr><td>Google Fonts</td><td>Шрифти Unbounded (заголовки) і Golos Text (текст).</td></tr>
+<tr><td>Git, GitHub, GitHub Pages</td><td>Контроль версій і публікація застосунку.</td></tr>
+</tbody>
+</table>
+</div>
+        </section>
+
+        <section class="report-section" id="structure" aria-labelledby="structure-title">
+          <h2 id="structure-title">6. Файлова структура</h2>
+<p>Застосунок складається з трьох HTML-сторінок, двох таблиць стилів, 12 JS-модулів і файлу даних.</p>
+<figure class="code"><figcaption><span class="file">IO-45_appWEB-SyzonenkoArtem-FIOT-2026/</span></figcaption><pre><code>├── index.html           # головна: схема, каталог, порівняння, план, заявка, діалоги
+├── about.html           # предметна область, бізнес-логіка, вимоги
+├── credits.html         # автори та ліцензії фотографій
+├── README.md
+├── css/
+│   ├── style.css        # основні стилі, змінні, компоненти
+│   └── media.css        # медіазапити: планшет, смартфон, друк
+├── data/
+│   └── guide.json       # 6 міст і 18 екскурсій
+├── images/
+│   ├── logo.svg, kyiv.svg, lviv.svg, ...
+│   └── tours/           # фото екскурсій: повні та *-small.jpg
+└── js/
+    ├── main.js          # точка входу, з&#x27;єднує модулі
+    ├── api.js           # завантаження guide.json
+    ├── catalog.js       # каталог, фільтри, пагінація, схема
+    ├── modal.js         # вікно опису екскурсії
+    ├── cart.js          # клас Cart і вікно кошика
+    ├── auth.js          # реєстрація, вхід, вихід
+    ├── validation.js    # правила перевірки полів
+    ├── request-form.js  # заявка на маршрут, чернетка
+    ├── storage.js       # обгортка над localStorage
+    ├── ui.js            # повідомлення, формат ціни, закриття діалогів
+    ├── menu.js          # бургер-меню
+    └── menu-page.js     # точка входу для about і credits</code></pre></figure>
+        </section>
+
+        <section class="report-section" id="modules" aria-labelledby="modules-title">
+          <h2 id="modules-title">7. Опис модулів JavaScript</h2>
+<p>Точка входу <code>main.js</code> підключається як <code>&lt;script type="module"&gt;</code>. Вона налаштовує меню, діалоги, форму заявки й авторизацію, потім чекає на дані каталогу і створює кошик та каталог. Модулі не звертаються один до одного напряму: <code>main.js</code> передає їм функції зворотного виклику (<code>onAdd</code>, <code>onOpen</code>, <code>isLoggedIn</code>, <code>requestLogin</code>).</p>
+<p class="flow"><span class="flow-node">api.js → guide.json</span> <span class="flow-arrow" aria-hidden="true">→</span> <span class="flow-node">main.js</span> <span class="flow-arrow" aria-hidden="true">→</span> <span class="flow-node">catalog.js / modal.js</span> <span class="flow-arrow" aria-hidden="true">→</span> <span class="flow-node">cart.js</span> <span class="flow-arrow" aria-hidden="true">→</span> <span class="flow-node">storage.js → localStorage</span></p><div class="table-scroll">
+<table>
+<caption>Таблиця 7. Модулі застосунку</caption>
+<thead><tr><th>Модуль</th><th>Відповідальність</th><th>Експорт</th></tr></thead>
+<tbody>
+<tr><td><code>main.js</code></td><td>Запуск застосунку, зв'язування модулів, обробка помилки завантаження даних.</td><td>—</td></tr>
+<tr><td><code>api.js</code></td><td>HTTP-запит GET до <code>data/guide.json</code>, перевірка <code>response.ok</code>.</td><td><code>loadGuide()</code></td></tr>
+<tr><td><code>catalog.js</code></td><td>Стан фільтрів і сторінки, рендер карток, пагінація, підсвічування міста на схемі, делегування кліків.</td><td><code>setupCatalog()</code></td></tr>
+<tr><td><code>modal.js</code></td><td>Створення вмісту <code>&lt;dialog&gt;</code> з описом екскурсії.</td><td><code>openTourModal()</code></td></tr>
+<tr><td><code>cart.js</code></td><td>Клас <code>Cart</code> (CRUD, сума, кількість) і рендер вікна кошика; перевірка входу перед оформленням.</td><td><code>Cart</code>, <code>setupCartView()</code></td></tr>
+<tr><td><code>auth.js</code></td><td>Вкладки вхід/реєстрація, перевірка полів, хешування пароля, сесія, кнопка в шапці.</td><td><code>setupAuth()</code></td></tr>
+<tr><td><code>validation.js</code></td><td>Правила для імені, e-mail і пароля; показ помилок під полями.</td><td><code>rules</code>, <code>showErrors()</code></td></tr>
+<tr><td><code>request-form.js</code></td><td>Чернетка, перевірка дати та кількості людей, збереження заявки.</td><td><code>setupRequestForm()</code></td></tr>
+<tr><td><code>storage.js</code></td><td>Читання й запис JSON у <code>localStorage</code> з обробкою помилок.</td><td><code>load()</code>, <code>save()</code>, <code>remove()</code></td></tr>
+<tr><td><code>ui.js</code></td><td>Toast-повідомлення, формат ціни й тривалості, закриття діалогів кнопкою або кліком по фону.</td><td><code>showToast()</code>, <code>formatPrice()</code>, …</td></tr>
+<tr><td><code>menu.js</code>, <code>menu-page.js</code></td><td>Відкриття й закриття бургер-меню, закриття клавішею Esc.</td><td><code>setupMenu()</code></td></tr>
+</tbody>
+</table>
+</div>
+<h3>7.1. Клас Cart: бізнес-правила кошика</h3>
+<figure class="code"><figcaption><span class="file">js/cart.js (фрагмент)</span></figcaption><pre><code>export class Cart {
+  #items;                                   // приватне поле: [{ id, quantity }]
+
+  get total() {
+    return this.items.reduce((sum, { tour, quantity }) =&gt; sum + tour.price * quantity, 0);
+  }
+
+  add(id) {
+    const item = this.#items.find((entry) =&gt; entry.id === id);
+    if (item) {
+      item.quantity = Math.min(item.quantity + 1, MAX_PEOPLE);
+    } else {
+      this.#items.push({ id, quantity: 1 });
+    }
+    this.#commit();                         // запис у localStorage + подія cart:change
+  }
+
+  setQuantity(id, quantity) {
+    if (quantity &lt; 1) return this.remove(id);
+    const item = this.#items.find((entry) =&gt; entry.id === id);
+    item.quantity = Math.min(quantity, MAX_PEOPLE);
+    this.#commit();
+  }
+}</code></pre></figure>
+<h3>7.2. Оформлення замовлення лише після входу</h3>
+<figure class="code"><figcaption><span class="file">js/cart.js (фрагмент)</span></figcaption><pre><code>document.querySelector(&#x27;#cart-checkout&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; {
+  if (!isLoggedIn()) {
+    dialog.close();
+    requestLogin(&#x27;Увійдіть, щоб оформити замовлення&#x27;);
+    return;
+  }
+  const sum = formatPrice(cart.total);
+  cart.clear();
+  dialog.close();
+  showToast(`Замовлення на ${sum} прийнято. Деталі надішлемо на пошту.`);
+});</code></pre></figure>
+<h3>7.3. Фільтрація каталогу та делегування подій</h3>
+<figure class="code"><figcaption><span class="file">js/catalog.js (фрагмент)</span></figcaption><pre><code>const getFiltered = () =&gt; {
+  const query = state.query.trim().toLowerCase();
+  return tours.filter((tour) =&gt;
+    (!state.city || tour.city === state.city) &amp;&amp;
+    (!state.theme || tour.theme === state.theme) &amp;&amp;
+    (!query || `${tour.title} ${tour.short}`.toLowerCase().includes(query)));
+};
+
+// один обробник на весь список карток
+list.addEventListener(&#x27;click&#x27;, (event) =&gt; {
+  const card = event.target.closest(&#x27;.tour-card&#x27;);
+  if (!card) return;
+  const id = Number(card.dataset.id);
+  if (event.target.closest(&#x27;[data-action=&quot;add&quot;]&#x27;)) onAdd(id);
+  else onOpen(id);
+});</code></pre></figure>
+<h3>7.4. Реєстрація і хешування пароля</h3>
+<figure class="code"><figcaption><span class="file">js/auth.js (фрагмент)</span></figcaption><pre><code>async function hashPassword(email, password) {
+  const bytes = new TextEncoder().encode(`${email}:${password}`);
+  const digest = await crypto.subtle.digest(&#x27;SHA-256&#x27;, bytes);
+  return [...new Uint8Array(digest)].map((byte) =&gt; byte.toString(16).padStart(2, &#x27;0&#x27;)).join(&#x27;&#x27;);
+}
+
+if (mode === &#x27;register&#x27;) {
+  if (user) {
+    showErrors(form, { email: &#x27;Цю пошту вже зареєстровано&#x27; });
+    return;
+  }
+  users.push({ name: values.name, email: values.email, hash });
+  save(USERS_KEY, users);
+}</code></pre></figure>
+        </section>
+
+        <section class="report-section" id="data" aria-labelledby="data-title">
+          <h2 id="data-title">8. Дані та сховище</h2>
+<p>Довідкові дані (міста й екскурсії) лежать у <code>data/guide.json</code> і завантажуються через <code>fetch()</code>. Тому застосунок треба відкривати через вебсервер (Live Server або GitHub Pages): з <code>file://</code> запит заблокує браузер, і користувач побачить повідомлення про помилку замість каталогу.</p>
+<figure class="code"><figcaption><span class="file">data/guide.json (фрагмент)</span></figcaption><pre><code>{
+  &quot;cities&quot;: [
+    { &quot;id&quot;: &quot;lviv&quot;, &quot;name&quot;: &quot;Львів&quot;, &quot;days&quot;: &quot;2–3&quot;, &quot;text&quot;: &quot;Середньовічний центр внесено до списку ЮНЕСКО...&quot; }
+  ],
+  &quot;tours&quot;: [
+    { &quot;id&quot;: 2, &quot;city&quot;: &quot;lviv&quot;, &quot;title&quot;: &quot;Площа Ринок і ратуша&quot;, &quot;theme&quot;: &quot;Архітектура&quot;,
+      &quot;hours&quot;: 2, &quot;price&quot;: 280, &quot;image&quot;: &quot;lviv-rynok&quot;,
+      &quot;short&quot;: &quot;Серце старого міста й сходи на вежу ратуші.&quot;, &quot;text&quot;: &quot;...&quot; }
+  ]
+}</code></pre></figure>
+<p>Стан користувача зберігається в <code>localStorage</code> під такими ключами:</p>
+<div class="table-scroll">
+<table>
+<caption>Таблиця 8. Ключі localStorage</caption>
+<thead><tr><th>Ключ</th><th>Вміст після проходження сценаріїв з розділу 9</th></tr></thead>
+<tbody>
+<tr><td><code>mandry-users</code></td><td><code>[{ name: "Артем", email: "artem@example.com", hash: "80ff25c4…75bb9" }]</code></td></tr>
+<tr><td><code>mandry-session</code></td><td><code>{ name: "Артем", email: "artem@example.com" }</code></td></tr>
+<tr><td><code>mandry-cart</code></td><td><code>[]</code> (очищено після оформлення замовлення)</td></tr>
+<tr><td><code>mandry-requests</code></td><td><code>[{ name: "Артем", city: "lviv", date: "2026-12-26", people: "2", transport: "Потяг", interests: ["Історія"], status: "Нова", … }]</code></td></tr>
+<tr><td><code>mandry-request-draft</code></td><td>видалено після надсилання заявки</td></tr>
+</tbody>
+</table>
+</div>
+        </section>
+
+        <section class="report-section" id="ui" aria-labelledby="ui-title">
+          <h2 id="ui-title">9. Інтерфейс і перевірка сценаріїв</h2>
+<p>Знімки зроблено в Chrome на локальному сервері. Сценарії пройдено послідовно: від вибору міста до замовлення і заявки.</p>
+<h3>9.1. Каталог, фільтри та пагінація</h3>
+<figure class="shot">
+<a href="images/project/catalog.jpg" class="zoom" title="Відкрити у повному розмірі"><img src="images/project/catalog.jpg" alt="Каталог екскурсій з фільтрами і пагінацією" width="1400" height="1476" loading="lazy"></a>
+<figcaption>Рис. 2. Каталог: фільтри, перша сторінка з 6 картками, пагінація</figcaption>
+</figure>
+<figure class="shot">
+<a href="images/project/filter-lviv.jpg" class="zoom" title="Відкрити у повному розмірі"><img src="images/project/filter-lviv.jpg" alt="Каталог, відфільтрований за Львовом" width="1400" height="945" loading="lazy"></a>
+<figcaption>Рис. 3. Після натискання на станцію «Львів»: три екскурсії міста і довідка про місто</figcaption>
+</figure>
+<figure class="shot">
+<a href="images/project/pagination.jpg" class="zoom" title="Відкрити у повному розмірі"><img src="images/project/pagination.jpg" alt="Друга сторінка каталогу" width="1400" height="1450" loading="lazy"></a>
+<figcaption>Рис. 4. Друга сторінка каталогу</figcaption>
+</figure>
+<h3>9.2. Опис екскурсії</h3>
+<figure class="shot">
+<a href="images/project/tour-modal.jpg" class="zoom" title="Відкрити у повному розмірі"><img src="images/project/tour-modal.jpg" alt="Модальне вікно з описом екскурсії Софія Київська" width="1400" height="900" loading="lazy"></a>
+<figcaption>Рис. 5. Модальне вікно з повним описом, тривалістю та ціною</figcaption>
+</figure>
+<h3>9.3. Кошик та оформлення замовлення</h3>
+<figure class="shot">
+<a href="images/project/cart.jpg" class="zoom" title="Відкрити у повному розмірі"><img src="images/project/cart.jpg" alt="Вікно кошика з трьома екскурсіями" width="1400" height="900" loading="lazy"></a>
+<figcaption>Рис. 6. Кошик гостя: 2 учасники на «Софію Київську», сума 1 290 грн</figcaption>
+</figure>
+<figure class="shot">
+<a href="images/project/checkout-login.jpg" class="zoom" title="Відкрити у повному розмірі"><img src="images/project/checkout-login.jpg" alt="Вікно входу після спроби оформити замовлення" width="1400" height="900" loading="lazy"></a>
+<figcaption>Рис. 7. БП-1: гість натиснув «Оформити замовлення», система вимагає вхід</figcaption>
+</figure>
+<h3>9.4. Реєстрація та вхід</h3>
+<figure class="shot">
+<a href="images/project/auth-errors.jpg" class="zoom" title="Відкрити у повному розмірі"><img src="images/project/auth-errors.jpg" alt="Форма реєстрації з повідомленнями про помилки" width="1400" height="900" loading="lazy"></a>
+<figcaption>Рис. 8. Перевірка полів реєстрації: ім'я з цифрою, хибний e-mail, короткий пароль, паролі не збігаються</figcaption>
+</figure>
+<figure class="shot">
+<a href="images/project/auth-done.jpg" class="zoom" title="Відкрити у повному розмірі"><img src="images/project/auth-done.jpg" alt="Шапка з кнопкою Вийти (Артем) після реєстрації" width="1400" height="900" loading="lazy"></a>
+<figcaption>Рис. 9. Успішна реєстрація: у шапці «Вийти (Артем)», повідомлення внизу</figcaption>
+</figure>
+<figure class="shot">
+<a href="images/project/order-done.jpg" class="zoom" title="Відкрити у повному розмірі"><img src="images/project/order-done.jpg" alt="Повідомлення про прийняте замовлення" width="1400" height="900" loading="lazy"></a>
+<figcaption>Рис. 10. Замовлення після входу прийнято, лічильник кошика обнулено</figcaption>
+</figure>
+<h3>9.5. Заявка на індивідуальний маршрут</h3>
+<figure class="shot">
+<a href="images/project/request-errors.jpg" class="zoom" title="Відкрити у повному розмірі"><img src="images/project/request-errors.jpg" alt="Форма заявки з помилками" width="1400" height="869" loading="lazy"></a>
+<figcaption>Рис. 11. Перевірка заявки: порожнє ім'я, хибний e-mail, немає дати, 30 осіб</figcaption>
+</figure>
+<figure class="shot">
+<a href="images/project/request-done.jpg" class="zoom" title="Відкрити у повному розмірі"><img src="images/project/request-done.jpg" alt="Повідомлення про збережену заявку" width="1400" height="900" loading="lazy"></a>
+<figcaption>Рис. 12. Після виправлення полів заявку №1 збережено, форму очищено</figcaption>
+</figure>
+<h3>9.6. Довідкові розділи</h3>
+<figure class="shot">
+<a href="images/project/compare.jpg" class="zoom" title="Відкрити у повному розмірі"><img src="images/project/compare.jpg" alt="Таблиця порівняння міст" width="1400" height="722" loading="lazy"></a>
+<figcaption>Рис. 13. Порівняльна таблиця міст</figcaption>
+</figure>
+<figure class="shot">
+<a href="images/project/plan.jpg" class="zoom" title="Відкрити у повному розмірі"><img src="images/project/plan.jpg" alt="Розділ планування подорожі" width="1400" height="893" loading="lazy"></a>
+<figcaption>Рис. 14. Покроковий план подорожі</figcaption>
+</figure>
+<figure class="shot">
+<a href="images/project/about.jpg" class="zoom" title="Відкрити у повному розмірі"><img src="images/project/about.jpg" alt="Сторінка Про проєкт" width="1400" height="900" loading="lazy"></a>
+<figcaption>Рис. 15. Сторінка «Про проєкт» з описом предметної області</figcaption>
+</figure>
+<figure class="shot">
+<a href="images/project/credits.jpg" class="zoom" title="Відкрити у повному розмірі"><img src="images/project/credits.jpg" alt="Сторінка Автори фотографій" width="1400" height="900" loading="lazy"></a>
+<figcaption>Рис. 16. Сторінка «Автори фотографій» з ліцензіями Wikimedia Commons</figcaption>
+</figure>
+<h3>9.7. Адаптивність</h3>
+<div class="shot-row">
+<figure class="shot shot-narrow">
+<a href="images/project/mobile.jpg" class="zoom" title="Відкрити у повному розмірі"><img src="images/project/mobile.jpg" alt="Головна сторінка на смартфоні" width="390" height="844" loading="lazy"></a>
+<figcaption>Рис. 17. Смартфон, 390 px</figcaption>
+</figure>
+<figure class="shot shot-narrow">
+<a href="images/project/mobile-menu.jpg" class="zoom" title="Відкрити у повному розмірі"><img src="images/project/mobile-menu.jpg" alt="Відкрите бургер-меню на смартфоні" width="390" height="844" loading="lazy"></a>
+<figcaption>Рис. 18. Бургер-меню на смартфоні</figcaption>
+</figure>
+<figure class="shot shot-narrow">
+<a href="images/project/tablet-catalog.jpg" class="zoom" title="Відкрити у повному розмірі"><img src="images/project/tablet-catalog.jpg" alt="Каталог на планшеті у дві колонки" width="820" height="1100" loading="lazy"></a>
+<figcaption>Рис. 19. Планшет, 820 px: каталог у дві колонки</figcaption>
+</figure>
+</div>
+        </section>
+
+        <section class="report-section" id="labs" aria-labelledby="labs-title">
+          <h2 id="labs-title">10. Зв'язок з лабораторними роботами</h2>
+<p>Застосунок розвивався протягом семестру: кожна лабораторна робота додавала до нього свою частину.</p>
+<div class="table-scroll">
+<table>
+<caption>Таблиця 9. Внесок лабораторних робіт у застосунок</caption>
+<thead><tr><th>Робота</th><th>Що додано до застосунку</th><th>Звіт</th></tr></thead>
+<tbody>
+<tr><td>ЛР №1</td><td>HTML-структура <code>index.html</code>, опис предметної області та бізнес-логіки (<code>about.html</code>), таблиця, списки, форма.</td><td><a href="index.html">ЛР №1</a></td></tr>
+<tr><td>ЛР №2</td><td>CSS-оформлення: змінні, типографіка, кнопки, картки, таблиця, форма.</td><td><a href="lab2.html">ЛР №2</a></td></tr>
+<tr><td>ЛР №3</td><td>Адаптивна верстка на Flexbox, медіазапити в <code>media.css</code>, бургер-меню.</td><td><a href="lab3.html">ЛР №3</a></td></tr>
+<tr><td>ЛР №4</td><td>Основи JavaScript у застосунку: вікно входу й реєстрації з перевіркою даних (<code>auth.js</code>, <code>validation.js</code>).</td><td><a href="lab4.html">ЛР №4</a></td></tr>
+<tr><td>ЛР №5</td><td>Об'єкти, callback-функції, стрілочні функції та перебираючі методи масивів (<code>filter</code>, <code>map</code>, <code>reduce</code>, <code>find</code>), на яких побудовано фільтрацію каталогу та підрахунок суми кошика.</td><td><a href="lab5.html">ЛР №5</a></td></tr>
+<tr><td>ЛР №6</td><td>Делегування подій у каталозі та кошику, модальне вікно опису екскурсії.</td><td><a href="lab6.html">ЛР №6</a></td></tr>
+<tr><td>ЛР №7</td><td>Web Storage API: кошик з CRUD-операціями, чернетка заявки, пагінація каталогу.</td><td><a href="lab7.html">ЛР №7</a></td></tr>
+</tbody>
+</table>
+</div>
+<p>Історія змін доступна в <a href="https://github.com/IO45SizonenkoArtem/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/commits/main" target="_blank" rel="noopener">журналі комітів репозиторію</a>.</p>
+        </section>
+
+        <section class="report-section" id="conclusions" aria-labelledby="conclusions-title">
+          <h2 id="conclusions-title">11. Висновки</h2>
+<p>У межах індивідуального залікового проєкту створено вебзастосунок «Мандри Україною» на HTML, CSS та JavaScript без сторонніх бібліотек. Описано предметну область внутрішнього туризму, ролі користувачів, сутності та бізнес-логіку: шлях від вибору міста на схемі до оформленого замовлення або заявки на маршрут.</p>
+<p>Бізнес-правила реалізовано на стороні клієнта: обмеження кількості учасників, розрахунок суми, оформлення замовлення лише після входу, унікальність e-mail, вимоги до пароля та його хешування, перевірка дати й кількості людей у заявці. Стан кошика, користувачів і заявок зберігається у <code>localStorage</code>, тому не губиться після перезавантаження сторінки.</p>
+<p>Код поділено на 12 ES-модулів, дані каталогу винесено в JSON і завантажено через Fetch API. Інтерфейс адаптивний, доступний з клавіатури й опублікований на GitHub Pages. Наступним кроком може бути серверна частина, яка дасть змогу реалізувати роль адміністратора та обробку заявок.</p>
+<ul class="links">
+<li><a href="https://io45sizonenkoartem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">Жива сторінка застосунку</a><span class="url">https://io45sizonenkoartem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/</span></li>
+<li><a href="https://github.com/IO45SizonenkoArtem/IO-45_appWEB-SyzonenkoArtem-FIOT-2026" target="_blank" rel="noopener">Репозиторій застосунку</a><span class="url">https://github.com/IO45SizonenkoArtem/IO-45_appWEB-SyzonenkoArtem-FIOT-2026</span></li>
+</ul>
+        </section>
+      <nav class="pager" aria-label="Перехід між розділами" hidden>
+        <button type="button" data-step="-1">← Попередній розділ</button>
+        <button type="button" data-step="1">Наступний розділ →</button>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="report-footer">
+    <p>&copy; 2026 Сизоненко Артем, група ІО-45, ФІОТ, КПІ ім. Ігоря Сікорського</p>
+    <p><a href="https://github.com/IO45SizonenkoArtem/IO-45_appRECORD-SyzonenkoArtem-FIOT-2026" target="_blank" rel="noopener">Репозиторій звіту</a> · <a href="https://io45sizonenkoartem.github.io/IO-45_appWEB-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">WEB-застосунок</a> · <a href="https://io45sizonenkoartem.github.io/IO-45_INDEPENDENT-SyzonenkoArtem-FIOT-2026/" target="_blank" rel="noopener">Самостійні роботи</a></p>
+  </footer>
+
+  <dialog class="zoom-dialog" id="zoom-dialog" aria-label="Зображення у повному розмірі">
+    <button type="button" class="zoom-close" aria-label="Закрити">×</button>
+    <img src="" alt="">
+  </dialog>
+</body>
+</html>
